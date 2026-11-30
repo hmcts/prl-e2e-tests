@@ -26,7 +26,7 @@ const DOC_STORE_IDS: Record<DocumentType, Record<"aat" | "demo", string>> = {
     demo: "7f5c19a9-9613-4b84-b6c3-25b3752df5d8",
   },
   confidentialWitnessStatement: {
-    aat: "2d58b947-9d46-4490-bb74-26cead031093",
+    aat: "e3d6c401-f0d3-4b4b-804e-f25c5f8e8834",
     demo: "2bd4d6a5-b304-498a-bab5-ef2e868c1142",
   },
 };
