@@ -1,3 +1,4 @@
+import path from "path";
 import { test } from "../../../fixtures.ts";
 import config from "../../../../utils/config.utils.ts";
 import {
@@ -49,15 +50,7 @@ const includedDocuments: {
   },
 ];
 
-const confidentialDocument: {
-  party: Party;
-  document: Document;
-} = {
-  party: "RESPONDENT",
-  document: DOCUMENTS.confidentialWitnessStatement,
-};
-
-const confidentialDocumentFileName: string = `Confidential_${confidentialDocument.document.fileName}`;
+const confidentialDocumentFileName: string = `Confidential_${path.basename(config.testPdfFileMIAMCertificate)}`;
 
 testData.forEach((data) => {
   test.describe(data.describeTitle, () => {
@@ -100,7 +93,17 @@ testData.forEach((data) => {
       caseWorker,
       manageCasesEventUtils,
     }): Promise<void> => {
-      const { summaryPage, createABundle, bundlesPage } = caseWorker;
+      const {
+        summaryPage,
+        createABundle,
+        bundlesPage,
+        manageDocuments,
+      } = caseWorker;
+      const {
+        manageDocumentsNew1Page,
+        manageDocumentsNewSubmitPage,
+        manageDocumentsNewConfirmPage,
+      } = manageDocuments;
 
       for (const document of includedDocuments) {
         await manageCasesEventUtils.uploadDocument(caseRef, {
@@ -112,13 +115,30 @@ testData.forEach((data) => {
         });
       }
 
-      await manageCasesEventUtils.uploadDocument(caseRef, {
-        caseType: data.caseType,
-        party: confidentialDocument.party,
-        document: confidentialDocument.document,
-        isConfidential: "Yes",
-        isRestricted: "No",
+      await summaryPage.chooseEventFromDropdown("Manage documents");
+      await manageDocumentsNew1Page.assertPageContents();
+      await manageDocumentsNew1Page.fillDocumentSlot({
+        index: 0,
+        documentParty: "Respondent",
+        documentCategory: "Other witness statements",
+        confidentialDocument: true,
+        restrictDocument: false,
+        filePath: config.testPdfFileMIAMCertificate,
       });
+      await manageDocumentsNew1Page.clickContinue();
+      await manageDocumentsNewSubmitPage.assertDocumentsPageContents(
+        "Respondent",
+        [
+          {
+            documentCategory: "Other witness statements",
+            confidentialDocument: true,
+            restrictDocument: false,
+          },
+        ],
+      );
+      await manageDocumentsNewSubmitPage.clickSaveAndContinue();
+      await manageDocumentsNewConfirmPage.assertPageContents();
+      await manageDocumentsNewConfirmPage.clickCloseAndReturnToCaseDetails();
 
       await summaryPage.chooseEventFromDropdown("Create a bundle");
 
