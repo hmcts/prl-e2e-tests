@@ -127,7 +127,9 @@ export class CreateUserUtil {
       return { email, password, user: userType, forename, surname };
     }
     if (response.status() === 409) {
-      console.log(`User ${email} already exists. Attempting to update.`);
+      console.log(
+        `IDAM ${userType} user already exists. Attempting to update.`,
+      );
       return CreateUserUtil.updateUser(
         apiContext,
         token,
@@ -215,7 +217,9 @@ export class CreateUserUtil {
     });
 
     if (response.status() === 200 || response.status() === 409) {
-      console.log(`User ${email} successfully updated.`);
+      console.log(
+        `IDAM ${userType} user ${userId} update returned HTTP ${response.status()}.`,
+      );
       return { email, password, user: userType, forename, surname };
     }
 
