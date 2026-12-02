@@ -7,6 +7,7 @@ import {
 import { CaseWorkerPagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/caseWorkerPages.ts";
 import { JudgePagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/judgePages.ts";
 import { LegalAdvisorPagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/legalAdvisorPages.ts";
+import { TasksPage } from "../../../../pageObjects/pages/exui/caseView/tasks.po.ts";
 
 // -------------------------------
 // C100 CASE TYPE: Send and reply for judges
@@ -24,6 +25,7 @@ test.describe("C100 Send & Reply to messages scenarios", () => {
         config.manageCasesBaseURLCase,
         caseRef,
       );
+      console.log(" >>>>>   CASE NUMBER HEREEE:    ", caseRef);
     },
   );
 
@@ -153,7 +155,7 @@ async function sendMessageToJudgeOrLegalAdvisorJourney(
   snapshotPath: string[],
   sendSnapshotName: string,
 ) {
-  const { sendAndReplyToMessages, summaryPage } = caseWorker;
+  const { sendAndReplyToMessages, summaryPage, tasksPage } = caseWorker;
 
   await summaryPage.chooseEventFromDropdown("Send and reply to messages");
   await sendAndReplyToMessages.sendAndReplyToMessages1Page.assertPageContents();
@@ -203,14 +205,24 @@ async function replyToCourtAdminJourney(
   snapshotPath: string[],
   replySnapshotName: string,
 ) {
-  const { sendAndReplyToMessages, summaryPage } = actor;
+  const { sendAndReplyToMessages, summaryPage, tasksPage } = actor;
 
-  await summaryPage.chooseEventFromDropdown("Send and reply to messages");
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.assertPageContents();
+  // replying to the message via WA task
+  await actor.tasksPage.goToPage();
+  await actor.tasksPage.verifyTaskAndTriggerNextSteps(
+    "Reply to the Message From PRL Swansea HCA      Subject: Test Message",
+    "Reply to Message",
+    "judge",
+  );
+
+
+  //await summaryPage.chooseEventFromDropdown("Send and reply to messages");
+
+  //await sendAndReplyToMessages.sendAndReplyToMessages1Page.assertPageContents();
   // TODO Disabled pending ticket FPET:1211
   //await sendAndReplyToMessages.sendAndReplyToMessages1Page.verifyAccessibility();
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.selectReply();
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.clickContinue();
+  // await sendAndReplyToMessages.sendAndReplyToMessages1Page.selectReply();
+  // await sendAndReplyToMessages.sendAndReplyToMessages1Page.clickContinue();
 
   await sendAndReplyToMessages.sendAndReplyToMessages4Page.assertPageContents(
     isJudge,

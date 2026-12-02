@@ -1,5 +1,6 @@
 import { Page } from "@playwright/test";
 import { SummaryPage } from "../pages/exui/caseView/summary.po.js";
+import { TasksPage } from "../pages/exui/caseView/tasks.po.ts";
 import { SendAndReplyToMessages1Page } from "../pages/exui/sendAndReplyToMessages/sendAndReplyToMessages1.po.js";
 import { SendAndReplyToMessages4Page } from "../pages/exui/sendAndReplyToMessages/sendAndReplyToMessages4.po.js";
 import { SendAndReplyToMessages5Page } from "../pages/exui/sendAndReplyToMessages/sendAndReplyToMessages5.po.js";
@@ -12,6 +13,10 @@ export class LegalAdvisorPagesGroup {
   get summaryPage() {
     return new SummaryPage(this.page);
   }
+
+  get tasksPage() {
+      return new TasksPage(this.page);
+    }
 
   get sendAndReplyToMessages() {
     return {
