@@ -213,14 +213,6 @@ async function replyToCourtAdminJourney(
     "judge",
   );
 
-  //await summaryPage.chooseEventFromDropdown("Send and reply to messages");
-
-  //await sendAndReplyToMessages.sendAndReplyToMessages1Page.assertPageContents();
-  // TODO Disabled pending ticket FPET:1211
-  //await sendAndReplyToMessages.sendAndReplyToMessages1Page.verifyAccessibility();
-  // await sendAndReplyToMessages.sendAndReplyToMessages1Page.selectReply();
-  // await sendAndReplyToMessages.sendAndReplyToMessages1Page.clickContinue();
-
   await sendAndReplyToMessages.sendAndReplyToMessages4Page.assertPageContents(
     isJudge,
     judgeOrLegalAdviserName,
