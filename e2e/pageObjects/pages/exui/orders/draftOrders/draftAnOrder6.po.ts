@@ -36,10 +36,9 @@ export class DraftAnOrder6Page extends EventPage {
     this.page.getByRole("heading", {
       name: "The respondent must not do the following:",
     });
-  private readonly selectAnyThatApplyLabel: Locator = this.page.getByText(
-    "Select all that apply (Optional)",
-    { exact: true },
-  ).first();
+  private readonly selectAnyThatApplyLabel: Locator = this.page
+    .getByText("Select all that apply (Optional)", { exact: true })
+    .first();
   private readonly mustNotDoOptionContactTheApplicantDefaultText: Locator =
     this.page.getByText(
       "[The respondent must not] contact or try to contact or communicate with the applicant in any way or by any means except that (i) you can contact the applicant through solicitors and/or through an agreed third party to make child contact arrangements (ii) you can contact the applicant directly by [means of communication] to make arrangements about the child/ren. (delete whichever of (i) and (ii) do not apply)",

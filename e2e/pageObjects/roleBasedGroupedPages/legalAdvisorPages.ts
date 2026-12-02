@@ -15,8 +15,8 @@ export class LegalAdvisorPagesGroup {
   }
 
   get tasksPage() {
-      return new TasksPage(this.page);
-    }
+    return new TasksPage(this.page);
+  }
 
   get sendAndReplyToMessages() {
     return {
