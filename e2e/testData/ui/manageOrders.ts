@@ -33,7 +33,7 @@ export const ChildArrangementsCreateOrderScenarios: ChildArrangementsCreateOrder
         dateOrderMade: {
           day: "24",
           month: "11",
-          year: "2026"
+          year: "2026",
         },
         isOrderAboutAllTheChildren: false,
         allChildrenInOrder: [
@@ -122,7 +122,7 @@ export const ChildArrangementsCreateOrderScenarios: ChildArrangementsCreateOrder
         dateOrderMade: {
           day: "24",
           month: "11",
-          year: "2026"
+          year: "2026",
         },
         isOrderAboutAllTheChildren: true,
         allChildrenInOrder: undefined,
