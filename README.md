@@ -39,9 +39,7 @@ e2e/
 ci/             CI support files
 ```
 
-[!NOTE]
-
-We are currently in the middle of a transition to using a page object model so the test flow of some tests (currently the citizen tests mainly) my differ from what is expected. The main difference is that the old tests do not use page objects and instead use journeys, pages and fixtures.
+[!NOTE] We are currently in the middle of a transition to using a page object model so the test flow of some tests (currently the citizen tests mainly) my differ from what is expected. The main difference is that the old tests do not use page objects and instead use journeys, pages and fixtures.
 
 The test flow using POM is:
 
