@@ -54,7 +54,6 @@ const confidentialDocumentFileName: string = `Confidential_${path.basename(confi
 
 testData.forEach((data) => {
   test.describe(data.describeTitle, () => {
-    test.describe.configure({ timeout: 900_000 });
     let caseRef: string = "";
 
     test.beforeEach(
@@ -115,6 +114,7 @@ testData.forEach((data) => {
         });
       }
 
+      // A confidential upload is given a new document id, so a stored id cannot be reused.
       await summaryPage.chooseEventFromDropdown("Manage documents");
       await manageDocumentsNew1Page.assertPageContents();
       await manageDocumentsNew1Page.fillDocumentSlot({

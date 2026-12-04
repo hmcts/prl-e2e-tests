@@ -17,18 +17,18 @@ const DOC_STORE_IDS: Record<DocumentType, Record<"aat" | "demo", string>> = {
     demo: "d450f2d5-dbac-4fe5-8288-5698c68f6166",
   },
   medicalReport: {
-    aat: "4d858599-215b-4542-a851-947da8d35a8e",
+    aat: "ab0caed5-af41-4014-a4b2-6c7af6b2206f",
     demo: "87def36d-0b9f-4374-a633-e40f46a35e94",
   },
   otherWitnessStatement: {
-    aat: "f105140a-8a49-420b-820f-e7328a47b008",
+    aat: "ad253cbf-75ae-450a-84b6-413954c3a2be",
     demo: "7f5c19a9-9613-4b84-b6c3-25b3752df5d8",
   },
 };
 
 export const DOCUMENTS: DocumentMap = {
   applicantApplication: {
-    fileName: "Parental_Responsibility_Order_C45A_draft.pdf",
+    fileName: "applicant_application.docx",
     docStoreId: getDocStoreId("applicantApplication"),
     documentCode: "applicantApplication",
     documentLabel: "Applicant application",
@@ -40,7 +40,7 @@ export const DOCUMENTS: DocumentMap = {
     documentLabel: "Medical reports",
   },
   otherWitnessStatement: {
-    fileName: "non_molestation_order_fl404a_draft.pdf",
+    fileName: "other_witness_statement.docx",
     docStoreId: getDocStoreId("otherWitnessStatement"),
     documentCode: "otherWitnessStatements",
     documentLabel: "Other witness statements",
