@@ -26,10 +26,10 @@ do not add JavaScript files to the test suite.
 ```text
 e2e/
   tests/       Playwright specs and the global setup project
-  journeys/    Reusable user journeys
-  pages/        Page-level interactions
+  journeys/    Reusable user journeys (deprecated)
+  pages/        Page-level interactions (deprecated)
   pageObjects/  Page objects and role-based page groups
-  fixtures/     Test fixtures and reusable test data
+  fixtures/     Test fixtures and reusable test data (deprecated)
   common/       Shared helpers, selectors, types, and changed-test logic
   utils/        Authentication, API, navigation, and domain utilities
   testData/     API and UI test data
@@ -41,7 +41,9 @@ ci/             CI support files
 
 > **NOTE**
 > 
-> We are currently in the middle of a transition to using a page object model so the test flow of some tests (currently the citizen tests mainly) my differ from what is expected. The main difference is that the old tests do not use page objects and instead use journeys, pages and fixtures.
+> We are currently in the middle of a transition to using a page object model so the test flow of some tests (currently the citizen tests mainly) may differ from what is expected.
+> 
+> The main difference is that the old tests do not use page objects and instead use journeys, pages and fixtures.
 
 The test flow using POM is:
 
