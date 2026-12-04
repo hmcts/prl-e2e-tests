@@ -63,8 +63,10 @@ export class OccupationOrderManageOrders12Page extends EventPage {
     name: "Enter a UK postcode",
     exact: true,
   });
-  private readonly applyFormLabel = this.page
-    .getByText("Select all that apply (Optional)", { exact: true });
+  private readonly applyFormLabel = this.page.getByText(
+    "Select all that apply (Optional)",
+    { exact: true },
+  );
   private readonly uniqueFormLabels: string[] = [
     "is entitled to occupy the address as their home",
     "has home rights in the address",

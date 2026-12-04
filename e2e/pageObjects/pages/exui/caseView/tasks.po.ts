@@ -37,6 +37,17 @@ export class TasksPage extends CaseAccessViewPage {
     await this.task.triggerNextSteps(taskName, nextStepsActionName);
   }
 
+  async verifyTaskAndTriggerNextSteps(
+    taskName: string,
+    nextStepsActionName: string,
+    userRole: UserRole,
+  ): Promise<void> {
+    // considering a WA task that is already assigned to an user
+    await this.waitForTask(taskName);
+    await this.task.assertManageActions(taskName, userRole);
+    await this.task.triggerNextSteps(taskName, nextStepsActionName);
+  }
+
   async waitForTask(taskName: string): Promise<void> {
     // refresh page until the task shows up - there can be some delay
     await expect
