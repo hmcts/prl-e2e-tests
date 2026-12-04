@@ -36,7 +36,6 @@ e2e/
   caseData/     Case payloads used by the test suite
   assets/       Files uploaded during test runs
   snapshots/    Visual-test baselines
-ci/             CI support files
 ```
 
 > **NOTE**
