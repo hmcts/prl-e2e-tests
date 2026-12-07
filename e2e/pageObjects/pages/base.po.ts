@@ -15,12 +15,17 @@ export abstract class Base {
     this.page = page;
     this.exuiHeader = new ExuiHeaderComponent(page);
     this.axeUtils = new AxeUtils(this.page);
-    this.continueButton = this.page.getByRole("button", { name: "Continue" });
-    this.previousButton = this.page.locator("button", {
-      hasText: "Previous",
+    this.continueButton = this.page.getByRole("button", {
+      name: "Continue",
+      exact: true,
     });
-    this.submitButton = this.page.locator("button", {
-      hasText: "Submit",
+    this.previousButton = this.page.getByRole("button", {
+      name: "Previous",
+      exact: true,
+    });
+    this.submitButton = this.page.getByRole("button", {
+      name: "Submit",
+      exact: true,
     });
   }
 

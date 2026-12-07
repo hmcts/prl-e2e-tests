@@ -28,12 +28,10 @@ export class MaintainCaseLinkSubmitPage extends Base {
   private readonly content: Locator = this.page.locator(Selectors.GovukText16, {
     hasText: "Check the information below carefully.",
   });
-  private readonly maintainLinkButton: Locator = this.page.locator(
-    Selectors.button,
-    {
-      hasText: "Maintain Case Links",
-    },
-  );
+  private readonly maintainLinkButton: Locator = this.page.getByRole("button", {
+    name: "Maintain Case Links",
+    exact: true,
+  });
 
   constructor(page: Page) {
     super(page);
