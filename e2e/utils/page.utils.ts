@@ -15,15 +15,14 @@ export class PageUtils {
   }
 
   async assertStrings(stringArray: string[], locator?: Locator): Promise<void> {
+    const parent = locator ?? this.page;
+
     for (const string of stringArray) {
-      // use locator if more specificity is needed
-      if (locator) {
-        await expect(locator.getByText(string, { exact: true })).toBeVisible();
-      } else {
-        await expect(
-          this.page.getByText(string, { exact: true }),
-        ).toBeVisible();
-      }
+      const element = parent
+        .getByText(string, { exact: true })
+        .and(this.page.locator(':not(.govuk-visually-hidden)'));
+
+      await expect(element).toBeVisible();
     }
   }
 }
