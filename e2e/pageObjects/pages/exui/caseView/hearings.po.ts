@@ -48,6 +48,6 @@ export class HearingsPage extends Base {
       .filter({ has: waitingToBeListedStatus });
 
     await expect(hearingRow).toBeVisible();
-    await expect(hearingRow.getByRole("cell").nth(1)).toHaveText(/^\d+$/);
+    await expect(hearingRow.getByRole("cell").nth(0)).toHaveText(/^\d+$/);
   }
 }

@@ -1,17 +1,18 @@
 import { EventPage } from "../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../common/selectors.js";
 import { CommonStaticText } from "../../../../common/commonStaticText.js";
 
 export class Fl401AddCaseNumber1Page extends EventPage {
   readonly familyManNumberInput: Locator = this.page.locator(
     "#familymanCaseNumber",
   );
-  readonly formLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: "FamilyMan case number (Optional)",
-  });
-  readonly continueButton: Locator = this.page.locator(Selectors.button, {
-    hasText: CommonStaticText.continue,
+  readonly formLabel: Locator = this.page.getByText(
+    "FamilyMan case number (Optional)",
+    { exact: true },
+  );
+  readonly continueButton: Locator = this.page.getByRole("button", {
+    name: CommonStaticText.continue,
+    exact: true,
   });
 
   constructor(page: Page) {

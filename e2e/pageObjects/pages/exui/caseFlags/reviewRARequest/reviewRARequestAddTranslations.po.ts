@@ -19,14 +19,14 @@ export class ReviewRARequestAddTranslationsPage extends Base {
   private readonly instruction: Locator = this.page.getByText(
     "Write translation for flag description or comments in the boxes provided.",
   );
-  private readonly otherDescriptionInput: Locator =
-    this.page.locator("#otherDescription");
-  private readonly otherDescriptionWelshInput: Locator = this.page.locator(
-    "#otherDescription_cy",
+  private readonly flagCommentsInput: Locator =
+    this.page.locator("#flagComment");
+  private readonly flagCommentsWelshInput: Locator = this.page.locator(
+    "#flagComment_cy",
   );
-  private readonly commentsInput: Locator = this.page.locator("#flagComment");
-  private readonly commentsWelshInput: Locator =
-    this.page.locator("#flagComment_cy");
+  private readonly reasonForChangeInput: Locator = this.page.locator("#flagUpdateComment");
+  private readonly reasonForChangeWelshInput: Locator =
+    this.page.locator("#flagUpdateComment_cy");
 
   constructor(page: Page) {
     super(page);
@@ -36,10 +36,10 @@ export class ReviewRARequestAddTranslationsPage extends Base {
     await expect(this.eventHeading).toBeVisible();
     await expect(this.pageHeading).toBeVisible();
     await expect(this.instruction).toBeVisible();
-    await expect(this.otherDescriptionInput).toBeVisible();
-    await expect(this.otherDescriptionWelshInput).toBeVisible();
-    await expect(this.commentsInput).toBeVisible();
-    await expect(this.commentsWelshInput).toBeVisible();
+    await expect(this.flagCommentsInput).toBeVisible();
+    await expect(this.flagCommentsWelshInput).toBeVisible();
+    await expect(this.reasonForChangeInput).toBeVisible();
+    await expect(this.reasonForChangeWelshInput).toBeVisible();
     await expect(this.submitButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();
   }
@@ -49,8 +49,8 @@ export class ReviewRARequestAddTranslationsPage extends Base {
     otherDescriptionWelsh,
     commentsWelsh,
   }: TranslationDetails): Promise<void> {
-    await this.otherDescriptionInput.fill(otherDescription);
-    await this.otherDescriptionWelshInput.fill(otherDescriptionWelsh);
-    await this.commentsWelshInput.fill(commentsWelsh);
+    await this.flagCommentsWelshInput.fill(commentsWelsh);
+    await this.reasonForChangeInput.fill(otherDescription);
+    await this.reasonForChangeWelshInput.fill(otherDescriptionWelsh);
   }
 }

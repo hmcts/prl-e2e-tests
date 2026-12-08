@@ -30,7 +30,7 @@ export class ReviewRARequest2Page extends Base {
     "I need to add a translation",
   );
   private readonly changeReasonTextbox: Locator = this.page.locator(
-    "#flagStatusReasonChange",
+    "#flagUpdateComment",
   );
 
   private pageUtils: PageUtils = new PageUtils(this.page);
