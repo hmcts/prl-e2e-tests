@@ -85,8 +85,6 @@ test.describe(`Service of Application task for C100 case with confidential detai
     manageCasesEventUtils,
     navigationUtils,
   }) => {
-    // Increase timeout to 5 minutes so WA task polling isn't cut off at 2 minutes
-    test.setTimeout(300_000);
 
     const caseType: solicitorCaseCreateType = "C100";
     const orderType: OrderTypes = "Parental responsibility order (C45A)";
