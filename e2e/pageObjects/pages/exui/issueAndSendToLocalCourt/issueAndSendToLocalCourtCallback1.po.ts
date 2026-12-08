@@ -3,16 +3,13 @@ import { EventPage } from "../eventPage.po.js";
 import { Selectors } from "../../../../common/selectors.js";
 
 export class IssueAndSendToLocalCourtCallback1Page extends EventPage {
-  readonly formLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: "Select from the list of courts",
-  });
+  readonly formLabel: Locator = this.page.getByText(
+    "Select from the list of courts",
+    { exact: true },
+  );
 
   readonly localCourtText: Locator = this.page.locator(Selectors.p, {
     hasText: "Let the local court admin know there’s a new case",
-  });
-
-  readonly localCourtTextH2: Locator = this.page.locator(Selectors.h2, {
-    hasText: "is currently chosen",
   });
 
   readonly courtListDropdown: Locator = this.page.locator("#courtList");
