@@ -34,7 +34,7 @@ export enum Selectors {
   GovukTextFieldLabel = ".case-field__label",
   GovukTextFieldLabel2 = "case-field-label",
   GovukText16 = ".text-16",
-  GovukFormLabel = ".form-label",
+  GovukFormLabel = ".govuk-label",
   GovukFormHint = ".form-hint",
   GovukHint = ".govuk-hint",
   ResetLink = ".search-result-reset-link",
