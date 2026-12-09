@@ -205,12 +205,13 @@ async function replyToCourtAdminJourney(
 ) {
   const { sendAndReplyToMessages, summaryPage } = actor;
 
-  await summaryPage.chooseEventFromDropdown("Send and reply to messages");
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.assertPageContents();
-  // TODO Disabled pending ticket FPET:1211
-  //await sendAndReplyToMessages.sendAndReplyToMessages1Page.verifyAccessibility();
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.selectReply();
-  await sendAndReplyToMessages.sendAndReplyToMessages1Page.clickContinue();
+  // replying to the message via WA task
+  await actor.tasksPage.goToPage();
+  await actor.tasksPage.verifyTaskAndTriggerNextSteps(
+    "Reply to the Message From PRL Swansea HCA      Subject: Test Message",
+    "Reply to Message",
+    "judge",
+  );
 
   await sendAndReplyToMessages.sendAndReplyToMessages4Page.assertPageContents(
     isJudge,

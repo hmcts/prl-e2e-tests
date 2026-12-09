@@ -1,153 +1,258 @@
 # prl-e2e-tests
 
-## Brief introduction
+End-to-end test suite for HMCTS Private Law applications. The repository uses
+Playwright and TypeScript to test Citizen, Manage Cases, and supporting
+Private Law journeys.
 
-This application uses Playwright.ts as both a test runner, and framework, and node.js as a runtime environment. It makes use of axe-core accessibility tools, and does not require a SauceLabs tunnel or subscription to run in crossbrowser mode. The tests are set to run five concurrently, this can be altered in the Playwright.config.ts file, as well as timeouts, and other small changes.
+## Technology
 
-We make use of TypeScript, and follow the strict type declarations, no .js files should appear in this repository as .js is disabled.
+- [Playwright](https://playwright.org/) for browser automation and test running
+- TypeScript with strict workspace conventions
+- Axe Core through `@hmcts/playwright-common` for accessibility checks
+- Playwright HTML reports and traces/screenshots for test diagnostics
+- Yarn 4.19.0 and Node.js
+- Docker for a consistent visual-test environment
 
-Should you wish to contribute, please reach out to the PRL team for permissions.
+The current Node.js requirements are:
 
-The project is structured in the following manner:
+- `package.json`: Node.js `>=20.11.1`
+- `.nvmrc`: Node.js `24.23.0`
 
-                        ┌──────────────────┐
-                        │                  │
-                        │      Tests       │
-                        │                  │
-                        └────────▲─────────┘
-                                 │
-                                 │
-                        ┌──────────────────┐
-                        │                  │
-                        │     Journeys     │
-                        │                  │
-                        └────────▲─────────┘
-                                 │
-                                 │
-                        ┌────────────────┐
-                        │                │
-                  ┌─────►      Pages     ◄─────┐
-                  │     │                │     │
-                  │     └────────────────┘     │
-                  │                            │
-          ┌───────┴───────────┐        ┌───────┴───────┐
-          │                   │        │               │
-          │     Selectors     │        │    Content    │
-          │                   │        │               │
-          └───────────────────┘        └───────────────┘
+Use Node.js 24.23.0 when possible. This repository uses ESM and TypeScript;
+do not add JavaScript files to the test suite.
 
-### Requirements
+## Repository structure
 
-To run the application on your pc, please ensure you have the following:
+```text
+e2e/
+  tests/       Playwright specs and the global setup project
+  journeys/    Reusable user journeys (deprecated)
+  pages/        Page-level interactions (deprecated)
+  pageObjects/  Page objects and role-based page groups
+  fixtures/     Test fixtures and reusable test data (deprecated)
+  common/       Shared helpers, selectors, types, and changed-test logic
+  utils/        Authentication, API, navigation, and domain utilities
+  testData/     API and UI test data
+  caseData/     Case payloads used by the test suite
+  assets/       Files uploaded during test runs
+  snapshots/    Visual-test baselines
+```
 
-Node.JS >v22.0.0
+> **NOTE**
+> 
+> We are currently in the middle of a transition to using a page object model so the test flow of some tests (currently the citizen tests mainly) may differ from what is expected.
+> 
+> The main difference is that the old tests do not use page objects and instead use journeys, pages and fixtures.
 
-### Running the application locally.
+The test flow using POM is:
 
-Please install the dependencies with the following cmd:
+```text
+Tests -> Page objects -> Selectors and test data
+```
 
-`yarn setup`
 
-This will run this [custom script](https://github.com/hmcts/prl-e2e-tests/blob/master/package.json#L31) defined in the package.json.
+The test flow for tests yet to be refactored is:
 
-Should you wish to run a test locally, I recommend using Intellij Aqua, and you can press the green play button against any of the tests defined in \_\_\_.test.ts.
-Should you wish to run in headed mode, you can select modify run configuration, and then change the playwright options, the following are recommended:
-`--project chromium --headed`
-This runs a test in Chrome, whilst headed.
+```text
+Tests -> Journeys -> Pages -> fixtures
+```
 
-Should you need to change or create new azure secrets you can run the `yarn get-secrets prl-aat` from your local prl-e2e-tests directory to generate a new .env file containing the new or updated secrets.
+The Playwright configuration is in `playwright.config.ts`. It:
 
-### Our Jenkins configuration
+- Uses `e2e/tests` as the test directory
+- Runs the `global.setup.ts` project before browser projects
+- Runs with three workers by default
+- Uses a six-minute test timeout and a 20-second assertion timeout
+- Includes Chrome, Firefox, WebKit, Chromium, Edge, mobile Chrome, and mobile
+  WebKit projects
+- Stores screenshot baselines below `e2e/snapshots`
 
-Should you wish to run the pipeline, you can do so by accessing it in Jenkins, and if you wish to run it against a specific URL, for example a PR branch, the "Build with parameters" is configured to allow you to do so, as well as skip certain applications being tested.
+## Local setup
 
-### Test Tagging Guidelines
+Install and activate the repository's Node.js and Yarn versions:
 
-We use the following test tags to categorise and manage our test suite:
+```bash
+nvm use
+corepack enable
+yarn --version
+```
 
-- `@nightly`: For tests to be included in the nightly pipeline.
-- `@smoke`: For tests to be included in the master pipeline.
-- `@regression`: For tests that should only be run as part of major regression testing (e.g., releases or significant changes).
-- `@accessibility`: For tests utilising axe-core to check accessibility.
-- `@errorMessage`: For tests that trigger and verify error messages.
-- `@visual`: For tests that use screenshots for PDF comparison
+Install dependencies:
 
-#### Tagging Rules
+```bash
+yarn install
+```
 
-1. **General Tagging:**
-   - Tag all tests with `@regression`, unless the test is specifically for accessibility.
-2. **Nightly Pipeline Tests:**
-   - Identify tests for `@nightly`.
+The `setup` script is intended to install dependencies, retrieve AAT secrets,
+and install browsers:
 
-3. **Accessibility Tests:**
-   - Add accessibility tag `@accessibility` for tests that are run in nightly.
+```bash
+yarn setup
+```
 
-4. **Smoke Tests:**
-   - For critical path tests that ensure key functionality is operational, tag them with `@smoke` for inclusion in the master pipeline.
+Before running `yarn setup`, confirm that the repository's approved Azure
+secret-retrieval setup is available in your local environment and you are connected to the F5 VPN. Keep credentials
+in `.env` or your approved secret store; `.env` is excluded from Git and must
+not be committed.
 
-5. **Error Message Validation:**
-   - Tests designed to validate error messages should be tagged with `@errorMessage`. These typically would not be run as part of the nightly pipeline
+The suite has AAT defaults for the Citizen and Manage Cases applications, but
+the target URLs can be overridden in config.utils.ts:
 
-### Notes
+```text
+CITIZEN_FRONTEND_BASE_URL
+MANAGE_CASES_BASE_URL
+MANAGE_ORGANISATION_BASE_URL
+EDGE_CASE_BASE_URL
+```
 
-- Each test can have multiple tags if it fits into more than one category.
-- Regularly review test tagging to maintain a well-organised and efficient test suite.
+Valid environment detection is based on URLs containing `aat`, `demo`,
+`preview`, or `ithc`. Preview runs derive additional CCD and COS API URLs from
+the configured Manage Cases URL.
 
-## Additional Documents:
+## Running tests
 
-- [How to use our helper functions](https://cjscommonplatform.sharepoint.com/sites/PrivateLawQA/SitePages/Helper-Functions.aspx)
-- [Testing endpoints used in our repo](https://cjscommonplatform.sharepoint.com/sites/PrivateLawQA/SitePages/Testing-endpoints.aspx)
-- [Using azure secrets](https://cjscommonplatform.sharepoint.com/sites/PrivateLawQA/SitePages/Using-azure-secrets.aspx)
--
+Run a single spec in Chromium:
 
-## Accessibility Testing
+```bash
+yarn playwright test e2e/tests/path/to/test.spec.ts --project chromium
+```
 
-`AxeTest` runs accessibility checks using [Axe Core](https://www.deque.com/axe/) in Playwright. We import the fixture from the HMCTS playwright common library.
+Run headed:
 
-### Usage:
+```bash
+yarn playwright test e2e/tests/path/to/test.spec.ts --project chromium --headed
+```
+
+Run by tag:
+
+```bash
+yarn playwright test e2e/tests/manageCases --project chromium --grep @smoke
+yarn playwright test e2e/tests/citizen --project chromium --grep @nightly
+yarn playwright test e2e/tests/manageCases --project chromium --grep @accessibility
+```
+
+`global.setup.ts` signs in shared test roles and retrieves API tokens before the
+browser tests run. Do not run environment-dependent tests against an environment
+unless you have the required accounts and approved test data.
+
+### Package scripts
+
+| Script                                   | Purpose                                                  |
+| ---------------------------------------- | -------------------------------------------------------- |
+| `yarn lint`                              | Formats files, runs TypeScript checking, and runs ESLint |
+| `yarn test:changes`                      | Installs Playwright browsers and runs changed tests      |
+| `yarn test:manageCasesSmoke`             | Manage Cases smoke tests in Chromium                     |
+| `yarn test:manageCasesChrome`            | Manage Cases nightly tests in Chromium                   |
+| `yarn test:manageCasesFirefox`           | Manage Cases smoke tests in Firefox                      |
+| `yarn test:manageCasesSafari`            | Manage Cases smoke tests in WebKit                       |
+| `yarn test:manageCasesAccessibility`     | Manage Cases accessibility tests in Chromium             |
+| `yarn test:manageCasesVisual`            | Manage Cases visual tests in Chromium                    |
+| `yarn test:citizenSmoke`                 | Citizen smoke tests in Chromium                          |
+| `yarn test:citizenFrontendChrome`        | Citizen nightly tests in Chromium                        |
+| `yarn test:citizenFrontendFirefox`       | Citizen smoke tests in Firefox                           |
+| `yarn test:citizenFrontendSafari`        | Citizen smoke tests in WebKit                            |
+| `yarn test:citizenFrontendAccessibility` | Citizen accessibility tests in Chromium                  |
+
+Prefix scripts with `yarn` if Corepack is not configured globally.
+
+## Test tagging guidelines
+
+Tags are included in test titles and selected with Playwright's `--grep` option:
+
+- `@nightly`: Tests run as part of scheduled nightly coverage
+- `@smoke`: Critical paths run for master and smoke pipelines
+- `@regression`: Tests used for broader regression coverage
+- `@accessibility`: Tests that run axe audits
+- `@errorMessage`: Tests that validate error messages
+- `@visual`: Tests that compare screenshots
+
+Tagging conventions:
+
+1. Tag regression coverage with `@regression`.
+2. Add `@nightly` to tests intended for scheduled nightly runs.
+3. Add `@accessibility` to tests that perform accessibility audits.
+4. Add `@smoke` only to critical, reliable smoke journeys.
+5. Add `@errorMessage` to tests designed to validate error messages.
+6. A test may have multiple tags. Keep tags aligned with the pipeline and the
+   behaviour being verified.
+
+## Accessibility testing
+
+Accessibility tests use Axe through `@hmcts/playwright-common`. Import the Axe
+fixture or utility where it is needed and run an audit at the relevant point in
+the journey:
 
 ```typescript
 import { AxeUtils } from "@hmcts/playwright-common";
 
-if (accessibilityTest) {
-  await new AxeUtils(page).audit();
-}
-
-//to exclude elements you can use
-await new AxeUtils(page).audit({
-  exclude: "element-to-be-excluded-from-accessibility-test",
-}); //reason element is excluded (e.g. bug ticket reference, false positive example link)
+await new AxeUtils(page).audit();
 ```
 
-**Note**: if you exclude an element, ensure there is a comment explaining why it is excluded or a bug ticket reference.
+If there is a need to exclude a page from accessibility check you must include an explanatory comment or bug ticket reference.
 
-## Visual Testing
+## Visual testing
 
-Visual testing in playwright is the process of comparing an expected screenshot of the page with the actual screenshot of the page. However, there are a few things to consider when using visual tests.
+Visual tests compare expected screenshots with screenshots produced during a
+test run. Operating system, browser, browser version, and viewport must remain
+consistent between snapshot creation and comparison.
 
-### Recording snapshots
+To update snapshots:
 
-In order to match screenshots, they need to be the same. Therefore things like OS, Browser and viewport need to be consistent when creating the snapshots and when running the tests. This is also reflected in the way playwright names the screenshots (although you can choose your own names/rename the generated screenshots).
-As a solution to this, it's recommended to use Docker to both create the snapshots and run the tests (locally and on CI).
+```bash
+yarn playwright test e2e/tests/path/to/test.spec.ts \
+  --project chromium --update-snapshots
+```
 
-You may also have some UI changes to your service, in which you will need to re-generate any snapshots. Playwright provides a `--update-snapshots` flag to do this.
+Playwright screenshot assertions support options such as `clip`, `mask`,
+`maxDiffPixelRatio`, and `maxDiffPixels` for intentionally dynamic or
+non-critical areas. Use a visual test only for behaviour that is difficult to
+automate reliably or is visually critical.
 
-### Which features to visual test?
+### Docker visual-test environment
 
-Visual tests are better focused on features that are difficult to automate, where the UI is not consistently changing or where the UI is considered critical to the usage of the service.
+Build and start the repository's Playwright container:
 
-### Handling dynamic data
+```bash
+yarn start-visual-container
+```
 
-Your feature may have dynamic data that could skew visual testing results, fortunately you can use the following options in `toHaveScreenshot()` to mitigate this.
+The container mounts the repository at `/prl-e2e-tests`, uses host networking,
+and provides an isolated shell through Docker Compose. Run Playwright commands
+inside the container to keep browser and snapshot environments consistent. 
+This is most essential when comparing snapshots because our Jenkins pipelines run on Linux environments so we must take snapshots on the environment to ensure the snapshots match.
 
-- `clip` - This will choose a select area to screenshot. Useful if you do not want to test the whole page.
-- `mask` - This will mask a given locator(s) and be exempt from the comparison test.
-- `maxDiffPixelRatio` - This is the ratio of pixels that can be different, likewise `maxDiffPixels` can be used to provide a number of pixels rather than ratio.
+## Linting and validation
 
-See examples in the [tests](https://github.com/hmcts/tcoe-playwright-example/blob/master/playwright-e2e/tests/visual-tests.spec.ts) and the [playwright docs](https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-screenshot-2) for other options.
+Run the repository checks:
 
-### Running the visual tests locally
+```bash
+yarn lint
+```
 
-Run the following command to run the visual container (from the Dockerfile):
-`yarn start-visual-container`
-This will build the playwright-container image if it doesn't already exist and also start the docker container (via docker-compose.yaml)
+This formats the workspace with Prettier, runs the TypeScript compiler, and runs
+ESLint. For a smaller validation loop, run:
+
+```bash
+yarn prettier . --check
+yarn tsc -p tsconfig.json
+yarn eslint .
+```
+
+## Jenkins and CI
+
+- `Jenkinsfile_CNP` contains pull request and master pipeline configuration,
+  including changed-test runs and Citizen/Manage Cases smoke suites.
+- `Jenkinsfile_nightly` contains scheduled and parameterised nightly runs,
+  browser selection, custom tags/tests, snapshot updates, and report
+  publication.
+
+Both pipelines support target URLs and environment parameters. They load secrets
+from Azure Key Vault and publish Playwright reports and artifacts.
+
+Is it worth noting that pull requests will use `Jenkinsfile_CNP` and changed tests will only run on a pull request if there is a change to the specific spec file. See `yarn test:changes`.
+
+## Additional resources
+
+- [Security policy](security.md)
+- [HMCTS Playwright common library](https://www.npmjs.com/package/@hmcts/playwright-common)
+- [Playwright documentation](https://playwright.dev/)
