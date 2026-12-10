@@ -1,6 +1,5 @@
 import { test } from "../../../fixtures.ts";
 import config from "../../../../utils/config.utils.ts";
-import { Helpers } from "../../../../common/helpers.js";
 import { solicitorCaseCreateType } from "../../../../common/types.js";
 import { JudgePagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/judgePages.js";
 import { CaseWorkerPagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/caseWorkerPages.js";
@@ -128,12 +127,12 @@ async function listOnNoticeJourney(
   caseManager: CaseManagerPagesGroup,
   data,
 ) {
-  const { listOnNotice, summaryPage, caseNotesPage } = judge;
+  const { listOnNotice, summaryPage, caseNotesPage, tasksPage: judgeTasksPage } = judge;
 
   //For C100 cases
   if (caseType === "C100") {
-    await Helpers.waitForTask(judge.page, "Gatekeeping");
-    await Helpers.chooseEventFromDropdown(judge.page, "List on notice");
+    await judgeTasksPage.waitForTask("Gatekeeping");
+    await judgeTasksPage.chooseEventFromDropdown("List on notice");
 
     await listOnNotice.listOnNotice1Page.assertPageContents();
     await listOnNotice.listOnNotice1Page.verifyAccessibility();
@@ -147,16 +146,17 @@ async function listOnNoticeJourney(
     await listOnNotice.listOnNotice3Page.assertPageContents();
     await listOnNotice.listOnNotice3Page.verifyAccessibility();
     await listOnNotice.listOnNotice3Page.clickSubmit();
+    await summaryPage.alertBanner.assertEventAlert(caseRef, "List on notice");
 
-    await Helpers.clickTab(judge.page, "Tasks");
-    await Helpers.waitForTaskToDisappear(judge.page, "Gatekeeping");
+    await judgeTasksPage.goToPage();
+    await judgeTasksPage.waitForTaskToDisappear("Gatekeeping");
   }
 
   //For FL401 cases
   if (caseType === "FL401") {
-    await Helpers.waitForTask(judge.page, "Directions on Issue");
-    await Helpers.assignTaskToMe(judge.page, "Directions on Issue");
-    await Helpers.chooseEventFromDropdown(judge.page, "List on notice");
+    await judgeTasksPage.waitForTask("Directions on Issue");
+    await judgeTasksPage.task.assignTaskToMe("Directions on Issue");
+    await judgeTasksPage.chooseEventFromDropdown("List on notice");
 
     await listOnNotice.fl401ListOnNotice2Page.assertPageContents();
     await listOnNotice.fl401ListOnNotice2Page.verifyAccessibility();
@@ -176,8 +176,8 @@ async function listOnNoticeJourney(
 
     //***** Assertions  ********** //
     await summaryPage.alertBanner.assertEventAlert(caseRef, "List on notice");
-    await Helpers.clickTab(judge.page, "Tasks");
-    await Helpers.waitForTaskToDisappear(judge.page, "Directions on Issue");
+    await judgeTasksPage.goToPage();
+    await judgeTasksPage.waitForTaskToDisappear("Directions on Issue");
   }
 
   // check case notes are updated
@@ -197,8 +197,9 @@ async function listOnNoticeJourney(
     caseRef,
     "tasks",
   );
-  await Helpers.waitForTask(
-    caseWorker.page,
+
+  const { tasksPage: caseWorkerTasksPage } = caseWorker;
+  await caseWorkerTasksPage.waitForTask(
     "Listing instructions (refer to case notes)",
   );
 
@@ -208,8 +209,9 @@ async function listOnNoticeJourney(
     caseRef,
     "tasks",
   );
-  await Helpers.waitForTask(
-    caseManager.page,
+
+  const { tasksPage: caseManagerTasksPage } = caseManager;
+  await caseManagerTasksPage.waitForTask(
     "Listing instructions (refer to case notes)",
   );
 }

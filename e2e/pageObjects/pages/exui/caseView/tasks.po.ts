@@ -72,4 +72,36 @@ export class TasksPage extends CaseAccessViewPage {
       )
       .toBeTruthy();
   }
+
+  async waitForTaskToDisappear(taskName: string) {
+    // Refresh page until the task disappears - there can be some delay
+
+    await this.page
+      .locator(Selectors.h2, {
+        hasText: "Active tasks",
+      })
+      .waitFor();
+
+    await expect
+      .poll(
+        async () => {
+          const visible = await this.page
+            .locator(Selectors.strong, {
+              hasText: taskName,
+            })
+            .isVisible();
+          if (visible) {
+            await this.page.reload();
+          }
+          return !visible;
+        },
+        {
+          // Allow 10s delay before retrying
+          intervals: [10_000],
+          // Allow up to a minute for it to disappear
+          timeout: 100_000,
+        },
+      )
+      .toBeTruthy();
+  }
 }

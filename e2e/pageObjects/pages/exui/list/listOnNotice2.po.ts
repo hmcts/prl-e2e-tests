@@ -10,7 +10,7 @@ export class ListOnNotice2Page extends EventPage {
     },
   );
   private readonly reasonHint: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText:
         "You can include additional reasons which may not have been previously listed.",

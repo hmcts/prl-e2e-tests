@@ -18,18 +18,22 @@ export class AddBarrister1Page extends EventPage {
   private readonly barristerOrg: Locator = this.page
     .locator("#search-org-text")
     .first();
-  private readonly textLabel1: Locator = this.page.locator(Selectors.Span, {
-    hasText: "For which party do you want to add a barrister?",
-  });
-  private readonly textLabel2: Locator = this.page.locator(Selectors.Span, {
-    hasText: "First names of the barrister",
-  });
-  private readonly textLabel3: Locator = this.page.locator(Selectors.Span, {
-    hasText: "Last name of the barrister",
-  });
-  private readonly textLabel4: Locator = this.page.locator(Selectors.Span, {
-    hasText: "Email address of the barrister",
-  });
+  private readonly textLabel1: Locator = this.page.getByText(
+    "For which party do you want to add a barrister?",
+    { exact: true },
+  );
+  private readonly textLabel2: Locator = this.page.getByText(
+    "First names of the barrister",
+    { exact: true },
+  );
+  private readonly textLabel3: Locator = this.page.getByText(
+    "Last name of the barrister",
+    { exact: true },
+  );
+  private readonly textLabel4: Locator = this.page.getByText(
+    "Email address of the barrister",
+    { exact: true },
+  );
   private readonly govUkHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText:
       " You can only search for organisations already registered with MyHMCTS. For example, you can search by organisation name or address. ",

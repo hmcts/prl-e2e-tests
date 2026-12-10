@@ -17,8 +17,8 @@ export class ManageDocumentsNew1Page extends EventPage {
   readonly heading3: Locator = this.page.locator(Selectors.headingH3, {
     hasText: "Add a document",
   });
-  readonly removeButton: Locator = this.page.locator(Selectors.button, {
-    hasText: CommonStaticText.remove,
+  readonly removeButton: Locator = this.page.getByRole("button", {
+    name: CommonStaticText.remove,
   });
   readonly warningText: Locator = this.page.locator(
     Selectors.GovukWarningText,

@@ -1,6 +1,5 @@
 import { test } from "../../../fixtures.ts";
 import config from "../../../../utils/config.utils.ts";
-import { Helpers } from "../../../../common/helpers.js";
 import { solicitorCaseCreateType } from "../../../../common/types.js";
 import { JudgePagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/judgePages.js";
 import { CaseWorkerPagesGroup } from "../../../../pageObjects/roleBasedGroupedPages/caseWorkerPages.js";
@@ -103,16 +102,21 @@ async function listWithoutNoticeJourney(
   caseManager: CaseManagerPagesGroup,
   data,
 ) {
-  const { listWithoutNotice, summaryPage, caseNotesPage } = judge;
+  const {
+    listWithoutNotice,
+    summaryPage,
+    caseNotesPage,
+    tasksPage: judgeTasksPage,
+  } = judge;
 
   if (caseType === "C100") {
-    await Helpers.waitForTask(judge.page, "Gatekeeping");
+    await judgeTasksPage.waitForTask("Gatekeeping");
   } else {
-    await Helpers.waitForTask(judge.page, "Directions on Issue");
-    await Helpers.assignTaskToMe(judge.page, "Directions on Issue");
+    await judgeTasksPage.waitForTask("Directions on Issue");
+    await judgeTasksPage.task.assignTaskToMe("Directions on Issue");
   }
 
-  await Helpers.chooseEventFromDropdown(judge.page, "List without notice");
+  await judgeTasksPage.chooseEventFromDropdown("List without notice");
   await listWithoutNotice.listWithoutNotice1Page.assertPageContents();
   await listWithoutNotice.listWithoutNotice1Page.verifyAccessibility();
   await listWithoutNotice.listWithoutNotice1Page.giveInstructions(
@@ -136,11 +140,12 @@ async function listWithoutNoticeJourney(
     caseRef,
     "List without notice",
   );
-  await Helpers.clickTab(judge.page, "Tasks");
+
+  await judgeTasksPage.goToPage();
   if (caseType === "C100") {
-    await Helpers.waitForTaskToDisappear(judge.page, "Gatekeeping");
+    await judgeTasksPage.waitForTaskToDisappear("Gatekeeping");
   } else {
-    await Helpers.waitForTaskToDisappear(judge.page, "Directions on Issue");
+    await judgeTasksPage.waitForTaskToDisappear("Directions on Issue");
   }
 
   // check case notes are updated
@@ -160,8 +165,9 @@ async function listWithoutNoticeJourney(
     caseRef,
     "tasks",
   );
-  await Helpers.waitForTask(
-    caseWorker.page,
+
+  const { tasksPage: caseWorkerTasksPage } = caseWorker;
+  await caseWorkerTasksPage.waitForTask(
     "List without notice hearing (see case notes)",
   );
 
@@ -171,8 +177,9 @@ async function listWithoutNoticeJourney(
     caseRef,
     "tasks",
   );
-  await Helpers.waitForTask(
-    caseManager.page,
+
+  const { tasksPage: caseManagerTasksPage } = caseWorker;
+  await caseManagerTasksPage.waitForTask(
     "List without notice hearing (see case notes)",
   );
 }
