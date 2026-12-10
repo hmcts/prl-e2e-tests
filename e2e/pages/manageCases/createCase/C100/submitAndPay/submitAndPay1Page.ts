@@ -57,7 +57,7 @@ export class SubmitAndPay1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay1Content.formLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${SubmitAndPay1Content.formLabel}")`,
         1,
       ),
       expect(
@@ -101,7 +101,7 @@ export class SubmitAndPay1Page {
   }: fillInFieldsOptions): Promise<void> {
     await page.click(`${UniqueSelectors.confidentialityDisclaimer}`);
     await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitAndPay1Content.continue}")`,
     );
   }
 }

@@ -131,7 +131,7 @@ export class LitigationCapacitySubmitPage {
 
   private static async continue(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${LitigationCapacitySubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${LitigationCapacitySubmitContent.continue}")`,
     );
   }
 }

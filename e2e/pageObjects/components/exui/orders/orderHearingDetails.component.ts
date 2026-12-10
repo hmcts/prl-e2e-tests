@@ -223,7 +223,7 @@ export class OrderHearingDetailsComponent {
         .selectOption(hearingType);
     }
     await this.page
-      .getByRole("textbox", { name: "Please enter a date and time" })
+      .getByRole("textbox", { name: "Enter date and time" })
       .fill(hearingDateAndTime);
     if (estimatedTime) {
       if (estimatedTime.days) {

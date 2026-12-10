@@ -73,7 +73,7 @@ export class RelationshipToRespondent1Page {
         10,
         RelationshipToRespondent1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -83,7 +83,7 @@ export class RelationshipToRespondent1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -112,7 +112,7 @@ export class RelationshipToRespondent1Page {
       `${respondentRelationshipSelector}${relationshipToRespondent}`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent1Content.continue}")`,
     );
   }
 }

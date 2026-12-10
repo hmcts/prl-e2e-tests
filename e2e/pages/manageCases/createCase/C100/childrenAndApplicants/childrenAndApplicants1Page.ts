@@ -101,7 +101,7 @@ export class ChildrenAndApplicants1Page {
         4,
         ChildrenAndApplicants1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
@@ -121,7 +121,7 @@ export class ChildrenAndApplicants1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicants1Content.button}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndApplicants1Content.button}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -176,14 +176,14 @@ export class ChildrenAndApplicants1Page {
       await page.locator(`${UniqueSelectors.childLiveWithApplicantNo}`).click();
     }
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicants1Content.button}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndApplicants1Content.button}")`,
     );
   }
 
   private static async handleOtherRelationship(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildrenAndApplicants1Content.formLabelApplicantRelationshipOther}")`,
+      `${Selectors.GovukLabel}:text-is("${ChildrenAndApplicants1Content.formLabelApplicantRelationshipOther}")`,
       1,
     );
     await page.fill(

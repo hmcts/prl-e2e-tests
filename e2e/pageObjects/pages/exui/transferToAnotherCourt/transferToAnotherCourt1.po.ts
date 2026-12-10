@@ -47,32 +47,32 @@ export class TransferToAnotherCourt1Page extends EventPage {
   ];
 
   readonly caReasonForTransferLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "The child lives in another jurisdiction.",
     },
   );
   readonly daReasonForTransferLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "A party lives in a different court's jurisdiction",
     },
   );
 
   readonly formLabelCourtName: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Enter court's name (Optional)",
     },
   );
   readonly formLabelCourtEmailAddress: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Enter email address (Optional)",
     },
   );
   readonly formLabelAnotherReasonForTransferDetails: Locator =
-    this.page.locator(Selectors.GovukFormLabel, {
+    this.page.locator(Selectors.GovukLabel, {
       hasText: "State why this case should be transferred to another court.",
     });
 

@@ -15,7 +15,7 @@ export class TypeOfApplicationPage extends CreateCasePage {
     `${Selectors.p}:text-is("Which application are you applying for ?")`,
   );
   private readonly courtNavHint: Locator = this.page.locator(
-    `${Selectors.GovukFormHint}:text-is("Questions marked with a * need to be completed before you can create a case")`,
+    `${Selectors.GovukHint}:text-is("Questions marked with a * need to be completed before you can create a case")`,
   );
 
   private readonly caseTypeRadios: Record<solicitorCaseCreateType, Locator> = {
@@ -50,12 +50,12 @@ export class TypeOfApplicationPage extends CreateCasePage {
     if (!isDummyCase) {
       await expect(this.retentionWarning).toBeVisible();
     }
-    await this.assertTextContent(Selectors.GovukFormLabel, this.caseTypeLabels);
+    await this.assertTextContent(Selectors.GovukLabel, this.caseTypeLabels);
   }
 
   /** The CourtNav question only appears once FL401 has been selected. */
   async assertCourtNavQuestion(): Promise<void> {
-    await this.assertTextContent(Selectors.GovukFormLabel, [
+    await this.assertTextContent(Selectors.GovukLabel, [
       this.courtNavLabel,
     ]);
     await expect(this.courtNavHint).toBeVisible();

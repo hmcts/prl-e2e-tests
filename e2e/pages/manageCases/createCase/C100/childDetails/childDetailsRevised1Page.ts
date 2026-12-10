@@ -72,17 +72,24 @@ export class ChildDetailsRevised1Page {
       ),
       Helpers.checkGroup(
         page,
-        16,
+        13,
         ChildDetailsRevised1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
+      ),
+      Helpers.checkGroup(
+        page,
+        3,
+        ChildDetailsRevised1Content,
+        `fieldSetLegend`,
+        `${Selectors.GovukFieldsetLegend}`,
       ),
       Helpers.checkGroup(
         page,
         2,
         ChildDetailsRevised1Content,
         `formHint`,
-        `${Selectors.GovukFormHint}`,
+        `${Selectors.GovukHint}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
@@ -133,14 +140,14 @@ export class ChildDetailsRevised1Page {
     );
     await page.selectOption(`${uniqueSelectors.parentDropdown}`, { index: 1 });
     await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildDetailsRevised1Content.continue}")`,
     );
   }
 
   private static async handleOtherChildGender(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised1Content.formLabelChildGenderOptional}")`,
+      `${Selectors.GovukLabel}:text-is("${ChildDetailsRevised1Content.formLabelChildGenderOptional}")`,
       1,
     );
     await page.fill(

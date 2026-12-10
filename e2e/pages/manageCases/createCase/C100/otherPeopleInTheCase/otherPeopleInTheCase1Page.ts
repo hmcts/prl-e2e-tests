@@ -107,10 +107,10 @@ export class OtherPeopleInTheCase1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -143,7 +143,7 @@ export class OtherPeopleInTheCase1Page {
     await page.click(`${UniqueSelectors.applicantContactNumberYes}`);
     await page.waitForTimeout(5000);
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -178,7 +178,7 @@ export class OtherPeopleInTheCase1Page {
   ): Promise<void> {
     if (!errorMessaging) {
       await page.click(
-        `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
+        `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
       );
     }
     await this.checkFormLabelsWhenAddNewClicked(page);
@@ -253,7 +253,7 @@ export class OtherPeopleInTheCase1Page {
       );
       await page
         .locator(
-          `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
+          `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
         )
         .first()
         .click();
@@ -353,7 +353,7 @@ export class OtherPeopleInTheCase1Page {
     }
     await page.waitForTimeout(2000);
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
     );
   }
 
@@ -366,16 +366,16 @@ export class OtherPeopleInTheCase1Page {
         12,
         OtherPeopleInTheCase1Content,
         "formLabel",
-        Selectors.GovukFormLabel,
+        Selectors.GovukLabel,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.gender} > ${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel13}")`,
+        `${HiddenFields.gender} > ${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel13}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.lessThan5Years} > ${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel14}")`,
+        `${HiddenFields.lessThan5Years} > ${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel14}")`,
         1,
       ),
     ]);
@@ -384,7 +384,7 @@ export class OtherPeopleInTheCase1Page {
   private static async preferredGenderValidation(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel5}")`,
+      `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel5}")`,
       1,
     );
   }
@@ -393,12 +393,12 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelDateOfBirth}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelDateOfBirth}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${OtherPeopleInTheCase1Content.formHint1}")`,
+        `${Selectors.GovukHint}:text-is("${OtherPeopleInTheCase1Content.formHint1}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -422,7 +422,7 @@ export class OtherPeopleInTheCase1Page {
   private static async placeOfBirthValidation(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPlaceOfBirth}")`,
+      `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPlaceOfBirth}")`,
       1,
     );
   }
@@ -431,7 +431,7 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPostcode}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPostcode}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -490,7 +490,7 @@ export class OtherPeopleInTheCase1Page {
   private static async checkApplicantAddress5Years(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantAddressLessThan5Years}")`,
+      `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantAddressLessThan5Years}")`,
       1,
     );
   }
@@ -499,7 +499,7 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantEmailAddress}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantEmailAddress}")`,
         1,
       ),
     ]);
@@ -508,7 +508,7 @@ export class OtherPeopleInTheCase1Page {
   private static async checkContactNumber(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantContactNumber}")`,
+      `${Selectors.GovukLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantContactNumber}")`,
       1,
     );
   }

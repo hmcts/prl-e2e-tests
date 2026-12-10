@@ -230,7 +230,7 @@ export class ApplicantDetailsSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SubmitContent.saveAndContinue}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitContent.saveAndContinue}")`,
     );
   }
 }

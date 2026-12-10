@@ -49,7 +49,7 @@ export class StatementOfTruth3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${StatementOfTruth3Content.formLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${StatementOfTruth3Content.formLabel1}")`,
         1,
       ),
     ]);
@@ -60,7 +60,7 @@ export class StatementOfTruth3Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth3Content.submit}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth3Content.submit}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -84,7 +84,7 @@ export class StatementOfTruth3Page {
   private static async fillInFields(page: Page): Promise<void> {
     await page.selectOption(inputIDs.courtSelection, { index: 1 });
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth3Content.submit}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth3Content.submit}")`,
     );
   }
 }

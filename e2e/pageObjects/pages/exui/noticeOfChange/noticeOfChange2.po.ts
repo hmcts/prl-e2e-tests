@@ -16,11 +16,11 @@ export class NoticeOfChange2Page extends Base {
     hasText: `You must enter the client details exactly as they're written on the case, including any mistakes. If the client's name is Smyth but it has been labelled \"Smith\", you should enter Smith. Please ensure that you are only performing a notice of change on behalf of the client that you are representing.`,
   });
   private readonly textLabel2: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     { hasText: "Your client's first name" },
   );
   private readonly textLabel3: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     { hasText: "Your client's last name" },
   );
 

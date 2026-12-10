@@ -38,7 +38,7 @@ export class DraftAnOrder17Page extends EventPage {
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
       this.page.locator(
-        `#hasJudgeProvidedHearingDetails ${Selectors.GovukFormLabel}`,
+        `#hasJudgeProvidedHearingDetails ${Selectors.GovukLabel}`,
       ),
     );
     await expect(this.continueButton).toBeVisible();

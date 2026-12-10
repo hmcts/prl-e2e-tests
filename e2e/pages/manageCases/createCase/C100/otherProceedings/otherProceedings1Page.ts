@@ -125,7 +125,7 @@ export class OtherProceedings1Page {
         4,
         OtherProceedingsContent,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -165,7 +165,7 @@ export class OtherProceedings1Page {
       });
     }
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
     );
   }
 
@@ -179,14 +179,14 @@ export class OtherProceedings1Page {
       1,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.addNew}")`,
     );
     await Helpers.checkGroup(
       page,
       26,
       OtherProceedingsContent,
       "proceedingsFormLabel",
-      `${Selectors.GovukFormLabel}`,
+      `${Selectors.GovukLabel}`,
     );
     for (const checkbox of Object.values(checkboxIDs)) {
       await page.click(checkbox);
@@ -235,7 +235,7 @@ export class OtherProceedings1Page {
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(inputIDs.radioYes);
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.addNew}")`,
     );
     const textKeys = [
       "startDateDay",
@@ -251,7 +251,7 @@ export class OtherProceedings1Page {
       await page.fill(inputIDs[inputKey], invalidDateFields[invalidInputKey]);
     }
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -275,10 +275,10 @@ export class OtherProceedings1Page {
       ),
     ]);
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.remove}")`,
     );
     await page.click(
-      `${modalSelector}${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
+      `${modalSelector}${Selectors.GovukButton}:text-is("${OtherProceedingsContent.remove}")`,
     );
   }
 }

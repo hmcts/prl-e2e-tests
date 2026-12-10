@@ -7,7 +7,7 @@ export class ListWithoutNotice1Page extends EventPage {
     hasText: "Next hearing details",
   });
   private readonly adminHearingLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Give admin hearing instructions",
     },

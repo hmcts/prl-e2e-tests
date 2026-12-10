@@ -63,7 +63,7 @@ export class AllegationsOfHarmRevised10Page {
         6,
         AllegationsOfHarmRevised10Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -73,7 +73,7 @@ export class AllegationsOfHarmRevised10Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -153,7 +153,7 @@ export class AllegationsOfHarmRevised10Page {
     await page.click(`${uniqueSelectors.policeInvolvedYesRadio}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelGiveDetails}")`,
+      `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelGiveDetails}")`,
       2,
     );
     await page.fill(
@@ -171,7 +171,7 @@ export class AllegationsOfHarmRevised10Page {
     await page.click(`${uniqueSelectors.passportOfficeNotifiedYesRadio}`);
     await this.handlePassport(page);
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
     );
   }
 
@@ -181,27 +181,27 @@ export class AllegationsOfHarmRevised10Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMultiplePassports}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMultiplePassports}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelPassportPossession}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelPassportPossession}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMother}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMother}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelFather}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelFather}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther1}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther1}")`,
         1,
       ),
     ]);
@@ -210,7 +210,7 @@ export class AllegationsOfHarmRevised10Page {
     }
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther2}")`,
+      `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther2}")`,
       1,
     );
     await page.fill(

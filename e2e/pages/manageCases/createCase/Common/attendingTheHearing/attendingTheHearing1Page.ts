@@ -118,16 +118,16 @@ export class AttendingTheHearing1Page {
         5,
         AttendingTheHearing1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.yes}")`,
+        `${Selectors.GovukLabel}:text-is("${AttendingTheHearing1Content.yes}")`,
         5,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.no}")`,
+        `${Selectors.GovukLabel}:text-is("${AttendingTheHearing1Content.no}")`,
         5,
       ),
       Helpers.checkGroup(
@@ -148,7 +148,7 @@ export class AttendingTheHearing1Page {
     caseType,
   }: CheckErrorMessagingOptions): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -201,16 +201,16 @@ export class AttendingTheHearing1Page {
         throw new Error(`Unrecognised solicitor case type: ${caseType}`);
     }
     await page.click(
-      `${uniqueSelectors[welshNeedsSelector]}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
+      `${uniqueSelectors[welshNeedsSelector]}${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.addNew}")`,
     );
     await page.click(
-      `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
+      `${uniqueSelectors.interpreterNeeds}${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.addNew}")`,
     );
     await page.click(
-      `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
+      `${uniqueSelectors.interpreterNeeds}${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.addNew}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -295,7 +295,7 @@ export class AttendingTheHearing1Page {
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.intermediaryFormLabel}")`,
+          `${Selectors.GovukLabel}:text-is("${AttendingTheHearing1Content.intermediaryFormLabel}")`,
           1,
         ),
       ]);
@@ -316,7 +316,7 @@ export class AttendingTheHearing1Page {
       }
     }
     await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.continue}")`,
     );
   }
 
@@ -353,7 +353,7 @@ export class AttendingTheHearing1Page {
     }
     if (!errorMessaging) {
       await page.click(
-        `${uniqueSelectors[welshNeedsSelector]}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
+        `${uniqueSelectors[welshNeedsSelector]}${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.addNew}")`,
       );
     }
     if (caseType === "FL401") {
@@ -368,11 +368,11 @@ export class AttendingTheHearing1Page {
           2,
           AttendingTheHearing1Content,
           "fl401welshLabel",
-          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukFormLabel}`,
+          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukLabel}`,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
+          `${Selectors.GovukLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
           1,
         ),
       ]);
@@ -388,11 +388,11 @@ export class AttendingTheHearing1Page {
           2,
           AttendingTheHearing1Content,
           "c100welshLabel",
-          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukFormLabel}`,
+          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukLabel}`,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
+          `${Selectors.GovukLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
           1,
         ),
       ]);
@@ -414,7 +414,7 @@ export class AttendingTheHearing1Page {
   }: InterpreterNeedsFieldsOptions): Promise<void> {
     if (!errorMessaging) {
       await page.click(
-        `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
+        `${uniqueSelectors.interpreterNeeds}${Selectors.GovukButton}:text-is("${AttendingTheHearing1Content.addNew}")`,
       );
     }
     await Promise.all([
@@ -428,7 +428,7 @@ export class AttendingTheHearing1Page {
         6,
         AttendingTheHearing1Content,
         "interpreterLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     const partyOptions: string[] = ["applicant", "respondent", "other"];

@@ -39,7 +39,7 @@ export class CaseFilterPage {
       3,
       CaseFilterContent,
       "formLabel",
-      Selectors.GovukFormLabel,
+      Selectors.GovukLabel,
     );
     if (accessibilityTest) {
       // await new AxeUtils(page).audit();
@@ -57,7 +57,7 @@ export class CaseFilterPage {
     );
     await page.selectOption(UniqueSelectors.event, CaseFilterContent.event);
     await page.click(
-      `${Selectors.button}:text-is("${CaseFilterContent.startButton}")`,
+      `${Selectors.GovukButton}:text-is("${CaseFilterContent.startButton}")`,
     );
   }
 }

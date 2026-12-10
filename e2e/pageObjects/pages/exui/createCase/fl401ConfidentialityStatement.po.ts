@@ -42,7 +42,7 @@ export class Fl401ConfidentialityStatementPage extends CreateCasePage {
     await this.assertTextContent(Selectors.strong, this.boldText);
     await this.assertTextContent(Selectors.p, this.paragraphs);
     await this.assertTextContent(Selectors.li, this.listItems);
-    await this.assertTextContent(Selectors.GovukFormLabel, [
+    await this.assertTextContent(Selectors.GovukLabel, [
       this.checkboxLabel,
     ]);
   }

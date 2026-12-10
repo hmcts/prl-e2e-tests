@@ -5,20 +5,20 @@ import { OrderTypes } from "../../../../../common/types.js";
 
 export class EditAndApproveAnOrder21Page extends EventPage {
   private readonly adminFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Directions to admin: (Optional)",
     },
   );
 
   private readonly applicationServeFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Once this order is complete, can the application be served?",
     },
   );
   private readonly formHint: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText:
         "Give any further directions, for example if there are listing requirements or special measures needed.",

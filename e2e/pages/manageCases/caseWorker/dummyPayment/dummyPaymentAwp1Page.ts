@@ -38,23 +38,23 @@ export class DummyPaymentAwp1Page extends CommonPage {
         2,
         DummyPaymentAwp1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkGroup(
         page,
         2,
         DummyPaymentAwp1Content,
         `formHint`,
-        `${Selectors.GovukFormHint}`,
+        `${Selectors.GovukHint}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentAwp1Content.submit}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentAwp1Content.submit}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentAwp1Content.prev}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentAwp1Content.prev}")`,
         1,
       ),
     ]);
@@ -65,7 +65,7 @@ export class DummyPaymentAwp1Page extends CommonPage {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${DummyPaymentAwp1Content.submit}")`,
+      `${Selectors.GovukButton}:text-is("${DummyPaymentAwp1Content.submit}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -119,7 +119,7 @@ export class DummyPaymentAwp1Page extends CommonPage {
 
   private static async submit(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${DummyPaymentAwp1Content.submit}")`,
+      `${Selectors.GovukButton}:text-is("${DummyPaymentAwp1Content.submit}")`,
     );
   }
 }

@@ -44,7 +44,7 @@ export class WithoutNoticeOrder3Page {
     accessibilityTest: boolean,
   ): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails3Content.pageLoadText}")`,
+      `${Selectors.GovukLabel}:text-is("${WithoutNoticeOrderDetails3Content.pageLoadText}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -62,7 +62,7 @@ export class WithoutNoticeOrder3Page {
         3,
         WithoutNoticeOrderDetails3Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -77,7 +77,7 @@ export class WithoutNoticeOrder3Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${WithoutNoticeOrderDetails3Content.yesFormHint}")`,
+        `${Selectors.GovukHint}:text-is("${WithoutNoticeOrderDetails3Content.yesFormHint}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -85,7 +85,7 @@ export class WithoutNoticeOrder3Page {
         3,
         WithoutNoticeOrderDetails3Content,
         "yesFormLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -95,7 +95,7 @@ export class WithoutNoticeOrder3Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -117,7 +117,7 @@ export class WithoutNoticeOrder3Page {
     await page.click(withoutNoticeOrderInputIDs.radioYes);
     await this.fillInDates(page, incompleteBailDate);
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -173,7 +173,7 @@ export class WithoutNoticeOrder3Page {
         break;
     }
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
     );
   }
 }

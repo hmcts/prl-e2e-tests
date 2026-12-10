@@ -117,18 +117,18 @@ export class AdminEditAndApproveAnOrder21Page extends EventPage {
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
         this.page.locator(
-          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukFormLabel}`,
+          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukLabel}`,
         ),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
         this.page.locator(
-          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukFormLabel}`,
+          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukLabel}`,
         ),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukFormLabel}`),
+        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukLabel}`),
       );
     }
 
@@ -138,7 +138,7 @@ export class AdminEditAndApproveAnOrder21Page extends EventPage {
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
       this.page.locator(
-        `#localAuthorityNeedToProvideReport ${Selectors.GovukFormLabel}`,
+        `#localAuthorityNeedToProvideReport ${Selectors.GovukLabel}`,
       ),
     );
     await expect(this.serveOrderNowText).toBeVisible();

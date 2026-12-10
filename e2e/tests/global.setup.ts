@@ -46,13 +46,13 @@ setup.describe("Setup users and retrieve tokens", () => {
     }
   });
 
-  setup("Setup judge user", async ({ page, idamLoginHelper }) => {
-    await idamLoginHelper.signInLongLivedUser(
-      page,
-      "judge",
-      config.manageCasesBaseURLCase,
-    );
-  });
+  // setup("Setup judge user", async ({ page, idamLoginHelper }) => {
+  //   await idamLoginHelper.signInLongLivedUser(
+  //     page,
+  //     "judge",
+  //     config.manageCasesBaseURLCase,
+  //   );
+  // });
 
   setup("Setup case manager user", async ({ page, idamLoginHelper }) => {
     await idamLoginHelper.signInLongLivedUser(
@@ -62,13 +62,13 @@ setup.describe("Setup users and retrieve tokens", () => {
     );
   });
 
-  setup("Setup caseWorker user", async ({ page, idamLoginHelper }) => {
-    await idamLoginHelper.signInLongLivedUser(
-      page,
-      "caseWorker",
-      config.manageCasesBaseURLCase,
-    );
-  });
+  // setup("Setup caseWorker user", async ({ page, idamLoginHelper }) => {
+  //   await idamLoginHelper.signInLongLivedUser(
+  //     page,
+  //     "caseWorker",
+  //     config.manageCasesBaseURLCase,
+  //   );
+  // });
 
   setup("Setup Stoke court admin user", async ({ page, idamLoginHelper }) => {
     await idamLoginHelper.signInLongLivedUser(

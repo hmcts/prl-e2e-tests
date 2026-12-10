@@ -63,7 +63,7 @@ export class MiamPolicyUpgrade4Page {
         3,
         MiamPolicyUpgrade4Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -81,7 +81,7 @@ export class MiamPolicyUpgrade4Page {
       await page.click(`${UniqueSelectors.subjectOfChildProtection}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade4Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade4Content.continue}")`,
     );
   }
 }

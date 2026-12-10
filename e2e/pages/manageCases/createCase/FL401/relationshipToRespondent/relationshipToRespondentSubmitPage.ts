@@ -161,7 +161,7 @@ export class RelationshipToRespondentSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondentSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondentSubmitContent.continue}")`,
     );
   }
 }

@@ -28,7 +28,7 @@ export class SelectFamilyCourtPage extends CreateCasePage {
       caseType === "C100" ? Selectors.h2 : Selectors.h1,
       ["Select the family court"],
     );
-    await this.assertTextContent(Selectors.GovukFormLabel, [
+    await this.assertTextContent(Selectors.GovukLabel, [
       this.dropdownLabel,
     ]);
   }

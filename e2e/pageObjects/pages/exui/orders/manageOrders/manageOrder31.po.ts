@@ -38,7 +38,7 @@ export class ManageOrder31Page extends EventPage {
     await this.pageUtils.assertStrings(this.formLabels);
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#checkIsThisUrgent ${Selectors.GovukFormLabel}`),
+      this.page.locator(`#checkIsThisUrgent ${Selectors.GovukLabel}`),
     );
     await expect(this.page.getByText(this.hintText)).toBeVisible();
     await expect(this.continueButton).toBeVisible();

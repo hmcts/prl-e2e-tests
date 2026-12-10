@@ -48,7 +48,7 @@ export class SubmitAndPay3Page {
     accessibilityTest: accessibilityTest,
   }: checkPageLoadsOptions): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabel}")`,
+      `${Selectors.GovukLabel}:text-is("${SubmitAndPay3Content.formLabel}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -58,12 +58,12 @@ export class SubmitAndPay3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${SubmitAndPay3Content.formLabelYes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${SubmitAndPay3Content.formLabelNo}")`,
         1,
       ),
     ]);
@@ -85,14 +85,14 @@ export class SubmitAndPay3Page {
       );
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelHidden}")`,
+        `${Selectors.GovukLabel}:text-is("${SubmitAndPay3Content.formLabelHidden}")`,
         1,
       );
     } else {
       await page.click(`${UniqueSelectors.helpWithFees_No}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitAndPay3Content.continue}")`,
     );
   }
 }

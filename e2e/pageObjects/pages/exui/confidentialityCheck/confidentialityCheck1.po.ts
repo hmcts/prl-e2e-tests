@@ -68,7 +68,7 @@ export class ConfidentialityCheck1Page extends EventPage {
     { exact: true },
   );
   private readonly hiddenFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Give reasons why the application cannot be served",
     },

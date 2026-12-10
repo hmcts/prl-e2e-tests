@@ -204,51 +204,51 @@ export class Fl401TheHome1Page {
         19,
         Fl401Home1Content,
         "topFormLabel",
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}`,
+        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelYes}")`,
+        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.labelYes}")`,
         5,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.labelNo}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeAddressLookupDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.enterUKPostcode}")`,
+        `${uniqueSelectors.homeAddressLookupDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.enterUKPostcode}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.theApplicant}")`,
+        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.theApplicant}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.theRespondent}")`,
+        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.theRespondent}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.someoneElsePleaseSpecify}")`,
+        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.someoneElsePleaseSpecify}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
+        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
+        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
+        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
         1,
       ),
     ]);
@@ -289,7 +289,7 @@ export class Fl401TheHome1Page {
       fl401TheHomeYesNo,
     });
     await page.click(
-      `${Selectors.button}:text-is("${Fl401Home1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${Fl401Home1Content.continue}")`,
     );
   }
 
@@ -299,19 +299,19 @@ export class Fl401TheHome1Page {
   }: FillRemainingInputsOptions): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${uniqueSelectors.homeTextAreaSibling}${Selectors.GovukFormHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
+      `${uniqueSelectors.homeTextAreaSibling}${Selectors.GovukHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
       1,
     );
     if (fl401TheHomeYesNo) {
       await Promise.all([
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.homeMortgageLookupDiv}${Selectors.GovukFormHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
+          `${uniqueSelectors.homeMortgageLookupDiv}${Selectors.GovukHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.homeLandlordLookupDiv}${Selectors.GovukFormHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
+          `${uniqueSelectors.homeLandlordLookupDiv}${Selectors.GovukHint}:text-is("${Fl401Home1Content.provideTheDetailsInTheBoxBelow}")`,
           1,
         ),
       ]);
@@ -343,11 +343,11 @@ export class Fl401TheHome1Page {
         5,
         Fl401Home1Content,
         "secondLevelFormLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${Fl401Home1Content.adaptedPropertyFormHint}")`,
+        `${Selectors.GovukHint}:text-is("${Fl401Home1Content.adaptedPropertyFormHint}")`,
         1,
       ),
     ]);
@@ -391,10 +391,10 @@ export class Fl401TheHome1Page {
       const uniqueSelectorKey =
         `${addressType}LookupDiv` as keyof typeof uniqueSelectors;
       await page.click(
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.button}:text-is("${Fl401Home1Content.findAddress}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukButton}:text-is("${Fl401Home1Content.findAddress}")`,
       );
       await page.waitForSelector(
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.selectAddress}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.selectAddress}")`,
       );
       const selectAddressInput =
         `${addressType}SelectAddress` as keyof typeof inputIDs;
@@ -419,7 +419,7 @@ export class Fl401TheHome1Page {
       1,
     );
     await page.click(
-      `${Selectors.button}:text-is("${Fl401Home1Content.childAddNewButton}")`,
+      `${Selectors.GovukButton}:text-is("${Fl401Home1Content.childAddNewButton}")`,
     );
     await Promise.all([
       Helpers.checkGroup(
@@ -427,16 +427,16 @@ export class Fl401TheHome1Page {
         4,
         Fl401Home1Content,
         "childFormLabel",
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}`,
+        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelYes}")`,
+        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.labelYes}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.labelNo}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
@@ -470,27 +470,27 @@ export class Fl401TheHome1Page {
       await Promise.all([
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.intendedAddressLabel}")`,
+          `${Selectors.GovukLabel}:text-is("${Fl401Home1Content.intendedAddressLabel}")`,
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.labelNo}")`,
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
+          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
+          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
+          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
           1,
         ),
       ]);
@@ -553,37 +553,37 @@ export class Fl401TheHome1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.buildingAndStreet}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.buildingAndStreet}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressLine2}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.addressLine2}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressLine3}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.addressLine3}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.townOrCity}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.townOrCity}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressCounty}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.addressCounty}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.postalCode}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.postalCode}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressCountry}")`,
+        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukLabel}:text-is("${Fl401Home1Content.addressCountry}")`,
         1,
       ),
     ]);

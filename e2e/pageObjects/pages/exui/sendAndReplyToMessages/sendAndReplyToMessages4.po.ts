@@ -11,7 +11,7 @@ export class SendAndReplyToMessages4Page extends EventPage {
   readonly respondToMessageNoRadio: Locator = this.page.locator(
     "#respondToMessage_No",
   );
-  readonly formHint: Locator = this.page.locator(Selectors.GovukFormHint, {
+  readonly formHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText:
       "If no response is required, the message will be marked as closed.",
   });
@@ -37,14 +37,14 @@ export class SendAndReplyToMessages4Page extends EventPage {
     hasText: "FL401FinalDocumentWelsh.pdf",
   });
   readonly c100FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText:
         "Applications -> Applicant documents -> Applicant application -> Draft_C100_application.pdf",
     },
   );
   readonly fl401FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText:
         "Applications -> Applicant documents -> Applicant application -> FL401FinalDocumentWelsh.pdf",
@@ -113,7 +113,7 @@ export class SendAndReplyToMessages4Page extends EventPage {
         this.replyingMessagesHeadingH4ForJudiciary,
       );
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
+        this.page.locator(Selectors.GovukLabel, {
           hasText: judgeOrLegalAdviserName,
         }),
       ).toBeVisible();
@@ -121,7 +121,7 @@ export class SendAndReplyToMessages4Page extends EventPage {
       await this.pageUtils.assertStrings(this.replyingMessagesFormLabelsForLA);
       await this.pageUtils.assertStrings(this.replyingMessagesHeadingH4ForLA);
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
+        this.page.locator(Selectors.GovukLabel, {
           hasText: judgeOrLegalAdviserName,
         }),
       ).toBeVisible();
@@ -136,7 +136,7 @@ export class SendAndReplyToMessages4Page extends EventPage {
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
+      this.page.locator(Selectors.GovukLabel, {
         hasText: this.dateHelpersUtils.todayDate().toString(),
       }),
     ).toBeVisible();

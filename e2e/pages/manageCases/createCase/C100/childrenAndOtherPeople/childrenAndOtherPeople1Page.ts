@@ -67,7 +67,7 @@ export class ChildrenAndOtherPeople1Page {
         2,
         ChildrenAndOtherPeople1Content,
         "formLabel",
-        Selectors.GovukFormLabel,
+        Selectors.GovukLabel,
       ),
       Helpers.checkGroup(
         page,
@@ -101,10 +101,10 @@ export class ChildrenAndOtherPeople1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -140,10 +140,10 @@ export class ChildrenAndOtherPeople1Page {
     await page.click(`${UniqueSelectors.childLiveWithThisPersonYes}`);
     await page.waitForTimeout(1000);
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -197,13 +197,13 @@ export class ChildrenAndOtherPeople1Page {
     await page.waitForTimeout(1000);
     await page
       .locator(
-        `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+        `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
       )
       .waitFor({
         state: "visible",
       });
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
     );
   }
 
@@ -212,7 +212,7 @@ export class ChildrenAndOtherPeople1Page {
   ): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelOtherRelationship}")`,
+      `${Selectors.GovukLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelOtherRelationship}")`,
       1,
     );
   }
@@ -223,7 +223,7 @@ export class ChildrenAndOtherPeople1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelConfidentiality}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelConfidentiality}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(

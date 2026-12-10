@@ -4,13 +4,13 @@ import { Selectors } from "../../../../common/selectors.js";
 
 export class RenameDocuments1Page extends EventPage {
   private readonly formLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Documents",
     },
   );
   private readonly docHint: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText: "Select document",
     },

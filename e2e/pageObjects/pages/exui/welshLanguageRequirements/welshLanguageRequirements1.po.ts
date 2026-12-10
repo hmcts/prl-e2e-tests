@@ -53,13 +53,13 @@ const TRANSLATE_INTO_ENGLISH: RadioQuestion<YesNo> = {
 
 export class WelshLanguageRequirements1Page extends EventPage {
   private readonly needsWelshLabel: Locator = this.page.locator(
-    `${Selectors.GovukFormLabel}:text-is("${NEEDS_WELSH.label}")`,
+    `${Selectors.GovukLabel}:text-is("${NEEDS_WELSH.label}")`,
   );
   private readonly needsWelshYesLabel: Locator = this.page.locator(
-    `#welshLanguageRequirement_radio ${Selectors.GovukFormLabel}:text-is("${CommonStaticText.yes}")`,
+    `#welshLanguageRequirement_radio ${Selectors.GovukLabel}:text-is("${CommonStaticText.yes}")`,
   );
   private readonly needsWelshNoLabel: Locator = this.page.locator(
-    `#welshLanguageRequirement_radio ${Selectors.GovukFormLabel}:text-is("${CommonStaticText.no}")`,
+    `#welshLanguageRequirement_radio ${Selectors.GovukLabel}:text-is("${CommonStaticText.no}")`,
   );
 
   constructor(page: Page) {
@@ -113,7 +113,7 @@ export class WelshLanguageRequirements1Page extends EventPage {
   }
 
   private label(question: { readonly label: string }): Locator {
-    return this.page.locator(Selectors.GovukFormLabel, {
+    return this.page.locator(Selectors.GovukLabel, {
       hasText: question.label,
     });
   }

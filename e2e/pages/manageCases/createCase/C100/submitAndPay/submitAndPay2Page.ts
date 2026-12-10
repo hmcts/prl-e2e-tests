@@ -62,12 +62,12 @@ export class SubmitAndPay2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay2Content.formLabelAgreeWithStatement}")`,
+        `${Selectors.GovukLabel}:text-is("${SubmitAndPay2Content.formLabelAgreeWithStatement}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${SubmitAndPay2Content.formHint}")`,
+        `${Selectors.GovukHint}:text-is("${SubmitAndPay2Content.formHint}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -101,7 +101,7 @@ export class SubmitAndPay2Page {
       yesNoWelshLanguage: yesNoWelshLanguage,
     });
     await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitAndPay2Content.continue}")`,
     );
   }
 

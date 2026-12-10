@@ -35,7 +35,7 @@ export class ManageOrder30Page extends EventPage {
     await expect(this.applicationServeText).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#isOrderCompleteToServe ${Selectors.GovukFormLabel}`),
+      this.page.locator(`#isOrderCompleteToServe ${Selectors.GovukLabel}`),
     );
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();

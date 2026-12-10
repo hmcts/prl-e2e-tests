@@ -79,7 +79,7 @@ export class RespondentDetailsPage {
         8,
         RespondentDetailsContent,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -100,7 +100,7 @@ export class RespondentDetailsPage {
     );
 
     await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RespondentDetailsContent.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -190,7 +190,7 @@ export class RespondentDetailsPage {
     }
 
     await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RespondentDetailsContent.continue}")`,
     );
   }
 
@@ -201,22 +201,22 @@ export class RespondentDetailsPage {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp1}")`,
+        `${Selectors.GovukLabel}:text-is("${RespondentDetailsContent.formLabelPopUp1}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp2}")`,
+        `${Selectors.GovukLabel}:text-is("${RespondentDetailsContent.formLabelPopUp2}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp3}")`,
+        `${Selectors.GovukLabel}:text-is("${RespondentDetailsContent.formLabelPopUp3}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp4}")`,
+        `${Selectors.GovukLabel}:text-is("${RespondentDetailsContent.formLabelPopUp4}")`,
         1,
       ),
     ]);
@@ -230,7 +230,7 @@ export class RespondentDetailsPage {
     accessibilityTest: boolean,
   ): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.findAddress}")`,
+      `${Selectors.GovukButton}:text-is("${RespondentDetailsContent.findAddress}")`,
     );
 
     await page.selectOption(`${inputFieldIds.addressList}`, {

@@ -65,12 +65,12 @@ export class ManageDocumentsNew1Page extends EventPage {
     await this.pageUtils.assertStrings(this.formHints);
     await this.pageUtils.assertStrings(this.formLabels);
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
+      this.page.locator(Selectors.GovukLabel, {
         hasText: new RegExp(`^${CommonStaticText.yes}$`),
       }),
     ).toHaveCount(2);
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
+      this.page.locator(Selectors.GovukLabel, {
         hasText: new RegExp(`^${CommonStaticText.no}$`),
       }),
     ).toHaveCount(2);

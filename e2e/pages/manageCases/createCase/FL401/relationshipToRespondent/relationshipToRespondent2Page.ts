@@ -144,7 +144,7 @@ export class RelationshipToRespondent2Page {
     accessibilityTest,
   }: OtherRelationshipCheckPageLoadsOptions): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.pageLoadCheckOther}")`,
+      `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.pageLoadCheckOther}")`,
     );
     await Promise.all([
       Helpers.checkGroup(
@@ -152,7 +152,7 @@ export class RelationshipToRespondent2Page {
         14,
         RelationshipToRespondent2Content,
         "isNoneFormLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
@@ -172,7 +172,7 @@ export class RelationshipToRespondent2Page {
 
   private static async otherRelationshipCheckErrors(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -193,10 +193,10 @@ export class RelationshipToRespondent2Page {
     ]);
     await page.click(otherRelationshipIDs.radioOther);
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
+      `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -226,7 +226,7 @@ export class RelationshipToRespondent2Page {
     await page.click(otherRelationshipIDs[radioKey]);
     if (respondentRelationshipOther === "Other") {
       await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
       );
       await page.fill(
         otherRelationshipIDs.radioOtherInput,
@@ -234,7 +234,7 @@ export class RelationshipToRespondent2Page {
       );
     }
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent2Content.continue}")`,
     );
   }
 
@@ -266,21 +266,21 @@ export class RelationshipToRespondent2Page {
         3,
         RelationshipToRespondent2Content,
         "notNoneFormLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.dayLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.dayLabel}")`,
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.monthLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.monthLabel}")`,
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.yearLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${RelationshipToRespondent2Content.yearLabel}")`,
         3,
       ),
       Helpers.checkVisibleAndPresent(
@@ -307,7 +307,7 @@ export class RelationshipToRespondent2Page {
       await page.fill(relationshipPeriodIDs[typedKey], inputValue);
     }
     await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RelationshipToRespondent2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(

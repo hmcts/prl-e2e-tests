@@ -16,10 +16,10 @@ export class DummyFL401ApplicantDetails {
       applicantLivesInRefuge,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetailsSubmitContent.saveAndContinue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetailsSubmitContent.saveAndContinue}")`,
     );
   }
 }

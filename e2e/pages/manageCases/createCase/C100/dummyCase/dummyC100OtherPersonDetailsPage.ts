@@ -37,7 +37,7 @@ export class DummyC100OtherPersonDetailsPage {
       );
       await page
         .locator(
-          `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
+          `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
         )
         .first()
         .click();

@@ -42,7 +42,7 @@ export class selectApplicationType1Page {
     accessibilityTest: boolean,
   ): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.formLabel0}")`,
+      `${Selectors.GovukLabel}:text-is("${SelectApplicationType1Content.formLabel0}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -60,7 +60,7 @@ export class selectApplicationType1Page {
         3,
         SelectApplicationType1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -70,7 +70,7 @@ export class selectApplicationType1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -98,12 +98,12 @@ export class selectApplicationType1Page {
         5,
         SelectApplicationType1Content,
         "additionalFormLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
 
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType1Content.continue}")`,
     );
 
     await Promise.all([
@@ -158,7 +158,7 @@ export class selectApplicationType1Page {
     await this.childArrangementOrderContent(page);
     await this.provideMoreInfoContent(page);
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType1Content.continue}")`,
     );
   }
 
@@ -166,7 +166,7 @@ export class selectApplicationType1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel1}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -174,7 +174,7 @@ export class selectApplicationType1Page {
         3,
         SelectApplicationType1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
   }
@@ -183,7 +183,7 @@ export class selectApplicationType1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel4}")`,
+        `${Selectors.GovukLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel4}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(

@@ -6,7 +6,7 @@ export class RenameDocuments2Page extends EventPage {
   private readonly docSelectedText = this.page.getByText("Document selected :");
   private readonly docCategoryText = this.page.getByText("Document Category");
   private readonly docHint1: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText:
         "Changing the category will change the document's location in Case File View",
@@ -16,7 +16,7 @@ export class RenameDocuments2Page extends EventPage {
     "Change document name",
   );
   private readonly docHint2: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText:
         "You should make sure not to use the same name as existing documents. Do not include the file type such as '.pdf' in the name.",

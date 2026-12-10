@@ -194,7 +194,7 @@ export class OtherProceedingsSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsSubmitContent.continue}")`,
     );
   }
 }

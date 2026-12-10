@@ -69,22 +69,22 @@ export class OtherProceedingsPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.questionLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherProceedingsContent.questionLabel}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.yes}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherProceedingsContent.yes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.no}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherProceedingsContent.no}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.dontKnow}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherProceedingsContent.dontKnow}")`,
         1,
       ),
     ]);
@@ -95,7 +95,7 @@ export class OtherProceedingsPage {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
     );
     await Helpers.checkVisibleAndPresent(
       page,
@@ -109,10 +109,10 @@ export class OtherProceedingsPage {
     );
     await page.click(radioIds.yes);
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.addNew}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
     );
     await Helpers.checkVisibleAndPresent(
       page,
@@ -128,10 +128,10 @@ export class OtherProceedingsPage {
     // Without removing the new proceeding, you can't go on to select No or Don't Know
     // FPET-1151
     await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
+      `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.remove}")`,
     );
     await page.click(
-      `${inputIds.modalSelector}${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
+      `${inputIds.modalSelector}${Selectors.GovukButton}:text-is("${OtherProceedingsContent.remove}")`,
     );
     // This timeout is needed because, otherwise, the IDs are 1-indexed because proceeding was created to soon after removing the first.
     await page.waitForTimeout(5000);
@@ -145,7 +145,7 @@ export class OtherProceedingsPage {
       case "Yes":
         await page.click(radioIds.yes);
         await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
+          `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.addNew}")`,
         );
         await this.checkFormLoads(page);
         await page.fill(
@@ -172,19 +172,19 @@ export class OtherProceedingsPage {
           { state: "hidden" },
         );
         await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
         );
         break;
       case "No":
         await page.click(radioIds.no);
         await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
         );
         break;
       case "Don't know":
         await page.click(radioIds.dontKnow);
         await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
         );
         break;
       default:
@@ -194,7 +194,7 @@ export class OtherProceedingsPage {
         );
         await page.click(radioIds.dontKnow);
         await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${OtherProceedingsContent.continue}")`,
         );
         break;
     }
@@ -206,7 +206,7 @@ export class OtherProceedingsPage {
       5,
       OtherProceedingsContent,
       "formLabel",
-      `${Selectors.GovukFormLabel}`,
+      `${Selectors.GovukLabel}`,
     );
   }
 }

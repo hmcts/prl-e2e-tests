@@ -99,7 +99,7 @@ export class UploadDocuments1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${UploadDocuments1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -120,13 +120,13 @@ export class UploadDocuments1Page {
     ]);
     const addNewWitnessDocsLocator = page
       .locator(
-        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
+        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.addNew}")`,
       )
       .nth(0);
     await addNewWitnessDocsLocator.click();
     const addNewSupportingDocsLocator = page
       .locator(
-        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
+        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.addNew}")`,
       )
       .nth(0);
     await addNewSupportingDocsLocator.click();
@@ -149,7 +149,7 @@ export class UploadDocuments1Page {
       ),
     ).toHaveCount(0);
     await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${UploadDocuments1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -169,16 +169,16 @@ export class UploadDocuments1Page {
       ),
     ]);
     await page.click(
-      `${uniqueSelectors.removeWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
+      `${uniqueSelectors.removeWitnessDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.remove}")`,
     );
     await page.click(
-      `${uniqueSelectors.removeItemModal}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
+      `${uniqueSelectors.removeItemModal}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.remove}")`,
     );
     await page.click(
-      `${uniqueSelectors.removeSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
+      `${uniqueSelectors.removeSupportingDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.remove}")`,
     );
     await page.click(
-      `${uniqueSelectors.removeItemModal}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
+      `${uniqueSelectors.removeItemModal}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.remove}")`,
     );
   }
 
@@ -192,7 +192,7 @@ export class UploadDocuments1Page {
       wordOrPdf: "pdf",
     });
     await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${UploadDocuments1Content.continue}")`,
     );
   }
 
@@ -222,13 +222,13 @@ export class UploadDocuments1Page {
     }
     const addNewWitnessDocsLocator = page
       .locator(
-        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
+        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.addNew}")`,
       )
       .nth(docIndex);
     await addNewWitnessDocsLocator.click();
     const addNewSupportingDocsLocator = page
       .locator(
-        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
+        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.GovukButton}:text-is("${UploadDocuments1Content.addNew}")`,
       )
       .nth(docIndex);
     await addNewSupportingDocsLocator.click();

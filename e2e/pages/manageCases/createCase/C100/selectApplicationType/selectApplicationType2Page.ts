@@ -40,7 +40,7 @@ export class selectApplicationType2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType2Content.formLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${SelectApplicationType2Content.formLabel1}")`,
         1,
       ),
     ]);
@@ -51,7 +51,7 @@ export class selectApplicationType2Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -73,7 +73,7 @@ export class selectApplicationType2Page {
     await page.click(`${PageIDs.yes}`);
     await this.draftConsentContent(page);
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -91,7 +91,7 @@ export class selectApplicationType2Page {
     await fileInput.setInputFiles(config.testOdtFile);
     await page.waitForTimeout(10000);
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType2Content.continue}")`,
     );
     await Helpers.checkVisibleAndPresent(
       page,
@@ -111,7 +111,7 @@ export class selectApplicationType2Page {
     }
     await page.waitForTimeout(5000);
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType2Content.continue}")`,
     );
   }
 
@@ -119,7 +119,7 @@ export class selectApplicationType2Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType2Content.formLabel4}")`,
+        `${Selectors.GovukLabel}:text-is("${SelectApplicationType2Content.formLabel4}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(

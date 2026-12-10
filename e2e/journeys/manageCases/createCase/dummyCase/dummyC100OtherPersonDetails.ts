@@ -19,10 +19,10 @@ export class DummyC100OtherPersonDetails {
       otherPersonLivesInRefuge,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCaseSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCaseSubmitContent.continue}")`,
     );
   }
 }

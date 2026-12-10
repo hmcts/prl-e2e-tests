@@ -12,7 +12,7 @@ export class AllocatedJudge1Page extends EventPage {
     hasText: "You can update this at any point in the case",
   });
   readonly actionFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Do you want to allocate a specific judge or legal adviser?",
     },
@@ -23,19 +23,19 @@ export class AllocatedJudge1Page extends EventPage {
     "Legal adviser",
   ];
   readonly nameOfJudgeLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Name of judge",
     },
   );
   readonly nameOfLegalAdviserLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Name of legal adviser",
     },
   );
   readonly tierOfJudiciaryLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Select the tier of judiciary",
     },
@@ -46,10 +46,10 @@ export class AllocatedJudge1Page extends EventPage {
     "Circuit Judge",
     "High Court Judge",
   ];
-  readonly formLabelYes: Locator = this.page.locator(Selectors.GovukFormLabel, {
+  readonly formLabelYes: Locator = this.page.locator(Selectors.GovukLabel, {
     hasText: CommonStaticText.yes,
   });
-  readonly formLabelNo: Locator = this.page.locator(Selectors.GovukFormLabel, {
+  readonly formLabelNo: Locator = this.page.locator(Selectors.GovukLabel, {
     hasText: CommonStaticText.no,
   });
   readonly radioYes: Locator = this.page.locator(

@@ -23,22 +23,22 @@ export class AmendChildDetails1Page extends EventPage {
   };
 
   private readonly firstNameLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.firstNameLabel,
     })
     .first();
   private readonly lastNameLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.lastNameLabel,
     })
     .first();
   private readonly dateOfBirthLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.dateOfBirthLabel,
     })
     .first();
   private readonly genderLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.genderLabel,
     })
     .first();

@@ -8,13 +8,13 @@ export class RequestFurtherInformation1Page extends EventPage {
     hasText: "Awaiting Information Details",
   });
   readonly dateReviewLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Review by Date",
     },
   );
   readonly furtherInfoReasonLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Request Further Information Reasons",
     },

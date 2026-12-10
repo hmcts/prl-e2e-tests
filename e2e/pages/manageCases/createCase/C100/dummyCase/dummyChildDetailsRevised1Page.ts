@@ -13,7 +13,7 @@ export class DummyChildDetailsRevised1Page {
       });
     }
     await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildDetailsRevised1Content.continue}")`,
     );
   }
 }

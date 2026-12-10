@@ -130,18 +130,18 @@ export class ManageOrder26Page extends EventPage {
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
         this.page.locator(
-          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukFormLabel}`,
+          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukLabel}`,
         ),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
         this.page.locator(
-          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukFormLabel}`,
+          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukLabel}`,
         ),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukFormLabel}`),
+        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukLabel}`),
       );
 
       // Local Authority section assertions — only assert always-visible elements;
@@ -150,7 +150,7 @@ export class ManageOrder26Page extends EventPage {
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
         this.page.locator(
-          `#localAuthorityNeedToProvideReport ${Selectors.GovukFormLabel}`,
+          `#localAuthorityNeedToProvideReport ${Selectors.GovukLabel}`,
         ),
       );
     }

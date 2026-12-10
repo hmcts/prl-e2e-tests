@@ -89,16 +89,16 @@ export class CaseListPage extends CommonPage {
         13,
         CaseListContent,
         "formLabel",
-        Selectors.GovukFormLabel,
+        Selectors.GovukLabel,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${CaseListContent.applyButton}")`,
+        `${Selectors.GovukButton}:text-is("${CaseListContent.applyButton}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${CaseListContent.resetButton}")`,
+        `${Selectors.GovukButton}:text-is("${CaseListContent.resetButton}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(

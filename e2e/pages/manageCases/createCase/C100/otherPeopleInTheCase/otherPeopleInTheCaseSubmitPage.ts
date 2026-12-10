@@ -222,7 +222,7 @@ export class OtherPeopleInTheCaseSubmitPage {
 
   private static async continue(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCaseSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherPeopleInTheCaseSubmitContent.continue}")`,
     );
   }
 }

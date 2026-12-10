@@ -36,12 +36,12 @@ export class DummyPaymentAwpSubmitPage extends CommonPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentAwpSubmitContent.submit}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentAwpSubmitContent.submit}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentAwpSubmitContent.prev}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentAwpSubmitContent.prev}")`,
         1,
       ),
     ]);
@@ -71,7 +71,7 @@ export class DummyPaymentAwpSubmitPage extends CommonPage {
 
   private static async submit(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${DummyPaymentAwpSubmitContent.submit}")`,
+      `${Selectors.GovukButton}:text-is("${DummyPaymentAwpSubmitContent.submit}")`,
     );
   }
 }

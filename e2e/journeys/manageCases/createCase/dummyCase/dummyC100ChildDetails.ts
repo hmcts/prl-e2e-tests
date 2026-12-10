@@ -10,10 +10,10 @@ export class DummyC100ChildDetails {
     await Helpers.selectSolicitorEvent(page, "Child details");
     await DummyChildDetailsRevised1Page.dummyChildDetailsRevised1Page(page);
     await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildDetailsRevised2Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsSubmitPageContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildDetailsSubmitPageContent.continue}")`,
     );
   }
 }

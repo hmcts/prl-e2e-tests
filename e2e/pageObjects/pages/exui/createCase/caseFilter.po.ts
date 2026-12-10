@@ -18,9 +18,9 @@ export class CaseFilterPage extends CreateCasePage {
   private readonly caseTypeDropdown: Locator =
     this.page.locator("#cc-case-type");
   private readonly eventDropdown: Locator = this.page.locator("#cc-event");
-  private readonly startButton: Locator = this.page.locator(
-    `${Selectors.button}:text-is("Start")`,
-  );
+  private readonly startButton: Locator = this.page.getByRole("button", {
+    name: "Start",
+  });
 
   private readonly formLabels: string[] = [
     "Jurisdiction",
@@ -38,7 +38,7 @@ export class CaseFilterPage extends CreateCasePage {
 
   async assertPageContents(): Promise<void> {
     await expect(this.pageTitle).toBeVisible();
-    await this.assertTextContent(Selectors.GovukFormLabel, this.formLabels);
+    await this.assertTextContent(Selectors.GovukLabel, this.formLabels);
   }
 
   async selectSolicitorApplication(

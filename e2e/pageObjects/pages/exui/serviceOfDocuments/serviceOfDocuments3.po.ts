@@ -7,7 +7,7 @@ export class ServiceOfDocuments3Page extends EventPage {
   private readonly pageUtils: PageUtils = new PageUtils(this.page);
 
   private readonly formLabelsContainer: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
   );
   private readonly formLabels: string[] = [
     "Does someone need to check the documents?",

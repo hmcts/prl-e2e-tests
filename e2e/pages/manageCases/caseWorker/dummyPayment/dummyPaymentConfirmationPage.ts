@@ -17,12 +17,12 @@ export class DummyPaymentConfirmationPage extends CommonPage {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.previous}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentConfirmationContent.previous}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
+        `${Selectors.GovukButton}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
         1,
       ),
     ]);
@@ -30,7 +30,7 @@ export class DummyPaymentConfirmationPage extends CommonPage {
 
   private static async submit(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
+      `${Selectors.GovukButton}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
     );
   }
 }

@@ -44,7 +44,7 @@ export class StatementOfTruth2Page {
     accessibilityTest,
   }: CheckPageLoadsOptions): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${StatementOfTruth2Content.formLabel}")`,
+      `${Selectors.GovukLabel}:text-is("${StatementOfTruth2Content.formLabel}")`,
     );
     await Promise.all([
       Helpers.checkGroup(
@@ -69,7 +69,7 @@ export class StatementOfTruth2Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -96,7 +96,7 @@ export class StatementOfTruth2Page {
   ): Promise<void> {
     await page.check(isResubmit ? inputIDs.consentResubmit : inputIDs.consent);
     await page.click(
-      `${Selectors.button}:text-is("${isResubmit ? CommonStaticText.saveAndContinue : StatementOfTruth2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${isResubmit ? CommonStaticText.saveAndContinue : StatementOfTruth2Content.continue}")`,
     );
   }
 }

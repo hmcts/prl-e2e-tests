@@ -45,7 +45,7 @@ export class PowerOfArrestManageOrders12Page extends EventPage {
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
       this.page.locator(
-        `#fl404CustomFields_fl404bRiskOfSignificantHarm ${Selectors.GovukFormLabel}`,
+        `#fl404CustomFields_fl404bRiskOfSignificantHarm ${Selectors.GovukLabel}`,
       ),
     );
     await expect(this.continueButton).toBeVisible();

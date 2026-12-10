@@ -91,17 +91,17 @@ export class MiamPolicyUpgrade3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${MiamPolicyUpgrade3Content.formHint}")`,
+        `${Selectors.GovukHint}:text-is("${MiamPolicyUpgrade3Content.formHint}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelYes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelNo}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -109,14 +109,14 @@ export class MiamPolicyUpgrade3Page {
         2,
         MiamPolicyUpgrade3Content,
         "formLabelQuestion",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkGroup(
         page,
         22,
         MiamPolicyUpgrade3Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -158,7 +158,7 @@ export class MiamPolicyUpgrade3Page {
       await this.provideEvidence_yes(page);
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelUpload}")`,
+        `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelUpload}")`,
         1,
       );
       const fileInput = page.locator(`${UniqueSelectors.uploadFileInput}`);
@@ -171,7 +171,7 @@ export class MiamPolicyUpgrade3Page {
       await page.click(`${UniqueSelectors.provideEvidenceNo}`);
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelTextInput}")`,
+        `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelTextInput}")`,
         1,
       );
       await page.fill(
@@ -180,7 +180,7 @@ export class MiamPolicyUpgrade3Page {
       );
     }
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade3Content.continue}")`,
     );
   }
 
@@ -198,7 +198,7 @@ export class MiamPolicyUpgrade3Page {
       ),
     ]);
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade3Content.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade3Content.addNew}")`,
     );
   }
 }

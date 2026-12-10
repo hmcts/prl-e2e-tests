@@ -21,7 +21,7 @@ export class AdminEditAndApproveAnOrder23Page extends EventPage {
   );
 
   private readonly hint: Locator = this.page.locator(
-    `${Selectors.GovukFormHint}:visible`,
+    `${Selectors.GovukHint}:visible`,
     { hasText: "For example, DWP or the local authority" },
   );
   private readonly anotherText = this.page.getByText(

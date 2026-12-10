@@ -29,7 +29,7 @@ export class WithoutOrderNotice2Page {
     accessibilityTest: boolean,
   ): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails2Content.pageLoadText}")`,
+      `${Selectors.GovukLabel}:text-is("${WithoutNoticeOrderDetails2Content.pageLoadText}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -47,7 +47,7 @@ export class WithoutOrderNotice2Page {
         4,
         WithoutNoticeOrderDetails2Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -57,7 +57,7 @@ export class WithoutOrderNotice2Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -90,7 +90,7 @@ export class WithoutOrderNotice2Page {
       }
     }
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
     );
   }
 }

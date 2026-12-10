@@ -117,7 +117,7 @@ export class WithoutNoticeOrderSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderSubmitContent.continue}")`,
     );
   }
 }

@@ -8,7 +8,7 @@ export class ExitAwaitingInformation1Page extends EventPage {
   });
 
   private readonly dropdownLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Return to a previous state",
     },

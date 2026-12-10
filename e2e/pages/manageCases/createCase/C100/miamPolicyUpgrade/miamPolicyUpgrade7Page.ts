@@ -69,11 +69,11 @@ export class MiamPolicyUpgrade7Page {
         7,
         MiamPolicyUpgrade7Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${MiamPolicyUpgrade7Content.formHint}")`,
+        `${Selectors.GovukHint}:text-is("${MiamPolicyUpgrade7Content.formHint}")`,
         1,
       ),
     ]);
@@ -96,7 +96,7 @@ export class MiamPolicyUpgrade7Page {
       );
     }
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade7Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade7Content.continue}")`,
     );
   }
 }

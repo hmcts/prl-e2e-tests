@@ -54,12 +54,12 @@ export class AllegationsOfHarmRevised7Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelYes}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelNo}")`,
         2,
       ),
       Helpers.checkGroup(
@@ -67,7 +67,7 @@ export class AllegationsOfHarmRevised7Page {
         4,
         AllegationsOfHarmRevised7Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -87,7 +87,7 @@ export class AllegationsOfHarmRevised7Page {
     );
     await this.handleSeekHelp(page);
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised7Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised7Content.continue}")`,
     );
   }
 
@@ -95,7 +95,7 @@ export class AllegationsOfHarmRevised7Page {
     await page.click(`${uniqueSelectors.applicantSeekHelpYesRadio}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelSeekHelp}")`,
+      `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelSeekHelp}")`,
       1,
     );
     await page.fill(

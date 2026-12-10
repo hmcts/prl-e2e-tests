@@ -77,7 +77,7 @@ export class WelshLanguageRequirements1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.formLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.formLabel1}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -110,17 +110,17 @@ export class WelshLanguageRequirements1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel1}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel1}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.formLabelEnglish}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.formLabelEnglish}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.formLabelWelsh}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.formLabelWelsh}")`,
             1,
           ),
         ]);
@@ -128,7 +128,7 @@ export class WelshLanguageRequirements1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel2}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel2}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
@@ -157,17 +157,17 @@ export class WelshLanguageRequirements1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel1}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel1}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.formLabelEnglish}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.formLabelEnglish}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.formLabelWelsh}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.formLabelWelsh}")`,
             1,
           ),
         ]);
@@ -175,7 +175,7 @@ export class WelshLanguageRequirements1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel3}")`,
+            `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirements1Content.hiddenFormLabel3}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
@@ -200,7 +200,7 @@ export class WelshLanguageRequirements1Page {
         }
     }
     await page.click(
-      `${Selectors.button}:text-is("${WelshLanguageRequirements1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WelshLanguageRequirements1Content.continue}")`,
     );
   }
 }

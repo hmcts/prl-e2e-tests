@@ -11,8 +11,11 @@ export class C100ConfidentialityStatementPage extends CreateCasePage {
     `${Selectors.h3}:text-is("Who will have access to the confidential information")`,
   );
 
-  private readonly understoodCheckbox: Locator = this.page.locator(
-    Selectors.formControl,
+  private readonly understoodCheckbox: Locator = this.page.getByRole(
+    "checkbox",
+    {
+      name: "I understand that information should be marked as confidential if it is to be kept private.",
+    },
   );
 
   private readonly paragraphs: string[] = [
@@ -42,7 +45,7 @@ export class C100ConfidentialityStatementPage extends CreateCasePage {
     await expect(this.accessHeading).toBeVisible();
     await this.assertTextContent(Selectors.p, this.paragraphs);
     await this.assertTextContent(Selectors.li, this.listItems);
-    await this.assertTextContent(Selectors.GovukFormLabel, [
+    await this.assertTextContent(Selectors.GovukLabel, [
       this.checkboxLabel,
     ]);
   }

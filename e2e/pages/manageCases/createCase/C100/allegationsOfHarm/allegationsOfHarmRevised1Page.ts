@@ -59,7 +59,7 @@ export class AllegationsOfHarmRevised1Page {
         3,
         AllegationsOfHarmRevised1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -69,7 +69,7 @@ export class AllegationsOfHarmRevised1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -105,7 +105,7 @@ export class AllegationsOfHarmRevised1Page {
       await page.click(`${uniqueSelectors.allegationsOfHarmNo}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised1Content.continue}")`,
     );
   }
 }

@@ -19,7 +19,7 @@ export class ServiceOfDocuments1Page extends EventPage {
     `${Selectors.headingH3}:text-is("Documents")`,
   );
   private readonly formHint: Locator = this.page.locator(
-    `${Selectors.GovukFormHint}:text-is("Select the document")`,
+    `${Selectors.GovukHint}:text-is("Select the document")`,
   );
   private readonly paragraphsContainer: Locator = this.page.locator(
     Selectors.p,

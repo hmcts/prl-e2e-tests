@@ -113,7 +113,7 @@ export class SubmitAndPaySubmitPage {
 
   private static async continue(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPaySubmitContent.submit}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitAndPaySubmitContent.submit}")`,
     );
   }
 }

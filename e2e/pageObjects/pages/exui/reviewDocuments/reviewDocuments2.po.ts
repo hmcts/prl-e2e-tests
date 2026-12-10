@@ -29,18 +29,18 @@ export class ReviewDocuments2Page extends EventPage {
     "Document",
   ];
   readonly documentCategoryLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     { hasText: "Document Category" },
   );
   readonly govHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText: "The document will open in a new tab.",
   });
-  readonly formHint: Locator = this.page.locator(Selectors.GovukFormHint, {
+  readonly formHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText:
       "Restricted documents can only be seen by court staff and the judiciary. They can be found in case file view and the confidential details tab.",
   });
   readonly restrictAccessLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     { hasText: "Do you want to restrict access to this document?" },
   );
   readonly bodyText: Locator = this.page.locator(Selectors.p, {

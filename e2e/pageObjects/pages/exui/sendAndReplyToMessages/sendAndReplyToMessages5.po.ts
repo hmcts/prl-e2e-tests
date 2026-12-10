@@ -15,13 +15,13 @@ export class SendAndReplyToMessages5Page extends EventPage {
     "#replyMessageObject_messageContent",
   );
 
-  readonly formHint: Locator = this.page.locator(Selectors.GovukFormHint, {
+  readonly formHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText:
       "Explain what you're requesting and why. Include answers and decisions you need.",
   });
 
   readonly circuitJudgeformLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Circuit Judge",
     },
@@ -81,14 +81,14 @@ export class SendAndReplyToMessages5Page extends EventPage {
     hasText: "Your message",
   });
   readonly c100FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText:
         "Applications -> Applicant documents -> Applicant application -> Draft_C100_application.pdf",
     },
   );
   readonly fl401FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText:
         "Applications -> Applicant documents -> Applicant application -> FL401FinalDocumentWelsh.pdf",
@@ -117,7 +117,7 @@ export class SendAndReplyToMessages5Page extends EventPage {
       await expect(this.judiciaryFormLabel).toBeVisible();
       await expect(this.circuitJudgeformLabel).toBeVisible();
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
+        this.page.locator(Selectors.GovukLabel, {
           hasText: judgeOrLegalAdviserName,
         }),
       ).toBeVisible();
@@ -126,7 +126,7 @@ export class SendAndReplyToMessages5Page extends EventPage {
       await expect(this.legalAdvisorFormLabel).toBeVisible();
       const email = judgeOrLegalAdviserName;
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
+        this.page.locator(Selectors.GovukLabel, {
           hasText: email,
         }),
       ).toBeVisible();
@@ -143,7 +143,7 @@ export class SendAndReplyToMessages5Page extends EventPage {
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
+      this.page.locator(Selectors.GovukLabel, {
         hasText: this.dateHelpersUtils.todayDate().toString(),
       }),
     ).toBeVisible();

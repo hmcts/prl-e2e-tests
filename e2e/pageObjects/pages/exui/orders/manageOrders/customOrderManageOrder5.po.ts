@@ -9,6 +9,7 @@ import {
   solicitorCaseCreateType,
 } from "../../../../../common/types.ts";
 import config from "../../../../../utils/config.utils.ts";
+import { FileUploadComponent } from "../../../../components/exui/uploadFile.component.js";
 
 export interface CustomOrdersManageOrder5PageParams {
   orderType: OrderTypes;
@@ -32,8 +33,6 @@ export class CustomOrdersManageOrder5Page extends EventPage {
   private readonly uploadOrderAdviceLabel: Locator = this.page.getByText(
     "Please upload a .docx file. Other formats will be rejected.",
   );
-  private readonly uploadCustomOrderTemplateInput: Locator =
-    this.page.locator("#customOrderDoc");
   private readonly cancelUploadButton: Locator = this.page.getByRole("button", {
     name: "Cancel upload",
   });
@@ -107,6 +106,12 @@ export class CustomOrdersManageOrder5Page extends EventPage {
     .locator("#isTheOrderAboutAllChildren_radio")
     .getByText("No");
 
+  private readonly fileUploadComponent: FileUploadComponent =
+    new FileUploadComponent(this.page, {
+      uploadLabelText: "Upload custom order template (.docx only)",
+      chooseFileLocatorID: "#customOrderDoc",
+    });
+
   constructor(page: Page) {
     super(page, "Manage orders");
   }
@@ -118,9 +123,9 @@ export class CustomOrdersManageOrder5Page extends EventPage {
       "#customOrderNameOption",
     );
     // assert only these options are present
-    await expect(
-      customOrderOptions.locator(".multiple-choice label"),
-    ).toHaveCount(CustomOrderTypesArray.length);
+    await expect(customOrderOptions.locator("label")).toHaveCount(
+      CustomOrderTypesArray.length,
+    );
     await this.pageUtils.assertStrings(CustomOrderTypesArray);
     await expect(this.uploadCustomOrderTemplateLabel).toBeVisible();
     await expect(this.uploadOrderAdviceLabel).toBeVisible();
@@ -170,9 +175,7 @@ export class CustomOrdersManageOrder5Page extends EventPage {
     params: CustomOrdersManageOrder5PageParams,
   ): Promise<void> {
     await this.page.getByRole("radio", { name: params.orderType }).check();
-    await this.uploadCustomOrderTemplateInput.setInputFiles(
-      config.testWordFile,
-    );
+    await this.fileUploadComponent.completeUpload(config.testWordFile);
     await expect(
       this.page.locator(".error-message", { hasText: "Uploading..." }),
     ).toBeHidden();

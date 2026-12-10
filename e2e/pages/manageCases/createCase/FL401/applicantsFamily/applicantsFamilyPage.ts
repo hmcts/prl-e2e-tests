@@ -57,7 +57,7 @@ export class ApplicantsFamilyPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantsFamilyContent.questionLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantsFamilyContent.questionLabel}")`,
         1,
       ),
     ]);
@@ -69,7 +69,7 @@ export class ApplicantsFamilyPage {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RespondentDetailsContent.continue}")`,
     );
 
     await Promise.all([
@@ -92,7 +92,7 @@ export class ApplicantsFamilyPage {
 
     await page.click(radioIds.doesApplicantHaveChildren_Yes);
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantsFamilyContent.addNew}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantsFamilyContent.addNew}")`,
     );
     await page.fill(
       `${inputIds.dateOfBirth_day}`,
@@ -107,7 +107,7 @@ export class ApplicantsFamilyPage {
       ApplicantsFamilyContent.invalidYear,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantsFamilyContent.continue}")`,
     );
 
     await Promise.all([
@@ -142,7 +142,7 @@ export class ApplicantsFamilyPage {
       await page.click(radioIds.doesApplicantHaveChildren_Yes);
       if (!errorMessaging) {
         await page.click(
-          `${Selectors.button}:text-is("${ApplicantsFamilyContent.addNew}")`,
+          `${Selectors.GovukButton}:text-is("${ApplicantsFamilyContent.addNew}")`,
         );
       }
       await page.waitForSelector(radioIds.applicantRespondentShareParental_Yes);
@@ -175,12 +175,12 @@ export class ApplicantsFamilyPage {
       );
 
       await page.click(
-        `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
+        `${Selectors.GovukButton}:text-is("${ApplicantsFamilyContent.continue}")`,
       );
     } else {
       await page.click(radioIds.doesApplicantHaveChildren_No);
       await page.click(
-        `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
+        `${Selectors.GovukButton}:text-is("${ApplicantsFamilyContent.continue}")`,
       );
     }
   }
@@ -194,7 +194,7 @@ export class ApplicantsFamilyPage {
       8,
       ApplicantsFamilyContent,
       "formLabel",
-      `${Selectors.GovukFormLabel}`,
+      `${Selectors.GovukLabel}`,
     );
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

@@ -51,7 +51,7 @@ export class CreateAnOrderSubmitPage {
       throw new Error("Page is not defined");
     }
     await page.click(
-      `${Selectors.button}:text-is("${SubmitContent.createMyDummyCase}")`,
+      `${Selectors.GovukButton}:text-is("${SubmitContent.createMyDummyCase}")`,
     );
   }
 }

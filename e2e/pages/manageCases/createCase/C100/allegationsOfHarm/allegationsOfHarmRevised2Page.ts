@@ -128,7 +128,7 @@ export class AllegationsOfHarmRevised2Page {
         11,
         AllegationsOfHarmRevised2Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -138,7 +138,7 @@ export class AllegationsOfHarmRevised2Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -284,7 +284,7 @@ export class AllegationsOfHarmRevised2Page {
     await this.fillInUI(page);
     await this.checkFilledDataFields(page);
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
     );
   }
 
@@ -574,67 +574,67 @@ export class AllegationsOfHarmRevised2Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYes}")`,
         17,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNo}")`,
         17,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDateIssued}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDateIssued}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelEndDate}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelEndDate}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDay}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDay}")`,
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelMonth}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelMonth}")`,
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYear}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYear}")`,
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelOrderCurrent}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelOrderCurrent}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNameOfCourt}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNameOfCourt}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelCaseNumber}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelCaseNumber}")`,
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelUploadRelevantOrders}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelUploadRelevantOrders}")`,
         6,
       ),
     ]);

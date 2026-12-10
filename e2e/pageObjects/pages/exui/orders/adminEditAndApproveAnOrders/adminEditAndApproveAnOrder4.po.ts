@@ -11,7 +11,7 @@ export class AdminEditAndApproveAnOrder4Page extends EventPage {
     hasText: "Preview the draft order",
   });
   private readonly editOrderFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Do you want to edit the order?",
     },

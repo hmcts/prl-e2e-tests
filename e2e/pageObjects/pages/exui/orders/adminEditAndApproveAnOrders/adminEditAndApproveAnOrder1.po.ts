@@ -4,7 +4,7 @@ import { Selectors } from "../../../../../common/selectors.js";
 
 export class AdminEditAndApproveAnOrder1Page extends EventPage {
   private readonly selectOrderLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Select the order",
     },

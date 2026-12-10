@@ -60,22 +60,22 @@ export class ChildDetailsRevised2Page {
         page,
         2,
         ChildDetailsRevised2Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `fieldsetLegend`,
+        `${Selectors.GovukFieldsetLegend}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildDetailsRevised2Content.formLabelYes}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildDetailsRevised2Content.formLabelNo}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelDontKnow}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildDetailsRevised2Content.formLabelDontKnow}")`,
         2,
       ),
     ]);
@@ -98,7 +98,7 @@ export class ChildDetailsRevised2Page {
     if (yesNoDontKnowC100ChildDetailsRevisedAdditionalQuestions === "yes") {
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelChildrenKnown}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildDetailsRevised2Content.formLabelChildrenKnown}")`,
         1,
       );
       await page.fill(
@@ -113,7 +113,7 @@ export class ChildDetailsRevised2Page {
       `${uniqueSelectors.childrenProtectionPlanRadio}${yesNoDontKnowC100ChildDetailsRevisedAdditionalQuestions}`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildDetailsRevised2Content.continue}")`,
     );
   }
 }

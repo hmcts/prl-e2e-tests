@@ -49,7 +49,7 @@ export class TypeOfApplication2Page {
         3,
         TypeOfApplication2Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -69,7 +69,7 @@ export class TypeOfApplication2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${TypeOfApplication2Content.formLabelLinkedC100}")`,
+        `${Selectors.GovukLabel}:text-is("${TypeOfApplication2Content.formLabelLinkedC100}")`,
         1,
       ),
     ]);
@@ -84,7 +84,7 @@ export class TypeOfApplication2Page {
       await page.fill(isLinkedSelectionIds.applicationNumber, "");
       await page.fill(isLinkedSelectionIds.applicationNumber, caseNumberInput);
       await page.click(
-        `${Selectors.button}:text-is("${TypeOfApplication2Content.continue}")`,
+        `${Selectors.GovukButton}:text-is("${TypeOfApplication2Content.continue}")`,
       );
       await Promise.all([
         Helpers.checkVisibleAndPresent(
@@ -123,7 +123,7 @@ export class TypeOfApplication2Page {
       );
     }
     await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication2Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${TypeOfApplication2Content.continue}")`,
     );
   }
 }

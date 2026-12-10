@@ -12,7 +12,7 @@ export class CreateCaseSubmitPage extends CreateCasePage {
     `${Selectors.h2}:text-is("Check your answers")`,
   );
   private readonly createMyDummyCaseButton: Locator = this.page.locator(
-    `${Selectors.button}:text-is("Create my dummy case")`,
+    `${Selectors.GovukButton}:text-is("Create my dummy case")`,
   );
 
   private readonly summaryText: string[] = [

@@ -143,7 +143,7 @@ export class selectApplicationTypeSubmitPage {
 
   private static async continue(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationTypeSubmitContent.saveAndContinue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationTypeSubmitContent.saveAndContinue}")`,
     );
   }
 }

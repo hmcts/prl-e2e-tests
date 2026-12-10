@@ -50,13 +50,13 @@ export class selectApplicationType3Page {
         3,
         SelectApplicationType3Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     await expect(
       page
         .locator(
-          `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType3Content.yesFormLabel}")`,
+          `${Selectors.GovukLabel}:text-is("${SelectApplicationType3Content.yesFormLabel}")`,
         )
         .first(),
     ).toBeVisible();
@@ -67,7 +67,7 @@ export class selectApplicationType3Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType3Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -89,7 +89,7 @@ export class selectApplicationType3Page {
     await page.click(`${PageIDs.yes}`);
     await page.waitForTimeout(3000);
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType3Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -133,7 +133,7 @@ export class selectApplicationType3Page {
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType3Content.giveDetailsTextbox}")`,
+            `${Selectors.GovukLabel}:text-is("${SelectApplicationType3Content.giveDetailsTextbox}")`,
             1,
           ),
         ]);
@@ -174,7 +174,7 @@ export class selectApplicationType3Page {
         );
     }
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType3Content.continue}")`,
     );
   }
 

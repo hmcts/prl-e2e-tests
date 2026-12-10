@@ -264,7 +264,7 @@ export class Fl401TheHomeSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${Fl401TheHomeSubmitContent.saveAndContinue}")`,
+      `${Selectors.GovukButton}:text-is("${Fl401TheHomeSubmitContent.saveAndContinue}")`,
     );
   }
 }

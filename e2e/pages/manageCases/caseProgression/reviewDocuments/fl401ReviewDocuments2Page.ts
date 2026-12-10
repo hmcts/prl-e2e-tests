@@ -69,7 +69,7 @@ export class FL401ReviewDocuments2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments2Content.documentCategoryLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${Fl401ReviewDocuments2Content.documentCategoryLabel}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -89,12 +89,12 @@ export class FL401ReviewDocuments2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${Fl401ReviewDocuments2Content.formHint}")`,
+        `${Selectors.GovukHint}:text-is("${Fl401ReviewDocuments2Content.formHint}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments2Content.label}")`,
+        `${Selectors.GovukLabel}:text-is("${Fl401ReviewDocuments2Content.label}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -136,7 +136,7 @@ export class FL401ReviewDocuments2Page {
         );
     }
     await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
+      `${Selectors.GovukButton}:text-is("${CommonStaticText.continue}")`,
     );
   }
 }

@@ -56,16 +56,16 @@ export class AllegationsOfHarmRevised11Page {
         4,
         AllegationsOfHarmRevised11Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelYes}")`,
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelNo}")`,
         3,
       ),
     ]);
@@ -76,7 +76,7 @@ export class AllegationsOfHarmRevised11Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -136,7 +136,7 @@ export class AllegationsOfHarmRevised11Page {
     await page.click(`${uniqueSelectors.yesSupervisedRadio}`);
     await page.click(`${uniqueSelectors.yesOtherRadio}`);
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
     );
   }
 }

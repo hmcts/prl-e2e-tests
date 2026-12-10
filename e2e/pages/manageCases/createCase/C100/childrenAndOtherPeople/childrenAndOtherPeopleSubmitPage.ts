@@ -122,13 +122,13 @@ export class ChildrenAndOtherPeopleSubmitPage {
   public static async continue(page: Page): Promise<void> {
     await page
       .locator(
-        `${Selectors.button}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
+        `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
       )
       .waitFor({
         state: "visible",
       });
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
     );
   }
 }

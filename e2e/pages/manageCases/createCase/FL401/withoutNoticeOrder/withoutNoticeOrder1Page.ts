@@ -38,7 +38,7 @@ export class WithoutNoticeOrder1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails1Content.formLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${WithoutNoticeOrderDetails1Content.formLabel}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -46,7 +46,7 @@ export class WithoutNoticeOrder1Page {
         2,
         WithoutNoticeOrderDetails1Content,
         "formControl",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -56,7 +56,7 @@ export class WithoutNoticeOrder1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -87,7 +87,7 @@ export class WithoutNoticeOrder1Page {
       await page.click(WithoutNoticeOrderRadioIDs.radioNo);
     }
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
     );
   }
 }

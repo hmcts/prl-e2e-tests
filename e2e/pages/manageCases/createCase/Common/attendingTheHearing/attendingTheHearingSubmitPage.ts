@@ -177,7 +177,7 @@ export class AttendingTheHearingSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearingSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AttendingTheHearingSubmitContent.continue}")`,
     );
   }
 }

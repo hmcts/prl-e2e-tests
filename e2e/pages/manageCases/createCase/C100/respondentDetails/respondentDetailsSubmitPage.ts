@@ -239,7 +239,7 @@ export class RespondentDetailsSubmitPage {
 
   private static async continueOn(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${C100RespondentDetailsSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${C100RespondentDetailsSubmitContent.continue}")`,
     );
   }
 }

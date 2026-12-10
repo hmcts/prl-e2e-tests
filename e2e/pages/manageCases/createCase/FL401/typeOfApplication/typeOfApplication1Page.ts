@@ -40,7 +40,7 @@ export class TypeOfApplication1Page {
         3,
         TypeOfApplication1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -50,7 +50,7 @@ export class TypeOfApplication1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${TypeOfApplication1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -77,7 +77,7 @@ export class TypeOfApplication1Page {
       await checkbox.check();
     }
     await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${TypeOfApplication1Content.continue}")`,
     );
   }
 }

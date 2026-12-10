@@ -54,7 +54,7 @@ export class RespondentsBehaviourPage {
         17,
         RespondentsBehaviourContent,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -71,7 +71,7 @@ export class RespondentsBehaviourPage {
       RespondentsBehaviourContent.exampleText,
     );
     await page.click(
-      `${Selectors.button}:text-is("${RespondentsBehaviourContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${RespondentsBehaviourContent.continue}")`,
     );
   }
 }

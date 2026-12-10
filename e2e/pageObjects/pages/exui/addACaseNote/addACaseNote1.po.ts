@@ -48,7 +48,7 @@ export class AddACaseNote1Page extends EventPage {
   );
 
   private readonly caseNoteInputHint: Locator = this.page.locator(
-    Selectors.GovukFormHint,
+    Selectors.GovukHint,
     {
       hasText: "Add note detail, including relevant dates and people involved",
     },

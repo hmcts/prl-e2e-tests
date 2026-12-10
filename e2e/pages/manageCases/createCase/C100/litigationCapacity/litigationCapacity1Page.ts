@@ -60,16 +60,16 @@ export class LitigationCapacity1Page {
         3,
         LitigationCapacity1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${LitigationCapacity1Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${LitigationCapacity1Content.formLabelYes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${LitigationCapacity1Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${LitigationCapacity1Content.formLabelNo}")`,
         1,
       ),
     ]);
@@ -99,7 +99,7 @@ export class LitigationCapacity1Page {
       await page.click(`${UniquesSelectors.litigationCapacityOtherFactors_No}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${LitigationCapacity1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${LitigationCapacity1Content.continue}")`,
     );
   }
 }

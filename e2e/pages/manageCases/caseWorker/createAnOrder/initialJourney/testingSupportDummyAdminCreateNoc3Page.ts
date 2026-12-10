@@ -59,7 +59,7 @@ export class TestingSupportDummyAdminCreateNoc3Page {
       await firstNthFormLabel.waitFor();
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formHintC100}")`,
+        `${Selectors.GovukHint}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formHintC100}")`,
         1,
       );
     } else if (solicitorCaseCreateType === "FL401") {
@@ -71,7 +71,7 @@ export class TestingSupportDummyAdminCreateNoc3Page {
       await firstNthFormLabel.waitFor();
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formHintFL401}")`,
+        `${Selectors.GovukHint}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formHintFL401}")`,
         1,
       );
     }
@@ -97,7 +97,7 @@ export class TestingSupportDummyAdminCreateNoc3Page {
       throw new Error("Need to select a solicitorCaseCreateType");
     }
     await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
+      `${Selectors.GovukButton}:text-is("${CommonStaticText.continue}")`,
     );
     return generatedName;
   }

@@ -74,7 +74,7 @@ export class MiamPolicyUpgrade8Page {
         4,
         MiamPolicyUpgrade8Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -113,7 +113,7 @@ export class MiamPolicyUpgrade8Page {
     await fileInput.setInputFiles(config.testPdfFile);
     await page.waitForTimeout(5000);
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade8Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade8Content.continue}")`,
     );
   }
 }

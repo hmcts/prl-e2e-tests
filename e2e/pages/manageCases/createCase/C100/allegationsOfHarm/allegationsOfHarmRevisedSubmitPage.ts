@@ -571,7 +571,7 @@ export class AllegationsOfHarmRevisedSubmitPage {
 
   private static async continueOn(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevisedSubmitContent.continue}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevisedSubmitContent.continue}")`,
     );
   }
 }

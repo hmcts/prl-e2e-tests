@@ -99,7 +99,7 @@ export class ApplicantDetails1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${ApplicantDetails1Content.formHintDoB}")`,
+        `${Selectors.GovukHint}:text-is("${ApplicantDetails1Content.formHintDoB}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -107,7 +107,7 @@ export class ApplicantDetails1Page {
         3,
         ApplicantDetails1Content,
         "dateLabel",
-        `${uniqueSelectorPaths.dobFormLabel} > ${Selectors.GovukFormLabel}`,
+        `${uniqueSelectorPaths.dobFormLabel} > ${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
@@ -126,11 +126,11 @@ export class ApplicantDetails1Page {
         18,
         ApplicantDetails1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.formLabelApplicantLivesInRefuge}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.formLabelApplicantLivesInRefuge}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -140,7 +140,7 @@ export class ApplicantDetails1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${ApplicantDetails1Content.postcodeButton_2}")`,
+        `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.postcodeButton_2}")`,
         2,
       ),
     ]);
@@ -176,7 +176,7 @@ export class ApplicantDetails1Page {
     await this.fillAndCheckAddressFields(page);
     await this.selectOrganisation(page);
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
   }
 
@@ -321,7 +321,7 @@ export class ApplicantDetails1Page {
         `${uniqueSelectorPaths[findAddressUniqueKey]} > button:text-is("${ApplicantDetails1Content.postcodeButton_2}")`,
       );
       await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
       );
       const selectAddressID =
         `${person}SelectAddress` as keyof typeof applicantInputIDs;
@@ -338,49 +338,49 @@ export class ApplicantDetails1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
         uniqueSelectorPaths.applicantAddressUniqueSelector +
           "label > " +
-          `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.buildingAndStreet}")`,
+          `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.buildingAndStreet}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.buildingAndStreetOptional}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.buildingAndStreetOptional}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressLine2}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.addressLine2}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressLine3}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.addressLine3}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.townOrCity}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.townOrCity}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressCounty}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.addressCounty}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.postalCode}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.postalCode}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressCountry}")`,
+        `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.addressCountry}")`,
         2,
       ),
     ]);
@@ -457,7 +457,7 @@ export class ApplicantDetails1Page {
 
   private static async checkTopLevelInputErrors(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await page.waitForSelector(
       `${Selectors.GovukErrorSummaryTitle}:text-is("${ApplicantDetails1Content.errorSummaryTitle}")`,
@@ -495,10 +495,10 @@ export class ApplicantDetails1Page {
     await page.click(applicantInputIDs.canProvideEmailAddressYes);
     await page.click(applicantInputIDs.applicantLivesInRefugeYes);
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.applicantEmail}")`,
+      `${Selectors.GovukLabel}:text-is("${ApplicantDetails1Content.applicantEmail}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -530,7 +530,7 @@ export class ApplicantDetails1Page {
       await page.fill(applicantInputIDs[inputKeyID], inputData);
     }
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -557,7 +557,7 @@ export class ApplicantDetails1Page {
       invalidPhoneNumbers.nonNumeric,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await this.checkPhoneNumberValidationError(page);
     await page.fill(applicantInputIDs.applicantPhoneNumber, "");
@@ -566,7 +566,7 @@ export class ApplicantDetails1Page {
       invalidPhoneNumbers.tooShort,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ApplicantDetails1Content.continue}")`,
     );
     await this.checkPhoneNumberValidationError(page);
   }

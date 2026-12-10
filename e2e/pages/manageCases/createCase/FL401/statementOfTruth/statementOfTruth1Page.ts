@@ -77,7 +77,7 @@ export class StatementOfTruth1Page {
         8,
         StatementOfTruth1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -87,7 +87,7 @@ export class StatementOfTruth1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -115,7 +115,7 @@ export class StatementOfTruth1Page {
       await page.fill(inputIDs[inputKey], value);
     }
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -164,7 +164,7 @@ export class StatementOfTruth1Page {
       }
     }
     await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${StatementOfTruth1Content.continue}")`,
     );
   }
 }

@@ -50,7 +50,7 @@ export class UploadAdditionalApplications2Page extends EventPage {
   );
 
   readonly otherReasonFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Other reasons for C2 Application",
     },

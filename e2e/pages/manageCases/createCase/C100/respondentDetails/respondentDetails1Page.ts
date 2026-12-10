@@ -134,7 +134,7 @@ export class RespondentDetails1Page {
         15,
         C100RespondentDetails1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -183,7 +183,7 @@ export class RespondentDetails1Page {
       );
       await page
         .locator(
-          `${Selectors.button}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
+          `${Selectors.GovukButton}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
         )
         .first()
         .click();
@@ -212,7 +212,7 @@ export class RespondentDetails1Page {
       );
       await page
         .locator(
-          `${Selectors.button}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
+          `${Selectors.GovukButton}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
         )
         .nth(1)
         .click();
@@ -241,14 +241,14 @@ export class RespondentDetails1Page {
       await page.click(`${uniqueSelectors.numberKnownNo}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${C100RespondentDetails1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${C100RespondentDetails1Content.continue}")`,
     );
   }
 
   private static async handleOtherGender(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelIdentifyAnotherWay}")`,
+      `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelIdentifyAnotherWay}")`,
       1,
     );
     await page.fill(
@@ -262,12 +262,12 @@ export class RespondentDetails1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelDateOfBirthKnownYesLabel}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelDateOfBirthKnownYesLabel}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${C100RespondentDetails1Content.formHintDateOfBirth}")`,
+        `${Selectors.GovukHint}:text-is("${C100RespondentDetails1Content.formHintDateOfBirth}")`,
         1,
       ),
       Helpers.checkGroup(
@@ -297,7 +297,7 @@ export class RespondentDetails1Page {
     await page.click(`${uniqueSelectors.placeOfBirthKnownYes}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelYes1}")`,
+      `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelYes1}")`,
       1,
     );
     await page.fill(
@@ -310,7 +310,7 @@ export class RespondentDetails1Page {
     await page.click(`${uniqueSelectors.emailKnownYes}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelYes2}")`,
+      `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelYes2}")`,
       1,
     );
     await expect(
@@ -342,7 +342,7 @@ export class RespondentDetails1Page {
     await page.click(`${uniqueSelectors.numberKnownYes}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelYes3}")`,
+      `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelYes3}")`,
       1,
     );
     await expect(
@@ -373,7 +373,7 @@ export class RespondentDetails1Page {
     await page.click(`${uniqueSelectors.respondent5YearsRadio}yes`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelPrevAddresses}")`,
+      `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelPrevAddresses}")`,
       1,
     );
     await page.fill(
@@ -391,7 +391,7 @@ export class RespondentDetails1Page {
         5,
         C100RespondentDetails1Content,
         `formLabelSolicitorYes`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
       Helpers.checkGroup(
         page,
@@ -450,37 +450,37 @@ export class RespondentDetails1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelSelectAddress}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelSelectAddress}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelAddressLine2}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelAddressLine2}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelAddressLine3}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelAddressLine3}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelTownOrCity}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelTownOrCity}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelCounty}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelCounty}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelPostcode}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelPostcode}")`,
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${C100RespondentDetails1Content.formLabelCountry}")`,
+        `${Selectors.GovukLabel}:text-is("${C100RespondentDetails1Content.formLabelCountry}")`,
         2,
       ),
       await expect(page.locator(RespondentAddressFields.line1)).toHaveValue(

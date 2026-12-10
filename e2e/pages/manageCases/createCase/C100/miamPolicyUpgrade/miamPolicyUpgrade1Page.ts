@@ -63,17 +63,17 @@ export class MiamPolicyUpgrade1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade1Content.formLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade1Content.formLabel1}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}[for="mpuChildInvolvedInMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}[for="mpuChildInvolvedInMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}[for="mpuChildInvolvedInMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}[for="mpuChildInvolvedInMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
         1,
       ),
     ]);
@@ -95,17 +95,17 @@ export class MiamPolicyUpgrade1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade1Content.additionalFormLabel1}")`,
+            `${Selectors.GovukLabel}:text-is("${MiamPolicyUpgrade1Content.additionalFormLabel1}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            `${Selectors.GovukLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            `${Selectors.GovukLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
             1,
           ),
         ]);
@@ -119,7 +119,7 @@ export class MiamPolicyUpgrade1Page {
           2,
           MiamPolicyUpgrade1Content,
           "additionalFormLabel",
-          `${Selectors.GovukFormLabel}`,
+          `${Selectors.GovukLabel}`,
         );
         await Promise.all([
           Helpers.checkGroup(
@@ -127,26 +127,26 @@ export class MiamPolicyUpgrade1Page {
             2,
             MiamPolicyUpgrade1Content,
             "additionalFormLabel",
-            `${Selectors.GovukFormLabel}`,
+            `${Selectors.GovukLabel}`,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            `${Selectors.GovukLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuClaimingExemptionMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            `${Selectors.GovukLabel}[for="mpuClaimingExemptionMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            `${Selectors.GovukLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuClaimingExemptionMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            `${Selectors.GovukLabel}[for="mpuClaimingExemptionMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
             1,
           ),
         ]);
@@ -154,7 +154,7 @@ export class MiamPolicyUpgrade1Page {
         break;
     }
     await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${MiamPolicyUpgrade1Content.continue}")`,
     );
   }
 }

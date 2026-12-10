@@ -44,7 +44,7 @@ export class AllegationsOfHarmRevised4Page {
         6,
         AllegationsOfHarmRevised4Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -65,7 +65,7 @@ export class AllegationsOfHarmRevised4Page {
       await page.click(`${generalAbuseSelector}${abuseType}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised4Content.button}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised4Content.button}")`,
     );
   }
 }

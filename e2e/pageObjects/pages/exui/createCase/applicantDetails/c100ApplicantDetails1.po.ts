@@ -175,15 +175,15 @@ export class C100ApplicantDetails1Page extends EventPage {
       applicantDetails.previousName,
     );
     await this.page
-      .getByRole("textbox", { name: "Day", exact: true })
+      .getByRole("textbox", { name: "Day" })
       .first()
       .fill(applicantDetails.dateOfBirth.day);
     await this.page
-      .getByRole("textbox", { name: "Month", exact: true })
+      .getByRole("textbox", { name: "Month" })
       .first()
       .fill(applicantDetails.dateOfBirth.month);
     await this.page
-      .getByRole("textbox", { name: "Year", exact: true })
+      .getByRole("textbox", { name: "Year" })
       .first()
       .fill(applicantDetails.dateOfBirth.year);
 

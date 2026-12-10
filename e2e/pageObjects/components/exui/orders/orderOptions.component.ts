@@ -44,7 +44,7 @@ export class OrderOptionsComponent {
   );
   private readonly FCOrders: Locator = this.page.locator("#fcOrders");
   private readonly consentUpload: Locator = this.page.locator(
-    `#isTheOrderUploadedByConsent ${Selectors.GovukFormLabel}`,
+    `#isTheOrderUploadedByConsent ${Selectors.GovukLabel}`,
   );
   private readonly yesAndNoLabels: string[] = ["Yes", "No"];
 
@@ -56,9 +56,9 @@ export class OrderOptionsComponent {
     await expect(this.insetText).toBeVisible();
     await expect(this.orderTypeLabel).toBeVisible();
     // assert only these options are present
-    await expect(this.page.locator(".multiple-choice label")).toHaveCount(
-      OrderTypesArray.length,
-    );
+    await expect(
+      this.page.locator(".govuk-radios").locator("label"),
+    ).toHaveCount(OrderTypesArray.length);
     await this.pageUtils.assertStrings(OrderTypesArray);
   }
 
@@ -69,7 +69,7 @@ export class OrderOptionsComponent {
     await expect(this.anyOtherOrdersLabel).toBeVisible();
     // assert only these options are present
     await expect(
-      this.childArrangementOrders.locator(".multiple-choice label"),
+      this.childArrangementOrders.locator(".govuk-radios").locator("label"),
     ).toHaveCount(ChildArrangementOrderTypesArray.length);
     await this.pageUtils.assertStrings(
       ChildArrangementOrderTypesArray,

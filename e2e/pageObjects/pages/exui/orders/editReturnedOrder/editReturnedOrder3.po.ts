@@ -44,7 +44,7 @@ export class EditReturnedOrder3Page extends EventPage {
     "Judge or Magistrate's title",
   );
   private readonly amendTitleLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText:
         "Select or amend the title of the Judge or magistrate (Optional)",
@@ -89,13 +89,13 @@ export class EditReturnedOrder3Page extends EventPage {
     await expect(this.consentLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#isTheOrderByConsent ${Selectors.GovukFormLabel}`),
+      this.page.locator(`#isTheOrderByConsent ${Selectors.GovukLabel}`),
     );
     await expect(this.approvedAtHearingLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
       this.page.locator(
-        `#wasTheOrderApprovedAtHearing ${Selectors.GovukFormLabel}`,
+        `#wasTheOrderApprovedAtHearing ${Selectors.GovukLabel}`,
       ),
     );
     await expect(this.orderMadeByParagraph).toBeVisible();
@@ -107,7 +107,7 @@ export class EditReturnedOrder3Page extends EventPage {
     await expect(this.dateOrderMadeLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.dayMonthYearLabels,
-      this.page.locator(`#dateOrderMade ${Selectors.GovukFormLabel}`),
+      this.page.locator(`#dateOrderMade ${Selectors.GovukLabel}`),
     );
     // if order is DA then check one label if order is CA then check another
     if (caseType === "C100") {

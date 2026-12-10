@@ -82,7 +82,7 @@ export class OtherChildNotInTheCase1Page {
         3,
         OtherChildNotInTheCase1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -97,7 +97,7 @@ export class OtherChildNotInTheCase1Page {
     if (otherChildPresent) {
       await page.click(`${uniqueSelectors.otherChildPresentYes}`);
       await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonAddNew}")`,
+        `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonAddNew}")`,
       );
       await Helpers.checkVisibleAndPresent(
         page,
@@ -107,17 +107,17 @@ export class OtherChildNotInTheCase1Page {
     } else {
       await page.click(`${uniqueSelectors.otherChildPresentNo}`);
       await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
+        `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
       );
     }
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -201,7 +201,7 @@ export class OtherChildNotInTheCase1Page {
         );
         await Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelOtherChildGender}")`,
+          `${Selectors.GovukLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelOtherChildGender}")`,
           1,
         );
         await page.fill(
@@ -217,12 +217,12 @@ export class OtherChildNotInTheCase1Page {
       await page.click(`${uniqueSelectors.childDOBNoRadio}`);
     }
     await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
+      `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
     );
     await new Promise((resolve) => setTimeout(resolve, 5000));
     if (page.url().includes("otherChildNotInTheCase1")) {
       await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
+        `${Selectors.GovukButton}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
       );
     }
   }
@@ -233,27 +233,27 @@ export class OtherChildNotInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthTitle}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthTitle}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormHint}:text-is("${OtherChildNotInTheCase1Content.formHintDateOfBirth}")`,
+        `${Selectors.GovukHint}:text-is("${OtherChildNotInTheCase1Content.formHintDateOfBirth}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthDay}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthDay}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthMonth}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthMonth}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthYear}")`,
+        `${Selectors.GovukLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthYear}")`,
         1,
       ),
     ]);

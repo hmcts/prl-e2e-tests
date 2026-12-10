@@ -4,7 +4,7 @@ import { Selectors } from "../../../../common/selectors.js";
 
 export class ListOnNotice2Page extends EventPage {
   private readonly editMessageLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Edit your message (Optional)",
     },

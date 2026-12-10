@@ -94,7 +94,7 @@ export class FL401ReviewDocumentsSubmitPage {
       throw new Error("No page found");
     }
     await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.submit}")`,
+      `${Selectors.GovukButton}:text-is("${CommonStaticText.submit}")`,
     );
   }
 }

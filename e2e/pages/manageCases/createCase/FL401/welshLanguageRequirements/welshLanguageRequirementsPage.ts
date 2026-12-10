@@ -47,7 +47,7 @@ export class WelshLanguageRequirementsPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel1}")`,
+        `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirementsContent.formLabel1}")`,
         1,
       ),
     ]);
@@ -65,33 +65,33 @@ export class WelshLanguageRequirementsPage {
     if (welshLanguageRequirementsAllOptionsYes) {
       await page.click(radioIds.welshLanguageRequirement_Yes);
       await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel2}")`,
+        `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirementsContent.formLabel2}")`,
       );
       if (welshLanguageRequirementsSelectWelsh) {
         await page.click(radioIds.welshLanguageRequirementApplication_welsh);
         await page.waitForSelector(
-          `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel3}")`,
+          `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirementsContent.formLabel3}")`,
         );
         await page.click(
           radioIds.welshLanguageRequirementApplicationNeedEnglish_Yes,
         );
         await page.click(
-          `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${WelshLanguageRequirementsContent.continue}")`,
         );
       } else {
         await page.click(radioIds.welshLanguageRequirementApplication_english);
         await page.waitForSelector(
-          `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel4}")`,
+          `${Selectors.GovukLabel}:text-is("${WelshLanguageRequirementsContent.formLabel4}")`,
         );
         await page.click(radioIds.languageRequirementApplicationNeedWelsh_Yes);
         await page.click(
-          `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
+          `${Selectors.GovukButton}:text-is("${WelshLanguageRequirementsContent.continue}")`,
         );
       }
     } else {
       await page.click(radioIds.welshLanguageRequirement_No);
       await page.click(
-        `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
+        `${Selectors.GovukButton}:text-is("${WelshLanguageRequirementsContent.continue}")`,
       );
     }
   }

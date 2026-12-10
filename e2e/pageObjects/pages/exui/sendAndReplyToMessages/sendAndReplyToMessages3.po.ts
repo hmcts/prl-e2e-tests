@@ -3,10 +3,10 @@ import { expect, Locator, Page } from "@playwright/test";
 import { Selectors } from "../../../../common/selectors.js";
 
 export class SendAndReplyToMessages3Page extends EventPage {
-  readonly messageLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
+  readonly messageLabel: Locator = this.page.locator(Selectors.GovukLabel, {
     hasText: "Enter your message",
   });
-  readonly messageHint: Locator = this.page.locator(Selectors.GovukFormHint, {
+  readonly messageHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText:
       "Explain what you're requesting and why. Include answers and decisions you need.",
   });

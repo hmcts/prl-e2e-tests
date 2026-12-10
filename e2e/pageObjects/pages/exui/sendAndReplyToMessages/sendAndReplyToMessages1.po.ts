@@ -4,13 +4,13 @@ import { Selectors } from "../../../../common/selectors.js";
 
 export class SendAndReplyToMessages1Page extends EventPage {
   readonly actionFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Do you want to send or reply to a message?",
     },
   );
   readonly sendFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
+    Selectors.GovukLabel,
     {
       hasText: "Send a message",
     },

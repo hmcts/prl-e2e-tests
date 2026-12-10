@@ -22,7 +22,7 @@ export class WithoutNoticeOrder4Page {
     accessibilityTest: boolean,
   ): Promise<void> {
     await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails4Content.pageLoadText}")`,
+      `${Selectors.GovukLabel}:text-is("${WithoutNoticeOrderDetails4Content.pageLoadText}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -47,7 +47,7 @@ export class WithoutNoticeOrder4Page {
       WithoutNoticeOrderDetails4Content.anyOtherDetailsContent,
     );
     await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails4Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${WithoutNoticeOrderDetails4Content.continue}")`,
     );
   }
 }

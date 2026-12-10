@@ -58,7 +58,7 @@ export class ChildrenAndRespondents1Page {
         2,
         ChildrenAndRespondents1Content,
         "formLabel",
-        Selectors.GovukFormLabel,
+        Selectors.GovukLabel,
       ),
       Helpers.checkGroup(
         page,
@@ -76,12 +76,12 @@ export class ChildrenAndRespondents1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelYes}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildrenAndRespondents1Content.formLabelYes}")`,
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelNo}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildrenAndRespondents1Content.formLabelNo}")`,
         1,
       ),
     ]);
@@ -92,10 +92,10 @@ export class ChildrenAndRespondents1Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndRespondents1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndRespondents1Content.continue}")`,
     );
     await page.waitForTimeout(1000);
     await Promise.all([
@@ -130,10 +130,10 @@ export class ChildrenAndRespondents1Page {
       ChildrenAndRespondents1Content.selectionForOtherRelationship,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndRespondents1Content.continue}")`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndRespondents1Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -180,14 +180,14 @@ export class ChildrenAndRespondents1Page {
       );
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelOtherRelationship}")`,
+        `${Selectors.GovukLabel}:text-is("${ChildrenAndRespondents1Content.formLabelOtherRelationship}")`,
         1,
       );
       await page.click(`${UniqueSelectors.childLiveWithThisPersonNo}`);
     }
     await page.waitForTimeout(1000);
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndRespondents1Content.continue}")`,
     );
   }
 }

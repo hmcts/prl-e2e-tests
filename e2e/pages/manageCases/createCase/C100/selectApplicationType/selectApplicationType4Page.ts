@@ -58,7 +58,7 @@ export class selectApplicationType4Page {
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType4Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType4Content.continue}")`,
     );
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -86,7 +86,7 @@ export class selectApplicationType4Page {
     );
 
     await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType4Content.continue}")`,
+      `${Selectors.GovukButton}:text-is("${SelectApplicationType4Content.continue}")`,
     );
   }
 }

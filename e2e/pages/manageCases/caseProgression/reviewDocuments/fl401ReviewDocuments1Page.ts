@@ -43,7 +43,7 @@ export class FL401ReviewDocuments1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments1Content.label}")`,
+        `${Selectors.GovukLabel}:text-is("${Fl401ReviewDocuments1Content.label}")`,
         1,
       ),
     ]);
@@ -60,7 +60,7 @@ export class FL401ReviewDocuments1Page {
     }
     await page.selectOption(dropDownId, { index: 1 });
     await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
+      `${Selectors.GovukButton}:text-is("${CommonStaticText.continue}")`,
     );
   }
 }

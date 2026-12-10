@@ -9,7 +9,7 @@ export class C100CaseNamePage extends CreateCasePage {
   private readonly caseNameField: Locator =
     this.page.locator("#applicantCaseName");
   private readonly caseNameHint: Locator = this.page.locator(
-    `${Selectors.GovukFormHint}:text-is("Enter the eldest child’s full name. For example, John Smith")`,
+    `${Selectors.GovukHint}:text-is("Enter the eldest child’s full name. For example, John Smith")`,
   );
 
   private readonly paragraphs: string[] = [

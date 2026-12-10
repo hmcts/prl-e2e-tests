@@ -60,7 +60,7 @@ export class AllegationsOfHarmRevised3Page {
     accessibilityTest: accessibilityTest,
   }: checkPageLoadsOptions): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised3Content.addNewButton}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised3Content.addNewButton}")`,
     );
     await page.waitForSelector(
       `${Selectors.p}:text-is("${AllegationsOfHarmRevised3Content.p}")`,
@@ -88,7 +88,7 @@ export class AllegationsOfHarmRevised3Page {
         10,
         AllegationsOfHarmRevised3Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
+        `${Selectors.GovukLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -134,7 +134,7 @@ export class AllegationsOfHarmRevised3Page {
     await page.click(`${uniqueSelectors.applicantHelpRadioYes}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised3Content.formLabelYesExtra}")`,
+      `${Selectors.GovukLabel}:text-is("${AllegationsOfHarmRevised3Content.formLabelYesExtra}")`,
       1,
     );
     await page.fill(
@@ -142,7 +142,7 @@ export class AllegationsOfHarmRevised3Page {
       `${AllegationsOfHarmRevised3Content.helpSoughtFrom}`,
     );
     await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised3Content.continueButton}")`,
+      `${Selectors.GovukButton}:text-is("${AllegationsOfHarmRevised3Content.continueButton}")`,
     );
   }
 }

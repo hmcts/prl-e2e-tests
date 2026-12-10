@@ -57,7 +57,7 @@ export class TestingSupportDummyAdminCreateNoc2Page {
         2,
         TestingSupportDummyAdminCreateNoc2Content,
         "formLabel",
-        Selectors.GovukFormLabel,
+        Selectors.GovukLabel,
       ),
     ]);
     if (accessibilityTest) {
@@ -83,7 +83,7 @@ export class TestingSupportDummyAdminCreateNoc2Page {
         throw new Error("Invalid solicitorCaseCreateType");
     }
     await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
+      `${Selectors.GovukButton}:text-is("${CommonStaticText.continue}")`,
     );
   }
 }

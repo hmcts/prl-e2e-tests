@@ -140,7 +140,7 @@ export class ChildrenAndApplicantsSubmitPage {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicantsSubmitContent.button}")`,
+      `${Selectors.GovukButton}:text-is("${ChildrenAndApplicantsSubmitContent.button}")`,
     );
   }
 }

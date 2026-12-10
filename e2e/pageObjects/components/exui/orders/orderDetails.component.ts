@@ -1,5 +1,4 @@
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../common/selectors.js";
 import {
   JudgeOrMagistrateTitles,
   JudgeOrMagistrateTitlesArray,
@@ -48,12 +47,9 @@ export class OrderDetailsComponent {
   private readonly judgeOrMagistratesTitle: Locator = this.page.getByText(
     "Judge or Magistrate's title",
   );
-  private readonly amendTitleLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText:
-        "Select or amend the title of the Judge or magistrate (Optional)",
-    },
+  private readonly amendTitleLabel: Locator = this.page.getByText(
+    "Select or amend the title of the Judge or magistrate (Optional)",
+    { exact: true },
   );
   private readonly judgeFullNameLabel: Locator = this.page.getByText(
     "Judge's full name (Optional)",
@@ -93,11 +89,9 @@ export class OrderDetailsComponent {
     );
 
   //ManageOrders specific labels
-  private readonly amendTitleLabel1: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Select or amend the title of the Judge or magistrate",
-    },
+  private readonly amendTitleLabel1: Locator = this.page.getByText(
+    "Select or amend the title of the Judge or magistrate",
+    { exact: true },
   );
   private readonly judgeFullNameLabel1: Locator =
     this.page.getByText("Judge's full name");
@@ -121,13 +115,13 @@ export class OrderDetailsComponent {
       if (orderType.includes("C21")) {
         await expect(this.page.locator("#typeOfC21OrderLabel")).toBeVisible();
       } else {
-        await expect(this.page.getByText(orderType)).toBeVisible();
+        await expect(this.page.locator("#selectedOrderLabel", { hasText: orderType})).toBeVisible();
       }
 
       await expect(this.consentLabel).toBeVisible();
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(`#isTheOrderByConsent ${Selectors.GovukFormLabel}`),
+        this.page.locator(`#isTheOrderByConsent`),
       );
       await expect(this.orderMadeByParagraph).toBeVisible();
       if (orderJourneyType === "manageOrder") {
@@ -144,9 +138,7 @@ export class OrderDetailsComponent {
     await expect(this.approvedAtHearingLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#wasTheOrderApprovedAtHearing ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator(`#wasTheOrderApprovedAtHearing`),
     );
     await expect(this.judgeOrMagistratesTitle).toBeVisible();
     await this.pageUtils.assertStrings(JudgeOrMagistrateTitlesArray);
@@ -154,7 +146,7 @@ export class OrderDetailsComponent {
 
     await this.pageUtils.assertStrings(
       this.dayMonthYearLabels,
-      this.page.locator(`#dateOrderMade ${Selectors.GovukFormLabel}`),
+      this.page.locator(`#dateOrderMade`),
     );
     if (orderJourneyType === "manageOrder") {
       await expect(this.amendTitleLabel1).toBeVisible();

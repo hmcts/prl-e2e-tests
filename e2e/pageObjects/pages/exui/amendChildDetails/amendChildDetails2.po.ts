@@ -17,17 +17,17 @@ export class AmendChildDetails2Page extends EventPage {
   };
 
   private readonly yesLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.yesLabel,
     })
     .first();
   private readonly noLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.noLabel,
     })
     .first();
   private readonly dontKnowLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
+    .locator(Selectors.GovukLabel, {
       hasText: this.pageContent.dontKnowLabel,
     })
     .first();
