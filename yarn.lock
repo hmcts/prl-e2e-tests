@@ -3439,13 +3439,13 @@ __metadata:
   linkType: hard
 
 "eslint-plugin-playwright@npm:^2.1.0, eslint-plugin-playwright@npm:^2.5.1":
-  version: 2.12.2
-  resolution: "eslint-plugin-playwright@npm:2.12.2"
+  version: 2.12.3
+  resolution: "eslint-plugin-playwright@npm:2.12.3"
   dependencies:
     globals: "npm:^17.3.0"
   peerDependencies:
     eslint: ">=8.40.0"
-  checksum: 10c0/a755ee10fd7733642969b853f980c8445ade3de46570f56f9f02d2c7c91d6f2b25fa79b83ee191e36471cba4691cf48962e68f3f079f1148d2b2af09e47edcfe
+  checksum: 10c0/d824540d1d6a41713712ea93dd8651685b2541b640d59970f43516d2d2ff699c71c897f604994c3118effc1f265a20b8f0f3f90176d68b6c1178b5e1a489d438
   languageName: node
   linkType: hard
 
