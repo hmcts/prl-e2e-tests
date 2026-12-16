@@ -24,10 +24,22 @@ export class CreateCaseLink2Page extends Base {
       hasText: "Select a case you want to link to this case",
     },
   );
-  private readonly subHeadings: string[] = [
-    "Enter case reference",
-    "Why should these cases be linked?",
-  ];
+  private readonly caseReferenceHeading: Locator = this.page.getByRole(
+    "heading",
+    {
+      name: "Enter case reference",
+      level: 3,
+      exact: true,
+    },
+  );
+  private readonly whyShouldCasesBeLinkedHeading: Locator = this.page.getByRole(
+    "heading",
+    {
+      name: "Why should these cases be linked?",
+      level: 3,
+      exact: true,
+    },
+  );
   private readonly caseNumberInput: Locator = this.page
     .locator("#caseNumber")
     .getByRole("textbox");
@@ -99,7 +111,8 @@ export class CreateCaseLink2Page extends Base {
     await expect(this.familyManHeading).toBeVisible();
     await expect(this.caseNumberHeading).toBeVisible();
     await expect(this.sectionHeading).toBeVisible();
-    await this.pageUtils.assertStrings(this.subHeadings);
+    await expect(this.caseReferenceHeading).toBeVisible();
+    await expect(this.whyShouldCasesBeLinkedHeading).toBeVisible();
     await expect(this.hint).toBeVisible();
     await this.pageUtils.assertStrings(this.caseLinkReasons);
     await expect(this.proposeCaseLinkButton).toBeVisible();
