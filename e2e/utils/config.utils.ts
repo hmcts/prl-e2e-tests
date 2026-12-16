@@ -113,12 +113,12 @@ export class Config {
     );
 
     // override environment variables to point to preview cos-api and ccd-definitions urls
-    if (process.env.MANAGE_CASES_TEST_ENV === "preview") {
-      process.env.PRL_COS_API_URL = this.manageCasesBaseURL.replace("xui-", "");
-      const prNumber: string =
-        this.manageCasesBaseURL.match(/-pr-(\d+)\b/)?.[1] ?? "unknown";
-      process.env.CCD_DATA_STORE_URL = `https://ccd-data-store-api-prl-ccd-definitions-pr-${prNumber}.preview.platform.hmcts.net`;
-    }
+    // if (process.env.MANAGE_CASES_TEST_ENV === "preview") {
+    //   process.env.PRL_COS_API_URL = this.manageCasesBaseURL.replace("xui-", "");
+    //   const prNumber: string =
+    //     this.manageCasesBaseURL.match(/-pr-(\d+)\b/)?.[1] ?? "unknown";
+    //   process.env.CCD_DATA_STORE_URL = `https://ccd-data-store-api-prl-ccd-definitions-pr-${prNumber}.preview.platform.hmcts.net`;
+    // }
   }
 
   public static readonly testFile: string = path.resolve(
