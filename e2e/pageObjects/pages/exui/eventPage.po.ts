@@ -32,6 +32,9 @@ export abstract class EventPage extends Base {
       hasText: "Close and Return to case details",
     },
   );
+  readonly cancelButton: Locator = this.page.getByRole("button", {
+    name: "Cancel",
+  })
 
   protected constructor(page: Page, headingText: string) {
     super(page);
@@ -67,5 +70,9 @@ export abstract class EventPage extends Base {
 
   async clickCloseAndReturnToCaseDetails(): Promise<void> {
     await this.closeAndReturnToCaseDetailsButton.click();
+  }
+
+  async clickCancel(): Promise<void> {
+    await this.cancelButton.click();
   }
 }

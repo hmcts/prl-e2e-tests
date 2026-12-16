@@ -62,6 +62,11 @@ import { EditReturnedOrder12Page } from "../pages/exui/orders/editReturnedOrder/
 import { EditReturnedOrder13Page } from "../pages/exui/orders/editReturnedOrder/editReturnedOrder13.po.ts";
 import { EditReturnedOrderSubmitPage } from "../pages/exui/orders/editReturnedOrder/editReturnedOrderSubmit.po.ts";
 import { EditReturnedOrderConfirmPage } from "../pages/exui/orders/editReturnedOrder/editReturnedOrderConfirm.po.ts";
+import { SubmitAndPayPage1 } from "../pages/exui/submitAndPay/submitAndPay1.po.ts";
+import { SubmitAndPayPage2 } from "../pages/exui/submitAndPay/submitAndPay2.po.ts";
+import { SubmitAndPayPage3 } from "../pages/exui/submitAndPay/submitAndPay3.po.ts";
+import { SubmitAndPaySubmitPage } from "../pages/exui/submitAndPay/submitAndPaySubmit.po.ts";
+import { SubmitAndPayConfirmPage } from "../pages/exui/submitAndPay/submitAndPayConfirm.po.ts";
 
 export class SolicitorPagesGroup {
   constructor(public readonly page: Page) {}
@@ -136,6 +141,16 @@ export class SolicitorPagesGroup {
       requestSupportLanguageInterpreterPage:
         new RequestSupportLanguageInterpreterPage(this.page),
       requestSupportSubmitPage: new RequestSupportSubmitPage(this.page),
+    };
+  }
+
+  get submitAndPay() {
+    return {
+      submitAndPayPage1: new SubmitAndPayPage1(this.page),
+      submitAndPayPage2: new SubmitAndPayPage2(this.page),
+      submitAndPayPage3: new SubmitAndPayPage3(this.page),
+      submitAndPaySubmitPage: new SubmitAndPaySubmitPage(this.page),
+      submitAndPayConfirmPage: new SubmitAndPayConfirmPage(this.page),
     };
   }
 
