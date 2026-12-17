@@ -192,8 +192,8 @@ export class CommonCaseEventUtils {
    */
   async getUserDetails(email: string) {
     const bearerToken = await this.getBearerToken({
-      email: process.env.CCD_DATA_STORE_CLIENT_USERNAME,
-      password: process.env.CCD_DATA_STORE_CLIENT_PASSWORD,
+      email: process.env.PRL_SYSTEM_UPDATE_USER_USERNAME,
+      password: process.env.PRL_SYSTEM_UPDATE_USER_PASSWORD,
     });
 
     return this.withApiContext(async (api) => {
@@ -236,8 +236,8 @@ export class CommonCaseEventUtils {
    */
   async getCaseInfo(caseRef: string) {
     const bearerToken = await this.getBearerToken({
-      email: process.env.CCD_DATA_STORE_CLIENT_USERNAME!,
-      password: process.env.CCD_DATA_STORE_CLIENT_PASSWORD!,
+      email: process.env.PRL_SYSTEM_UPDATE_USER_USERNAME!,
+      password: process.env.PRL_SYSTEM_UPDATE_USER_PASSWORD!,
     });
 
     return this.retry({
