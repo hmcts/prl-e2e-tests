@@ -32,11 +32,11 @@ test.describe("List without notice tests for CA cases", () => {
     },
   ].forEach((data) => {
     test(`Complete list without notice event for CA cases. @regression @accessibility @nightly`, async ({
-                                                                                                          navigationUtils,
-                                                                                                          judge,
-                                                                                                          caseWorker,
-                                                                                                          caseManager,
-                                                                                                        }): Promise<void> => {
+      navigationUtils,
+      judge,
+      caseWorker,
+      caseManager,
+    }): Promise<void> => {
       await listWithoutNoticeJourney(
         navigationUtils,
         caseRef,
@@ -75,11 +75,11 @@ test.describe("List without notice tests for DA cases", () => {
     },
   ].forEach((data) => {
     test(`Complete list without notice event for DA Cases. @regression @accessibility @nightly`, async ({
-                                                                                                          navigationUtils,
-                                                                                                          judge,
-                                                                                                          caseWorker,
-                                                                                                          caseManager,
-                                                                                                        }): Promise<void> => {
+      navigationUtils,
+      judge,
+      caseWorker,
+      caseManager,
+    }): Promise<void> => {
       await listWithoutNoticeJourney(
         navigationUtils,
         caseRef,

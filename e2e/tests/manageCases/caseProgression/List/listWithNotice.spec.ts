@@ -32,11 +32,11 @@ test.describe("List with notice tests for CA cases", () => {
     },
   ].forEach((data) => {
     test(`Complete list with notice event for CA cases with option as - ${data.reason}. @regression @accessibility @nightly`, async ({
-                                                                                                                                       navigationUtils,
-                                                                                                                                       judge,
-                                                                                                                                       caseWorker,
-                                                                                                                                       caseManager,
-                                                                                                                                     }): Promise<void> => {
+      navigationUtils,
+      judge,
+      caseWorker,
+      caseManager,
+    }): Promise<void> => {
       await listOnNoticeJourney(
         navigationUtils,
         caseRef,
@@ -57,11 +57,11 @@ test.describe("List with notice tests for CA cases", () => {
     },
   ].forEach((data) => {
     test(`Complete list with notice event for CA cases with option as - ${data.reason}. @regression`, async ({
-                                                                                                               navigationUtils,
-                                                                                                               judge,
-                                                                                                               caseWorker,
-                                                                                                               caseManager,
-                                                                                                             }): Promise<void> => {
+      navigationUtils,
+      judge,
+      caseWorker,
+      caseManager,
+    }): Promise<void> => {
       await listOnNoticeJourney(
         navigationUtils,
         caseRef,
@@ -100,11 +100,11 @@ test.describe("List with notice tests for DA cases", () => {
     },
   ].forEach((data) => {
     test(`Complete list with notice event for DA cases. @regression @accessibility @nightly`, async ({
-                                                                                                       navigationUtils,
-                                                                                                       judge,
-                                                                                                       caseWorker,
-                                                                                                       caseManager,
-                                                                                                     }): Promise<void> => {
+      navigationUtils,
+      judge,
+      caseWorker,
+      caseManager,
+    }): Promise<void> => {
       await listOnNoticeJourney(
         navigationUtils,
         caseRef,
@@ -127,7 +127,12 @@ async function listOnNoticeJourney(
   caseManager: CaseManagerPagesGroup,
   data,
 ) {
-  const { listOnNotice, summaryPage, caseNotesPage, tasksPage: judgeTasksPage } = judge;
+  const {
+    listOnNotice,
+    summaryPage,
+    caseNotesPage,
+    tasksPage: judgeTasksPage,
+  } = judge;
 
   //For C100 cases
   if (caseType === "C100") {

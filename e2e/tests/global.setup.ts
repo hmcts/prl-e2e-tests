@@ -78,51 +78,51 @@ setup.describe("Setup users and retrieve tokens", () => {
     );
   });
 
-  setup("Setup NOC Solicitor user", async ({ page, idamLoginHelper }) => {
-    await idamLoginHelper.signInLongLivedUser(
-      page,
-      "nocSolicitor",
-      config.manageCasesBaseURLCase,
-    );
-  });
-
-  setup("Setup Legal Advisor user", async ({ page, idamLoginHelper }) => {
-    await idamLoginHelper.signInLongLivedUser(
-      page,
-      "legalAdvisor",
-      config.manageCasesBaseURLCase,
-    );
-  });
-
-  setup(
-    "Setup Manage Cases Local Authority user",
-    async ({ page, idamLoginHelper }) => {
-      await idamLoginHelper.signInLongLivedUser(
-        page,
-        "localAuthority",
-        config.manageCasesBaseURLCase,
-        "manageCases-",
-      );
-    },
-  );
-
-  setup(
-    "Setup Manage Orgs Local Authority user",
-    async ({ page, idamLoginHelper }) => {
-      await idamLoginHelper.signInLongLivedUser(
-        page,
-        "localAuthority",
-        config.manageOrgBaseURL,
-        "manageOrgs-",
-      );
-    },
-  );
-
-  setup("Setup Superuser", async ({ page, idamLoginHelper }) => {
-    await idamLoginHelper.signInLongLivedUser(
-      page,
-      "superuser",
-      config.manageCasesBaseURLCase,
-    );
-  });
+  // setup("Setup NOC Solicitor user", async ({ page, idamLoginHelper }) => {
+  //   await idamLoginHelper.signInLongLivedUser(
+  //     page,
+  //     "nocSolicitor",
+  //     config.manageCasesBaseURLCase,
+  //   );
+  // });
+  //
+  // setup("Setup Legal Advisor user", async ({ page, idamLoginHelper }) => {
+  //   await idamLoginHelper.signInLongLivedUser(
+  //     page,
+  //     "legalAdvisor",
+  //     config.manageCasesBaseURLCase,
+  //   );
+  // });
+  //
+  // setup(
+  //   "Setup Manage Cases Local Authority user",
+  //   async ({ page, idamLoginHelper }) => {
+  //     await idamLoginHelper.signInLongLivedUser(
+  //       page,
+  //       "localAuthority",
+  //       config.manageCasesBaseURLCase,
+  //       "manageCases-",
+  //     );
+  //   },
+  // );
+  //
+  // setup(
+  //   "Setup Manage Orgs Local Authority user",
+  //   async ({ page, idamLoginHelper }) => {
+  //     await idamLoginHelper.signInLongLivedUser(
+  //       page,
+  //       "localAuthority",
+  //       config.manageOrgBaseURL,
+  //       "manageOrgs-",
+  //     );
+  //   },
+  // );
+  //
+  // setup("Setup Superuser", async ({ page, idamLoginHelper }) => {
+  //   await idamLoginHelper.signInLongLivedUser(
+  //     page,
+  //     "superuser",
+  //     config.manageCasesBaseURLCase,
+  //   );
+  // });
 });

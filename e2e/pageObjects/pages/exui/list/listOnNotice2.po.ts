@@ -7,12 +7,9 @@ export class ListOnNotice2Page extends EventPage {
     "Edit your message (Optional)",
     { exact: true },
   );
-  private readonly reasonHint: Locator = this.page.locator(
-    Selectors.GovukFormHint,
-    {
-      hasText:
-        "You can include additional reasons which may not have been previously listed.",
-    },
+  private readonly reasonHint: Locator = this.page.getByText(
+    "You can include additional reasons which may not have been previously listed.",
+    { exact: true },
   );
 
   constructor(page: Page) {
