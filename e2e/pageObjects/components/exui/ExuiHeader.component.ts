@@ -6,7 +6,7 @@ export class ExuiHeaderComponent {
   );
   private readonly hmctsHeader: Locator = this.page.locator(".hmcts-header");
   private readonly navigationHeader: Locator = this.page.locator(
-    ".hmcts-primary-navigation",
+    "#navigation",
   );
   private readonly signOutLink: Locator = this.globalHeader.locator(
     ".hmcts-header__navigation-link",

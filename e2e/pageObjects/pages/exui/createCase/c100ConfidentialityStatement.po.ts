@@ -11,8 +11,12 @@ export class C100ConfidentialityStatementPage extends CreateCasePage {
     `${Selectors.h3}:text-is("Who will have access to the confidential information")`,
   );
 
-  private readonly understoodCheckbox: Locator = this.page.locator(
-    Selectors.formControl,
+  private readonly understoodCheckbox: Locator = this.page.getByRole(
+    "checkbox",
+    {
+      name: "I understand that information should be marked as confidential if it is to be kept private.",
+      exact: true,
+    },
   );
 
   private readonly paragraphs: string[] = [

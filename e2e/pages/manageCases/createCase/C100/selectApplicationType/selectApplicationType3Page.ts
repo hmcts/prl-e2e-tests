@@ -127,7 +127,6 @@ export class selectApplicationType3Page {
             3,
             SelectApplicationType3Content,
             "conditionalText",
-            `${Selectors.Span}`,
           ),
           Helpers.checkVisibleAndPresent(
             page,
