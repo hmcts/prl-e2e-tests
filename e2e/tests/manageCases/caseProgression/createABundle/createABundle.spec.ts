@@ -1,15 +1,21 @@
+import path from "path";
 import { test } from "../../../fixtures.ts";
 import config from "../../../../utils/config.utils.ts";
 import {
   OrderTypes,
+  Party,
   solicitorCaseCreateType,
 } from "../../../../common/types.ts";
+import { ExuiMediaViewerPage } from "../../../../pageObjects/pages/exui/exuiMediaViewer.po.ts";
+import {
+  DOCUMENTS,
+  Document,
+} from "../../../../testData/api/manageDocumentsRequestData.ts";
 
 interface CreateABundleTestData {
   caseType: solicitorCaseCreateType;
   describeTitle: string;
   orderType: OrderTypes;
-  issueToLocalCourt: boolean;
 }
 
 const testData: CreateABundleTestData[] = [
@@ -18,15 +24,33 @@ const testData: CreateABundleTestData[] = [
     describeTitle: "Create a Bundle - C100 Case Type",
     orderType:
       "Child arrangements, specific issue or prohibited steps order (C43)",
-    issueToLocalCourt: true,
   },
   {
     caseType: "FL401",
     describeTitle: "Create a Bundle - FL401 Case Type",
     orderType: "Power of arrest (FL406)",
-    issueToLocalCourt: false,
   },
 ];
+
+const includedDocuments: {
+  party: Party;
+  document: Document;
+}[] = [
+  {
+    party: "APPLICANT",
+    document: DOCUMENTS.applicantApplication,
+  },
+  {
+    party: "APPLICANT",
+    document: DOCUMENTS.medicalReport,
+  },
+  {
+    party: "RESPONDENT",
+    document: DOCUMENTS.otherWitnessStatement,
+  },
+];
+
+const confidentialDocumentFileName: string = `Confidential_${path.basename(config.testPdfFileMIAMCertificate)}`;
 
 testData.forEach((data) => {
   test.describe(data.describeTitle, () => {
@@ -38,7 +62,7 @@ testData.forEach((data) => {
           await manageCasesEventUtils.submitTSSolicitorCase(data.caseType)
         ).caseRef;
 
-        if (data.issueToLocalCourt) {
+        if (data.caseType === "C100") {
           await manageCasesEventUtils.issueAndSendToLocalCourt(caseRef);
         }
 
@@ -66,8 +90,55 @@ testData.forEach((data) => {
 
     test(`Complete Task - Create a Bundle - ${data.orderType} with accessibility test. @nightly @regression @accessibility`, async ({
       caseWorker,
+      manageCasesEventUtils,
     }): Promise<void> => {
-      const { summaryPage, createABundle, bundlesPage } = caseWorker;
+      const {
+        summaryPage,
+        createABundle,
+        bundlesPage,
+        manageDocuments,
+      } = caseWorker;
+      const {
+        manageDocumentsNew1Page,
+        manageDocumentsNewSubmitPage,
+        manageDocumentsNewConfirmPage,
+      } = manageDocuments;
+
+      for (const document of includedDocuments) {
+        await manageCasesEventUtils.uploadDocument(caseRef, {
+          caseType: data.caseType,
+          party: document.party,
+          document: document.document,
+          isConfidential: "No",
+          isRestricted: "No",
+        });
+      }
+
+      // A confidential upload is given a new document id, so a stored id cannot be reused.
+      await summaryPage.chooseEventFromDropdown("Manage documents");
+      await manageDocumentsNew1Page.assertPageContents();
+      await manageDocumentsNew1Page.fillDocumentSlot({
+        index: 0,
+        documentParty: "Respondent",
+        documentCategory: "Other witness statements",
+        confidentialDocument: true,
+        restrictDocument: false,
+        filePath: config.testPdfFileMIAMCertificate,
+      });
+      await manageDocumentsNew1Page.clickContinue();
+      await manageDocumentsNewSubmitPage.assertDocumentsPageContents(
+        "Respondent",
+        [
+          {
+            documentCategory: "Other witness statements",
+            confidentialDocument: true,
+            restrictDocument: false,
+          },
+        ],
+      );
+      await manageDocumentsNewSubmitPage.clickSaveAndContinue();
+      await manageDocumentsNewConfirmPage.assertPageContents();
+      await manageDocumentsNewConfirmPage.clickCloseAndReturnToCaseDetails();
 
       await summaryPage.chooseEventFromDropdown("Create a bundle");
 
@@ -84,6 +155,16 @@ testData.forEach((data) => {
       await bundlesPage.goToPage();
       await bundlesPage.waitForBundleStitched();
       await bundlesPage.assertBundleContents();
+
+      const pdfPage = await bundlesPage.openStitchedBundle();
+      const mediaViewer = new ExuiMediaViewerPage(pdfPage);
+      await mediaViewer.waitForLoad();
+      await mediaViewer.toolbar.pageDownBtn.click();
+      for (const document of includedDocuments) {
+        await mediaViewer.verifyTextPresent(document.document.fileName);
+      }
+      await mediaViewer.verifyTextNotPresent(confidentialDocumentFileName);
+      await pdfPage.close();
     });
   });
 });
