@@ -44,9 +44,9 @@ enum UniqueSelectors {
 }
 
 enum HiddenFields {
-  gender = "div#otherPartyInTheCaseRevised_0_gender > fieldset > legend > label",
-  lessThan5Years = "div#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years > fieldset > legend",
-  dayMonthYear = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-date-container-field > ccd-write-date-field > div > fieldset > cut-date-input > div > div",
+  gender = "#otherPartyInTheCaseRevised_0_gender",
+  lessThan5Years = "div#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years > fieldset > legend ",
+  dayMonthYear = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-date-container-field > ccd-write-date-field > div > fieldset > cut-date-input > div > div > .form-label",
 }
 
 enum ApplicantAddressFields {
