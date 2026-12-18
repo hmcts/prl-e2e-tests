@@ -56,9 +56,12 @@ export class WithoutNoticeOrder1Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -87,8 +90,11 @@ export class WithoutNoticeOrder1Page {
     } else {
       await page.click(WithoutNoticeOrderRadioIDs.radioNo);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

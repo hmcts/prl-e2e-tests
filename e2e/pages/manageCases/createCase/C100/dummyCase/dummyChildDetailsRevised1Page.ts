@@ -12,8 +12,11 @@ export class DummyChildDetailsRevised1Page {
         index: 1,
       });
     }
-    await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildDetailsRevised1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

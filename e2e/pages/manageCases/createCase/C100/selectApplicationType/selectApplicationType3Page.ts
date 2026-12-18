@@ -58,9 +58,12 @@ export class selectApplicationType3Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType3Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -80,9 +83,12 @@ export class selectApplicationType3Page {
     ]);
     await page.click(`${PageIDs.yes}`);
     await page.waitForTimeout(3000);
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType3Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -167,9 +173,12 @@ export class selectApplicationType3Page {
           `Unexpected permissionSelection: ${permissionSelection}`,
         );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType3Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async fileUpload(page: Page): Promise<void> {

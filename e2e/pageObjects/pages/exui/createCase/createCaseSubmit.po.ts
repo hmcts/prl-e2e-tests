@@ -11,8 +11,9 @@ export class CreateCaseSubmitPage extends CreateCasePage {
   private readonly subTitle: Locator = this.page.locator(
     `${Selectors.h2}:text-is("Check your answers")`,
   );
-  private readonly createMyDummyCaseButton: Locator = this.page.locator(
-    `${Selectors.button}:text-is("Create my dummy case")`,
+  private readonly createMyDummyCaseButton: Locator = this.page.getByRole(
+    "button",
+    { name: "Create my dummy case", exact: true },
   );
 
   private readonly summaryText: string[] = [

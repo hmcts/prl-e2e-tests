@@ -298,9 +298,9 @@ export class Fl401TheHome1Page {
       page,
       fl401TheHomeYesNo,
     });
-    await page.click(
-      `${Selectors.button}:text-is("${Fl401Home1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: Fl401Home1Content.continue, exact: true })
+      .click();
   }
 
   private static async fillRemainingInputs({
@@ -394,9 +394,13 @@ export class Fl401TheHome1Page {
       );
       const uniqueSelectorKey =
         `${addressType}LookupDiv` as keyof typeof uniqueSelectors;
-      await page.click(
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.button}:text-is("${Fl401Home1Content.findAddress}")`,
-      );
+      await page
+        .locator(uniqueSelectors[uniqueSelectorKey])
+        .getByRole("button", {
+          name: Fl401Home1Content.findAddress,
+          exact: true,
+        })
+        .click();
       await page
         .locator(uniqueSelectors[uniqueSelectorKey])
         .getByText(Fl401Home1Content.selectAddress, { exact: true })
@@ -423,9 +427,12 @@ export class Fl401TheHome1Page {
       `${Selectors.h2}:text-is("${Fl401Home1Content.childHeading2}")`,
       1,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${Fl401Home1Content.childAddNewButton}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: Fl401Home1Content.childAddNewButton,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkGroup(page, 4, Fl401Home1Content, "childFormLabel"),
       Helpers.checkVisibleAndPresent(

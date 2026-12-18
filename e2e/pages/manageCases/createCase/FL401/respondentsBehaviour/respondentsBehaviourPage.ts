@@ -64,8 +64,11 @@ export class RespondentsBehaviourPage {
       `${inputIds.otherReasonApplicantWantToStopFromRespondentDoing}`,
       RespondentsBehaviourContent.exampleText,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${RespondentsBehaviourContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RespondentsBehaviourContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

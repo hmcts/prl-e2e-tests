@@ -146,9 +146,12 @@ export class AttendingTheHearing1Page {
     page,
     caseType,
   }: CheckErrorMessagingOptions): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -199,18 +202,33 @@ export class AttendingTheHearing1Page {
       default:
         throw new Error(`Unrecognised solicitor case type: ${caseType}`);
     }
-    await page.click(
-      `${uniqueSelectors[welshNeedsSelector]}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
-    );
-    await page.click(
-      `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
-    );
-    await page.click(
-      `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
-    );
+    await page
+      .locator(uniqueSelectors[welshNeedsSelector])
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.addNew,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(uniqueSelectors.interpreterNeeds)
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.addNew,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(uniqueSelectors.interpreterNeeds)
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.addNew,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -316,9 +334,12 @@ export class AttendingTheHearing1Page {
         );
       }
     }
-    await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearing1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AttendingTheHearing1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async welshNeedsFields({
@@ -353,9 +374,13 @@ export class AttendingTheHearing1Page {
         throw new Error(`Unrecognised solicitor case type: ${caseType}`);
     }
     if (!errorMessaging) {
-      await page.click(
-        `${uniqueSelectors[welshNeedsSelector]}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
-      );
+      await page
+        .locator(uniqueSelectors[welshNeedsSelector])
+        .getByRole("button", {
+          name: AttendingTheHearing1Content.addNew,
+          exact: true,
+        })
+        .click();
     }
     if (caseType === "FL401") {
       await Promise.all([
@@ -418,9 +443,13 @@ export class AttendingTheHearing1Page {
     errorMessaging,
   }: InterpreterNeedsFieldsOptions): Promise<void> {
     if (!errorMessaging) {
-      await page.click(
-        `${uniqueSelectors.interpreterNeeds}${Selectors.button}:text-is("${AttendingTheHearing1Content.addNew}")`,
-      );
+      await page
+        .locator(uniqueSelectors.interpreterNeeds)
+        .getByRole("button", {
+          name: AttendingTheHearing1Content.addNew,
+          exact: true,
+        })
+        .click();
     }
     await Promise.all([
       Helpers.checkVisibleAndPresent(

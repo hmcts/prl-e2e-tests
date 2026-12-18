@@ -136,9 +136,12 @@ export class AllegationsOfHarmRevised2Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -282,9 +285,12 @@ export class AllegationsOfHarmRevised2Page {
     await this.fillInOI(page);
     await this.fillInUI(page);
     await this.checkFilledDataFields(page);
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async fillInNM(page: Page): Promise<void> {

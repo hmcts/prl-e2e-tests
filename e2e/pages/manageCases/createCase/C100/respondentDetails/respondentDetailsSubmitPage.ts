@@ -238,8 +238,11 @@ export class RespondentDetailsSubmitPage {
   }
 
   private static async continueOn(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${C100RespondentDetailsSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: C100RespondentDetailsSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

@@ -91,8 +91,8 @@ export class SubmitAndPay3Page {
     } else {
       await page.click(`${UniqueSelectors.helpWithFees_No}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: SubmitAndPay3Content.continue, exact: true })
+      .click();
   }
 }

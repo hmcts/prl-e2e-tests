@@ -176,9 +176,12 @@ export class MiamPolicyUpgrade3Page {
         MiamPolicyUpgrade3Content.loremIpsum,
       );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade3Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   public static async provideEvidence_yes(page: Page): Promise<void> {
@@ -194,8 +197,11 @@ export class MiamPolicyUpgrade3Page {
         1,
       ),
     ]);
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade3Content.addNew}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade3Content.addNew,
+        exact: true,
+      })
+      .click();
   }
 }

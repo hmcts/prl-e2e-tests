@@ -176,9 +176,10 @@ export class RespondentDetails1Page {
         C100RespondentDetails1Content.postcode,
       );
       await page
-        .locator(
-          `${Selectors.button}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
-        )
+        .getByRole("button", {
+          name: C100RespondentDetails1Content.findAddressButton,
+          exact: true,
+        })
         .first()
         .click();
       await page.selectOption(
@@ -205,9 +206,10 @@ export class RespondentDetails1Page {
         C100RespondentDetails1Content.postcode,
       );
       await page
-        .locator(
-          `${Selectors.button}:text-is("${C100RespondentDetails1Content.findAddressButton}")`,
-        )
+        .getByRole("button", {
+          name: C100RespondentDetails1Content.findAddressButton,
+          exact: true,
+        })
         .nth(1)
         .click();
       await page.selectOption(
@@ -234,9 +236,12 @@ export class RespondentDetails1Page {
       await page.click(`${uniqueSelectors.emailKnownNo}`);
       await page.click(`${uniqueSelectors.numberKnownNo}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${C100RespondentDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: C100RespondentDetails1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async handleOtherGender(page: Page): Promise<void> {

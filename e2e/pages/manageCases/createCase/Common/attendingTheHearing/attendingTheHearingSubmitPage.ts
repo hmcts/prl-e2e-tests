@@ -176,8 +176,11 @@ export class AttendingTheHearingSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AttendingTheHearingSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AttendingTheHearingSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

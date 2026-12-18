@@ -193,8 +193,11 @@ export class OtherProceedingsSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

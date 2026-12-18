@@ -59,9 +59,12 @@ export class AllegationsOfHarmRevised3Page {
     page: page,
     accessibilityTest: accessibilityTest,
   }: checkPageLoadsOptions): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised3Content.addNewButton}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised3Content.addNewButton,
+        exact: true,
+      })
+      .click();
     await page.waitForSelector(
       `${Selectors.p}:text-is("${AllegationsOfHarmRevised3Content.p}")`,
     );
@@ -142,8 +145,11 @@ export class AllegationsOfHarmRevised3Page {
       `${uniqueSelectors.helpSoughtField}`,
       `${AllegationsOfHarmRevised3Content.helpSoughtFrom}`,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised3Content.continueButton}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised3Content.continueButton,
+        exact: true,
+      })
+      .click();
   }
 }

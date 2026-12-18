@@ -384,8 +384,11 @@ export class MiamPolicyUpgradeSubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgradeSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgradeSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

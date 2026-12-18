@@ -92,9 +92,9 @@ export class TestingSupportDummyAdminCreateNoc3Page {
     } else {
       throw new Error("Need to select a solicitorCaseCreateType");
     }
-    await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: CommonStaticText.continue, exact: true })
+      .click();
     return generatedName;
   }
 }

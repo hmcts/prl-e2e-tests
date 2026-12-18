@@ -94,9 +94,12 @@ export class OtherProceedingsPage {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.continue,
+        exact: true,
+      })
+      .click();
     await Helpers.checkVisibleAndPresent(
       page,
       `${Selectors.GovukErrorSummaryTitle}:text-is("${OtherProceedingsContent.errorBanner}")`,
@@ -108,12 +111,18 @@ export class OtherProceedingsPage {
       1,
     );
     await page.click(radioIds.yes);
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.addNew,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.continue,
+        exact: true,
+      })
+      .click();
     await Helpers.checkVisibleAndPresent(
       page,
       `${Selectors.GovukErrorMessage}:text-is("${OtherProceedingsContent.errorTypeOfCase}")`,
@@ -127,12 +136,19 @@ export class OtherProceedingsPage {
     // Remove the created proceeding so that you avoid the invalid error message
     // Without removing the new proceeding, you can't go on to select No or Don't Know
     // FPET-1151
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
-    );
-    await page.click(
-      `${inputIds.modalSelector}${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.remove,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(inputIds.modalSelector)
+      .getByRole("button", {
+        name: OtherProceedingsContent.remove,
+        exact: true,
+      })
+      .click();
     // This timeout is needed because, otherwise, the IDs are 1-indexed because proceeding was created to soon after removing the first.
     await page.waitForTimeout(5000);
   }
@@ -144,9 +160,12 @@ export class OtherProceedingsPage {
     switch (otherProceedingsRadios) {
       case "Yes":
         await page.click(radioIds.yes);
-        await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: OtherProceedingsContent.addNew,
+            exact: true,
+          })
+          .click();
         await this.checkFormLoads(page);
         await page.fill(
           `${inputIds.nameOfCourt}`,
@@ -171,21 +190,30 @@ export class OtherProceedingsPage {
           `${Selectors.GovukErrorMessage}:text-is("${OtherProceedingsContent.uploading}")`,
           { state: "hidden" },
         );
-        await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: OtherProceedingsContent.continue,
+            exact: true,
+          })
+          .click();
         break;
       case "No":
         await page.click(radioIds.no);
-        await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: OtherProceedingsContent.continue,
+            exact: true,
+          })
+          .click();
         break;
       case "Don't know":
         await page.click(radioIds.dontKnow);
-        await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: OtherProceedingsContent.continue,
+            exact: true,
+          })
+          .click();
         break;
       default:
         console.log(
@@ -193,9 +221,12 @@ export class OtherProceedingsPage {
           otherProceedingsRadios,
         );
         await page.click(radioIds.dontKnow);
-        await page.click(
-          `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: OtherProceedingsContent.continue,
+            exact: true,
+          })
+          .click();
         break;
     }
   }

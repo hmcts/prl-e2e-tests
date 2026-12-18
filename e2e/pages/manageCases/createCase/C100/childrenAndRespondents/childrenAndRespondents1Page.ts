@@ -89,12 +89,18 @@ export class ChildrenAndRespondents1Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondents1Content.continue,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondents1Content.continue,
+        exact: true,
+      })
+      .click();
     await page.waitForTimeout(1000);
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -127,12 +133,18 @@ export class ChildrenAndRespondents1Page {
       `${UniqueSelectors.respondentsRelationshipDropdown}`,
       ChildrenAndRespondents1Content.selectionForOtherRelationship,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondents1Content.continue,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondents1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -187,8 +199,11 @@ export class ChildrenAndRespondents1Page {
       await page.click(`${UniqueSelectors.childLiveWithThisPersonNo}`);
     }
     await page.waitForTimeout(1000);
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondents1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondents1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

@@ -17,20 +17,29 @@ export class DummyPaymentConfirmationPage extends CommonPage {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.previous}")`,
+        page.getByRole("button", {
+          name: DummyPaymentConfirmationContent.previous,
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
+        page.getByRole("button", {
+          name: DummyPaymentConfirmationContent.makeThePayment,
+          exact: true,
+        }),
         1,
       ),
     ]);
   }
 
   private static async submit(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${DummyPaymentConfirmationContent.makeThePayment}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: DummyPaymentConfirmationContent.makeThePayment,
+        exact: true,
+      })
+      .click();
   }
 }

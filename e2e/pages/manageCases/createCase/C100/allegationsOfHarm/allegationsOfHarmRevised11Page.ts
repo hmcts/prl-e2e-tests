@@ -78,9 +78,12 @@ export class AllegationsOfHarmRevised11Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised11Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -138,8 +141,11 @@ export class AllegationsOfHarmRevised11Page {
     await page.click(`${uniqueSelectors.yesUnsupervisedRadio}`);
     await page.click(`${uniqueSelectors.yesSupervisedRadio}`);
     await page.click(`${uniqueSelectors.yesOtherRadio}`);
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised11Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised11Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

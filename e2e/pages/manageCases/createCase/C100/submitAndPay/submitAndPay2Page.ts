@@ -102,9 +102,9 @@ export class SubmitAndPay2Page {
       page: page,
       yesNoWelshLanguage: yesNoWelshLanguage,
     });
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: SubmitAndPay2Content.continue, exact: true })
+      .click();
   }
 
   private static async checkHiddenContentLoads({

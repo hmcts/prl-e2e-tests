@@ -126,9 +126,12 @@ export class ChildDetailsRevised1Page {
       `${ChildDetailsRevised1Content.parentalResponsibility}`,
     );
     await page.selectOption(`${uniqueSelectors.parentDropdown}`, { index: 1 });
-    await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildDetailsRevised1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async handleOtherChildGender(page: Page): Promise<void> {

@@ -98,9 +98,12 @@ export class UploadDocuments1Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: UploadDocuments1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -119,15 +122,19 @@ export class UploadDocuments1Page {
       ),
     ]);
     const addNewWitnessDocsLocator = page
-      .locator(
-        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
-      )
+      .locator(uniqueSelectors.addNewWitnessDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.addNew,
+        exact: true,
+      })
       .nth(0);
     await addNewWitnessDocsLocator.click();
     const addNewSupportingDocsLocator = page
-      .locator(
-        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
-      )
+      .locator(uniqueSelectors.addNewSupportingDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.addNew,
+        exact: true,
+      })
       .nth(0);
     await addNewSupportingDocsLocator.click();
     const witnessUpload = page.locator(inputIDs.uploadWitnessDocuments).nth(0);
@@ -148,9 +155,12 @@ export class UploadDocuments1Page {
         `${Selectors.GovukErrorMessage}:text-is("${UploadDocuments1Content.uploadingFile}")`,
       ),
     ).toHaveCount(0);
-    await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: UploadDocuments1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -168,18 +178,34 @@ export class UploadDocuments1Page {
         1,
       ),
     ]);
-    await page.click(
-      `${uniqueSelectors.removeWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
-    );
-    await page.click(
-      `${uniqueSelectors.removeItemModal}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
-    );
-    await page.click(
-      `${uniqueSelectors.removeSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
-    );
-    await page.click(
-      `${uniqueSelectors.removeItemModal}${Selectors.button}:text-is("${UploadDocuments1Content.remove}")`,
-    );
+    await page
+      .locator(uniqueSelectors.removeWitnessDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.remove,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(uniqueSelectors.removeItemModal)
+      .getByRole("button", {
+        name: UploadDocuments1Content.remove,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(uniqueSelectors.removeSupportingDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.remove,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(uniqueSelectors.removeItemModal)
+      .getByRole("button", {
+        name: UploadDocuments1Content.remove,
+        exact: true,
+      })
+      .click();
   }
 
   private static async fillInFields(page: Page): Promise<void> {
@@ -191,9 +217,12 @@ export class UploadDocuments1Page {
       page: page,
       wordOrPdf: "pdf",
     });
-    await page.click(
-      `${Selectors.button}:text-is("${UploadDocuments1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: UploadDocuments1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async uploadWordDocuments({
@@ -221,15 +250,19 @@ export class UploadDocuments1Page {
         groupString = "";
     }
     const addNewWitnessDocsLocator = page
-      .locator(
-        `${uniqueSelectors.addNewWitnessDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
-      )
+      .locator(uniqueSelectors.addNewWitnessDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.addNew,
+        exact: true,
+      })
       .nth(docIndex);
     await addNewWitnessDocsLocator.click();
     const addNewSupportingDocsLocator = page
-      .locator(
-        `${uniqueSelectors.addNewSupportingDocuments}${Selectors.button}:text-is("${UploadDocuments1Content.addNew}")`,
-      )
+      .locator(uniqueSelectors.addNewSupportingDocuments)
+      .getByRole("button", {
+        name: UploadDocuments1Content.addNew,
+        exact: true,
+      })
       .nth(docIndex);
     await addNewSupportingDocsLocator.click();
     await Helpers.checkGroup(

@@ -207,8 +207,11 @@ export class WelshLanguageRequirementsSubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${WelshLanguageRequirementsSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WelshLanguageRequirementsSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

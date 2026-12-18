@@ -48,8 +48,11 @@ export class WithoutNoticeOrder4Page {
       anyOtherDetails.anyOtherDetailsID,
       WithoutNoticeOrderDetails4Content.anyOtherDetailsContent,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails4Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails4Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

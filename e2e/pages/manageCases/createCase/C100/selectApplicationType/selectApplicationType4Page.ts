@@ -57,9 +57,12 @@ export class selectApplicationType4Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType4Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType4Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -85,8 +88,11 @@ export class selectApplicationType4Page {
       `${SelectApplicationType4Content.loremIpsumText}`,
     );
 
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType4Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType4Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

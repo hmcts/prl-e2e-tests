@@ -50,8 +50,8 @@ export class CaseFilterPage {
       CaseFilterContent.caseType,
     );
     await page.selectOption(UniqueSelectors.event, CaseFilterContent.event);
-    await page.click(
-      `${Selectors.button}:text-is("${CaseFilterContent.startButton}")`,
-    );
+    await page
+      .getByRole("button", { name: CaseFilterContent.startButton, exact: true })
+      .click();
   }
 }

@@ -100,8 +100,8 @@ export class SubmitAndPay1Page {
     page: page,
   }: fillInFieldsOptions): Promise<void> {
     await page.click(`${UniqueSelectors.confidentialityDisclaimer}`);
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPay1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: SubmitAndPay1Content.continue, exact: true })
+      .click();
   }
 }

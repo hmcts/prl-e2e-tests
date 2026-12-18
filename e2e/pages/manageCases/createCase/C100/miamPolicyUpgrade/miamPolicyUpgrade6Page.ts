@@ -185,9 +185,12 @@ export class MiamPolicyUpgrade6Page {
           MiamPolicyUpgrade6Content.loremIpsum,
         );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade6Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade6Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async fileUploadContent(page: Page): Promise<void> {

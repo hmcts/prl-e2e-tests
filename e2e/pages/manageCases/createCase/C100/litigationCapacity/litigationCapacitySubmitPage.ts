@@ -130,8 +130,11 @@ export class LitigationCapacitySubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${LitigationCapacitySubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: LitigationCapacitySubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

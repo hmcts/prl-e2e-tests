@@ -93,8 +93,8 @@ export class FL401ReviewDocumentsSubmitPage {
     if (!page) {
       throw new Error("No page found");
     }
-    await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.submit}")`,
-    );
+    await page
+      .getByRole("button", { name: CommonStaticText.submit, exact: true })
+      .click();
   }
 }

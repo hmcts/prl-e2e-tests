@@ -63,9 +63,12 @@ export class selectApplicationType1Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -95,9 +98,12 @@ export class selectApplicationType1Page {
       ),
     ]);
 
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType1Content.continue,
+        exact: true,
+      })
+      .click();
 
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -150,9 +156,12 @@ export class selectApplicationType1Page {
     );
     await this.childArrangementOrderContent(page);
     await this.provideMoreInfoContent(page);
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async childArrangementOrderContent(page: Page): Promise<void> {

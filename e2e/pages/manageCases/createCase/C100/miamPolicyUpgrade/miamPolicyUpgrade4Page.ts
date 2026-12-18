@@ -74,8 +74,11 @@ export class MiamPolicyUpgrade4Page {
     } else {
       await page.click(`${UniqueSelectors.subjectOfChildProtection}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade4Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade4Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

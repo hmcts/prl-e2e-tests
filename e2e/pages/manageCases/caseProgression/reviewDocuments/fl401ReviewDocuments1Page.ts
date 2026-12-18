@@ -59,8 +59,8 @@ export class FL401ReviewDocuments1Page {
       throw new Error("No page found");
     }
     await page.selectOption(dropDownId, { index: 1 });
-    await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: CommonStaticText.continue, exact: true })
+      .click();
   }
 }

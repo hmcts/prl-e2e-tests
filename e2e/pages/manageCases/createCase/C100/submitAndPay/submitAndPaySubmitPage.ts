@@ -112,8 +112,11 @@ export class SubmitAndPaySubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitAndPaySubmitContent.submit}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SubmitAndPaySubmitContent.submit,
+        exact: true,
+      })
+      .click();
   }
 }

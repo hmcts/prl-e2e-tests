@@ -59,9 +59,12 @@ export class StatementOfTruth3Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth3Content.submit}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth3Content.submit,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -83,8 +86,11 @@ export class StatementOfTruth3Page {
 
   private static async fillInFields(page: Page): Promise<void> {
     await page.selectOption(inputIDs.courtSelection, { index: 1 });
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth3Content.submit}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth3Content.submit,
+        exact: true,
+      })
+      .click();
   }
 }

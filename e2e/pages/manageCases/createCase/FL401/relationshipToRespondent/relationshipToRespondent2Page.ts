@@ -172,9 +172,12 @@ export class RelationshipToRespondent2Page {
   }
 
   private static async otherRelationshipCheckErrors(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RelationshipToRespondent2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -198,9 +201,12 @@ export class RelationshipToRespondent2Page {
         exact: true,
       })
       .waitFor();
-    await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RelationshipToRespondent2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -238,9 +244,12 @@ export class RelationshipToRespondent2Page {
         RelationshipToRespondent2Content.relationshipOtherInput,
       );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RelationshipToRespondent2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async relationshipPeriodPage({
@@ -316,9 +325,12 @@ export class RelationshipToRespondent2Page {
       const typedKey = key as keyof typeof relationshipPeriodIDs;
       await page.fill(relationshipPeriodIDs[typedKey], inputValue);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RelationshipToRespondent2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,

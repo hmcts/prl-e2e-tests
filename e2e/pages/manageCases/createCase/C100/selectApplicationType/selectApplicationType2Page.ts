@@ -52,9 +52,12 @@ export class selectApplicationType2Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -74,9 +77,12 @@ export class selectApplicationType2Page {
     ]);
     await page.click(`${PageIDs.yes}`);
     await this.draftConsentContent(page);
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -92,9 +98,12 @@ export class selectApplicationType2Page {
     const fileInput = page.locator(`${PageIDs.uploadFileInput}`);
     await fileInput.setInputFiles(config.testOdtFile);
     await page.waitForTimeout(10000);
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType2Content.continue,
+        exact: true,
+      })
+      .click();
     await Helpers.checkVisibleAndPresent(
       page,
       `${Selectors.GovukErrorMessage}:text-is("${SelectApplicationType2Content.errorMessage3}")`,
@@ -112,9 +121,12 @@ export class selectApplicationType2Page {
       await page.click(`${PageIDs.no}`);
     }
     await page.waitForTimeout(5000);
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationType2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationType2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async draftConsentContent(page: Page): Promise<void> {

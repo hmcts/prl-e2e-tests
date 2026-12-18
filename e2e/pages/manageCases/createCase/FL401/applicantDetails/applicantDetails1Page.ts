@@ -131,7 +131,10 @@ export class ApplicantDetails1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${ApplicantDetails1Content.postcodeButton_2}")`,
+        page.getByRole("button", {
+          name: ApplicantDetails1Content.postcodeButton_2,
+          exact: true,
+        }),
         2,
       ),
     ]);
@@ -166,9 +169,12 @@ export class ApplicantDetails1Page {
     }
     await this.fillAndCheckAddressFields(page);
     await this.selectOrganisation(page);
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async fillInTopLevelFields(page: Page): Promise<void> {
@@ -451,9 +457,12 @@ export class ApplicantDetails1Page {
   }
 
   private static async checkTopLevelInputErrors(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await page.waitForSelector(
       `${Selectors.GovukErrorSummaryTitle}:text-is("${ApplicantDetails1Content.errorSummaryTitle}")`,
     );
@@ -492,9 +501,12 @@ export class ApplicantDetails1Page {
     await page
       .getByText(ApplicantDetails1Content.applicantEmail, { exact: true })
       .waitFor();
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -524,9 +536,12 @@ export class ApplicantDetails1Page {
       await page.fill(applicantInputIDs[inputKeyID], "");
       await page.fill(applicantInputIDs[inputKeyID], inputData);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -551,18 +566,24 @@ export class ApplicantDetails1Page {
       applicantInputIDs.applicantPhoneNumber,
       invalidPhoneNumbers.nonNumeric,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await this.checkPhoneNumberValidationError(page);
     await page.fill(applicantInputIDs.applicantPhoneNumber, "");
     await page.fill(
       applicantInputIDs.applicantPhoneNumber,
       invalidPhoneNumbers.tooShort,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantDetails1Content.continue,
+        exact: true,
+      })
+      .click();
     await this.checkPhoneNumberValidationError(page);
   }
 

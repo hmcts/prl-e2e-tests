@@ -570,8 +570,11 @@ export class AllegationsOfHarmRevisedSubmitPage {
   }
 
   private static async continueOn(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevisedSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevisedSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

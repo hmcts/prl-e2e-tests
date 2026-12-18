@@ -57,9 +57,12 @@ export class WithoutOrderNotice2Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -90,8 +93,11 @@ export class WithoutOrderNotice2Page {
         await page.check(selector);
       }
     }
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

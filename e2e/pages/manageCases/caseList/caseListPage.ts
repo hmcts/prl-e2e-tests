@@ -87,12 +87,18 @@ export class CaseListPage extends CommonPage {
       Helpers.checkGroup(page, 13, CaseListContent, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${CaseListContent.applyButton}")`,
+        page.getByRole("button", {
+          name: CaseListContent.applyButton,
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.button}:text-is("${CaseListContent.resetButton}")`,
+        page.getByRole("button", {
+          name: CaseListContent.resetButton,
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(

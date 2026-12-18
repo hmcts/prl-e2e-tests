@@ -116,8 +116,11 @@ export class WithoutNoticeOrderSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

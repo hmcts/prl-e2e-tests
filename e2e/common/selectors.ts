@@ -44,7 +44,6 @@ export enum Selectors {
 
   // Buttons
   GovukButton = ".govuk-button",
-  button = ".button",
   GovukButtonSecondary = ".govuk-button--secondary",
   GovukButtonStart = ".govuk-button--start",
 

@@ -158,9 +158,12 @@ export class OtherProceedings1Page {
         c100OngoingProceedingsAndDocX,
       });
     }
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async addNewProceeding({
@@ -172,9 +175,12 @@ export class OtherProceedings1Page {
       `${Selectors.h2}:text-is("${OtherProceedingsContent.otherProceedingsHeader}")`,
       1,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.addNew,
+        exact: true,
+      })
+      .click();
     await Helpers.checkGroup(
       page,
       26,
@@ -227,9 +233,12 @@ export class OtherProceedings1Page {
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
     await page.click(inputIDs.radioYes);
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.addNew}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.addNew,
+        exact: true,
+      })
+      .click();
     const textKeys = [
       "startDateDay",
       "startDateMonth",
@@ -243,9 +252,12 @@ export class OtherProceedings1Page {
       const inputKey = textKey as keyof typeof inputIDs;
       await page.fill(inputIDs[inputKey], invalidDateFields[invalidInputKey]);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -267,11 +279,18 @@ export class OtherProceedings1Page {
         `${Selectors.GovukErrorMessage}`,
       ),
     ]);
-    await page.click(
-      `${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
-    );
-    await page.click(
-      `${modalSelector}${Selectors.button}:text-is("${OtherProceedingsContent.remove}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherProceedingsContent.remove,
+        exact: true,
+      })
+      .click();
+    await page
+      .locator(modalSelector)
+      .getByRole("button", {
+        name: OtherProceedingsContent.remove,
+        exact: true,
+      })
+      .click();
   }
 }

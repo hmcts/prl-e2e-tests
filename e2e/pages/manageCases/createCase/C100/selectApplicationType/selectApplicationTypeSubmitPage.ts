@@ -142,8 +142,11 @@ export class selectApplicationTypeSubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SelectApplicationTypeSubmitContent.saveAndContinue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SelectApplicationTypeSubmitContent.saveAndContinue,
+        exact: true,
+      })
+      .click();
   }
 }

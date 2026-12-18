@@ -97,8 +97,11 @@ export class UploadDocumentsSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${UploadDocumentsSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: UploadDocumentsSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

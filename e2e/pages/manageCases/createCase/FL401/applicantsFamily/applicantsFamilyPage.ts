@@ -68,9 +68,12 @@ export class ApplicantsFamilyPage {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RespondentDetailsContent.continue,
+        exact: true,
+      })
+      .click();
 
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -91,9 +94,12 @@ export class ApplicantsFamilyPage {
     ]);
 
     await page.click(radioIds.doesApplicantHaveChildren_Yes);
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantsFamilyContent.addNew}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantsFamilyContent.addNew,
+        exact: true,
+      })
+      .click();
     await page.fill(
       `${inputIds.dateOfBirth_day}`,
       ApplicantsFamilyContent.invalidDay,
@@ -106,9 +112,12 @@ export class ApplicantsFamilyPage {
       `${inputIds.dateOfBirth_year}`,
       ApplicantsFamilyContent.invalidYear,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ApplicantsFamilyContent.continue,
+        exact: true,
+      })
+      .click();
 
     await Promise.all([
       Helpers.checkVisibleAndPresent(
@@ -141,9 +150,12 @@ export class ApplicantsFamilyPage {
     if (applicantHasChildren) {
       await page.click(radioIds.doesApplicantHaveChildren_Yes);
       if (!errorMessaging) {
-        await page.click(
-          `${Selectors.button}:text-is("${ApplicantsFamilyContent.addNew}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: ApplicantsFamilyContent.addNew,
+            exact: true,
+          })
+          .click();
       }
       await page.waitForSelector(radioIds.applicantRespondentShareParental_Yes);
       await page.click(radioIds.applicantRespondentShareParental_Yes);
@@ -174,14 +186,20 @@ export class ApplicantsFamilyPage {
         ApplicantsFamilyContent.exampleRespondentsRelationshipToChild,
       );
 
-      await page.click(
-        `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: ApplicantsFamilyContent.continue,
+          exact: true,
+        })
+        .click();
     } else {
       await page.click(radioIds.doesApplicantHaveChildren_No);
-      await page.click(
-        `${Selectors.button}:text-is("${ApplicantsFamilyContent.continue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: ApplicantsFamilyContent.continue,
+          exact: true,
+        })
+        .click();
     }
   }
 

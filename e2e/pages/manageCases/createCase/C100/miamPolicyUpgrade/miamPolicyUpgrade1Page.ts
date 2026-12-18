@@ -181,8 +181,11 @@ export class MiamPolicyUpgrade1Page {
         await page.click(`${UniqueSelectors.applicantExemptionYes}`);
         break;
     }
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

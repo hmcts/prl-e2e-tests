@@ -114,8 +114,11 @@ export class ChildDetailsRevised2Page {
     await page.click(
       `${uniqueSelectors.childrenProtectionPlanRadio}${yesNoDontKnowC100ChildDetailsRevisedAdditionalQuestions}`,
     );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildDetailsRevised2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildDetailsRevised2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

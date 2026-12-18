@@ -121,14 +121,18 @@ export class ChildrenAndOtherPeopleSubmitPage {
 
   public static async continue(page: Page): Promise<void> {
     await page
-      .locator(
-        `${Selectors.button}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
-      )
+      .getByRole("button", {
+        name: ChildrenAndOtherPeopleSubmitContent.continue,
+        exact: true,
+      })
       .waitFor({
         state: "visible",
       });
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeopleSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeopleSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

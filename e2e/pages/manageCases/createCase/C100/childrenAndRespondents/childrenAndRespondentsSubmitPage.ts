@@ -107,8 +107,11 @@ export class ChildrenAndRespondentsSubmitPage {
     }
   }
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndRespondentsSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndRespondentsSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

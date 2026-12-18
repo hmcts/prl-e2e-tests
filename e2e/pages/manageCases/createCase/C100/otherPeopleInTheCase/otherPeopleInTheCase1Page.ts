@@ -106,12 +106,18 @@ export class OtherPeopleInTheCase1Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherPeopleInTheCase1Content.addNew,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: OtherPeopleInTheCase1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -142,9 +148,12 @@ export class OtherPeopleInTheCase1Page {
     await page.click(`${UniqueSelectors.applicantEmailAddressYes}`);
     await page.click(`${UniqueSelectors.applicantContactNumberYes}`);
     await page.waitForTimeout(5000);
-    await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherPeopleInTheCase1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -177,9 +186,12 @@ export class OtherPeopleInTheCase1Page {
     applicantGender: ApplicantGender,
   ): Promise<void> {
     if (!errorMessaging) {
-      await page.click(
-        `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.addNew}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: OtherPeopleInTheCase1Content.addNew,
+          exact: true,
+        })
+        .click();
     }
     await this.checkFormLabelsWhenAddNewClicked(page);
     await page.fill(
@@ -252,9 +264,10 @@ export class OtherPeopleInTheCase1Page {
         OtherPeopleInTheCase1Content.postcode,
       );
       await page
-        .locator(
-          `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
-        )
+        .getByRole("button", {
+          name: OtherPeopleInTheCase1Content.findAddressButton,
+          exact: true,
+        })
         .first()
         .click();
       await page.selectOption(
@@ -352,9 +365,12 @@ export class OtherPeopleInTheCase1Page {
       await page.waitForTimeout(1000);
     }
     await page.waitForTimeout(2000);
-    await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherPeopleInTheCase1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async checkFormLabelsWhenAddNewClicked(

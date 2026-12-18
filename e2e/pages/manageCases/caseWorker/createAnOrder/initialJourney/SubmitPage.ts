@@ -50,8 +50,11 @@ export class CreateAnOrderSubmitPage {
     if (!page) {
       throw new Error("Page is not defined");
     }
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitContent.createMyDummyCase}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: SubmitContent.createMyDummyCase,
+        exact: true,
+      })
+      .click();
   }
 }

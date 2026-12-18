@@ -71,9 +71,12 @@ export class AllegationsOfHarmRevised10Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised10Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -171,9 +174,12 @@ export class AllegationsOfHarmRevised10Page {
     );
     await page.click(`${uniqueSelectors.passportOfficeNotifiedYesRadio}`);
     await this.handlePassport(page);
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised10Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised10Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async handlePassport(page: Page): Promise<void> {

@@ -18,9 +18,10 @@ export class CaseFilterPage extends CreateCasePage {
   private readonly caseTypeDropdown: Locator =
     this.page.locator("#cc-case-type");
   private readonly eventDropdown: Locator = this.page.locator("#cc-event");
-  private readonly startButton: Locator = this.page.locator(
-    `${Selectors.button}:text-is("Start")`,
-  );
+  private readonly startButton: Locator = this.page.getByRole("button", {
+    name: "Start",
+    exact: true,
+  });
 
   private readonly formLabels: string[] = [
     "Jurisdiction",

@@ -36,9 +36,10 @@ export class DummyC100OtherPersonDetailsPage {
         OtherPeopleInTheCase1Content.postcode,
       );
       await page
-        .locator(
-          `${Selectors.button}:text-is("${OtherPeopleInTheCase1Content.findAddressButton}")`,
-        )
+        .getByRole("button", {
+          name: OtherPeopleInTheCase1Content.findAddressButton,
+          exact: true,
+        })
         .first()
         .click();
       await page.selectOption(

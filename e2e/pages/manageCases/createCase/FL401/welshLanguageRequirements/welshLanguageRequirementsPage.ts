@@ -79,9 +79,12 @@ export class WelshLanguageRequirementsPage {
         await page.click(
           radioIds.welshLanguageRequirementApplicationNeedEnglish_Yes,
         );
-        await page.click(
-          `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: WelshLanguageRequirementsContent.continue,
+            exact: true,
+          })
+          .click();
       } else {
         await page.click(radioIds.welshLanguageRequirementApplication_english);
         await page
@@ -90,15 +93,21 @@ export class WelshLanguageRequirementsPage {
           })
           .waitFor();
         await page.click(radioIds.languageRequirementApplicationNeedWelsh_Yes);
-        await page.click(
-          `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
-        );
+        await page
+          .getByRole("button", {
+            name: WelshLanguageRequirementsContent.continue,
+            exact: true,
+          })
+          .click();
       }
     } else {
       await page.click(radioIds.welshLanguageRequirement_No);
-      await page.click(
-        `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: WelshLanguageRequirementsContent.continue,
+          exact: true,
+        })
+        .click();
     }
   }
 }

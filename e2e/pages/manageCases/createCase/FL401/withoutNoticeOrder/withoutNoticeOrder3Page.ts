@@ -94,9 +94,12 @@ export class WithoutNoticeOrder3Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails3Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -116,9 +119,12 @@ export class WithoutNoticeOrder3Page {
     ]);
     await page.click(withoutNoticeOrderInputIDs.radioYes);
     await this.fillInDates(page, incompleteBailDate);
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails3Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -172,8 +178,11 @@ export class WithoutNoticeOrder3Page {
         console.log("Unexpected value for bailConditions: ", bailConditions);
         break;
     }
-    await page.click(
-      `${Selectors.button}:text-is("${WithoutNoticeOrderDetails3Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WithoutNoticeOrderDetails3Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

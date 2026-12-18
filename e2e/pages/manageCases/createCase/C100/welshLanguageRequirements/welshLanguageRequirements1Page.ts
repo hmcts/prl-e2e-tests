@@ -217,8 +217,11 @@ export class WelshLanguageRequirements1Page {
           );
         }
     }
-    await page.click(
-      `${Selectors.button}:text-is("${WelshLanguageRequirements1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: WelshLanguageRequirements1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

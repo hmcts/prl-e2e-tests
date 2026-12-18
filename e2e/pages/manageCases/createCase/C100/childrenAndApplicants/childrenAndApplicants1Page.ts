@@ -114,9 +114,12 @@ export class ChildrenAndApplicants1Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicants1Content.button}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndApplicants1Content.button,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -169,9 +172,12 @@ export class ChildrenAndApplicants1Page {
       await page.locator(`${UniqueSelectors.childLiveWithApplicantNo}`).click();
       await page.locator(`${UniqueSelectors.childLiveWithApplicantNo}`).click();
     }
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicants1Content.button}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndApplicants1Content.button,
+        exact: true,
+      })
+      .click();
   }
 
   private static async handleOtherRelationship(page: Page): Promise<void> {

@@ -85,8 +85,11 @@ export class MiamPolicyUpgrade2Page {
     await page.click(`${UniqueSelectors.urgency}`);
     await page.click(`${UniqueSelectors.previousAttendenceMian}`);
     await page.click(`${UniqueSelectors.other}`);
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

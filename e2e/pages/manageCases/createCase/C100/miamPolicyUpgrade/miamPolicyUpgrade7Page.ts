@@ -89,8 +89,11 @@ export class MiamPolicyUpgrade7Page {
         MiamPolicyUpgrade7Content.loremIpsum,
       );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade7Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade7Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

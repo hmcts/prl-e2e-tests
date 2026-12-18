@@ -90,9 +90,12 @@ export class OtherChildNotInTheCase1Page {
   }: ChildPresentOptions): Promise<void> {
     if (otherChildPresent) {
       await page.click(`${uniqueSelectors.otherChildPresentYes}`);
-      await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonAddNew}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: OtherChildNotInTheCase1Content.buttonAddNew,
+          exact: true,
+        })
+        .click();
       await Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.h2}:text-is("${OtherChildNotInTheCase1Content.h2}")`,
@@ -100,19 +103,28 @@ export class OtherChildNotInTheCase1Page {
       );
     } else {
       await page.click(`${uniqueSelectors.otherChildPresentNo}`);
-      await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: OtherChildNotInTheCase1Content.buttonContinue,
+          exact: true,
+        })
+        .click();
     }
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherChildNotInTheCase1Content.buttonContinue,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: OtherChildNotInTheCase1Content.buttonContinue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -213,14 +225,20 @@ export class OtherChildNotInTheCase1Page {
       await page.click(`${uniqueSelectors.childDOBNoRadio}`);
       await page.click(`${uniqueSelectors.childDOBNoRadio}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherChildNotInTheCase1Content.buttonContinue,
+        exact: true,
+      })
+      .click();
     await new Promise((resolve) => setTimeout(resolve, 5000));
     if (page.url().includes("otherChildNotInTheCase1")) {
-      await page.click(
-        `${Selectors.button}:text-is("${OtherChildNotInTheCase1Content.buttonContinue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: OtherChildNotInTheCase1Content.buttonContinue,
+          exact: true,
+        })
+        .click();
     }
   }
 

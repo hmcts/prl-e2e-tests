@@ -81,8 +81,8 @@ export class TestingSupportDummyAdminCreateNoc2Page {
       default:
         throw new Error("Invalid solicitorCaseCreateType");
     }
-    await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: CommonStaticText.continue, exact: true })
+      .click();
   }
 }

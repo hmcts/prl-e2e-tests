@@ -63,8 +63,11 @@ export class AllegationsOfHarmRevised4Page {
     for (const abuseType of typesOfAbuse) {
       await page.click(`${generalAbuseSelector}${abuseType}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised4Content.button}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised4Content.button,
+        exact: true,
+      })
+      .click();
   }
 }

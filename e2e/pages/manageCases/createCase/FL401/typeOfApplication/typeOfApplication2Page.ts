@@ -79,9 +79,12 @@ export class TypeOfApplication2Page {
     for (const caseNumberInput of Object.values(incorrectCaseNumbers)) {
       await page.fill(isLinkedSelectionIds.applicationNumber, "");
       await page.fill(isLinkedSelectionIds.applicationNumber, caseNumberInput);
-      await page.click(
-        `${Selectors.button}:text-is("${TypeOfApplication2Content.continue}")`,
-      );
+      await page
+        .getByRole("button", {
+          name: TypeOfApplication2Content.continue,
+          exact: true,
+        })
+        .click();
       await Promise.all([
         Helpers.checkVisibleAndPresent(
           page,
@@ -118,8 +121,11 @@ export class TypeOfApplication2Page {
         dummyCaseNumber,
       );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: TypeOfApplication2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

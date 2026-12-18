@@ -12,9 +12,10 @@ export class CreateBundle1Page extends EventPage {
   private readonly instructionParagraph: Locator = this.page.locator(
     `${Selectors.p}:text-is("Please wait for sometime and refresh the page manually to see the generated bundle if StitchedDocument field is not populated in the bundles Tab after clicking on CreateBundle button in the next page")`,
   );
-  private readonly createBundleButton: Locator = this.page.locator(
-    `${Selectors.button}:text-is("Create Bundle")`,
-  );
+  private readonly createBundleButton: Locator = this.page.getByRole("button", {
+    name: "Create Bundle",
+    exact: true,
+  });
 
   constructor(page: Page) {
     super(page, "Create a bundle");

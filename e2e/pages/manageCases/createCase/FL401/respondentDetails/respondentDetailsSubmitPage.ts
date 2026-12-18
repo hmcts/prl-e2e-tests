@@ -146,8 +146,8 @@ export class RespondentDetailsSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${SubmitContent.saveAndContinue}")`,
-    );
+    await page
+      .getByRole("button", { name: SubmitContent.saveAndContinue, exact: true })
+      .click();
   }
 }

@@ -94,8 +94,11 @@ export class LitigationCapacity1Page {
     } else {
       await page.click(`${UniquesSelectors.litigationCapacityOtherFactors_No}`);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${LitigationCapacity1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: LitigationCapacity1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

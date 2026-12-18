@@ -139,8 +139,11 @@ export class ChildrenAndApplicantsSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndApplicantsSubmitContent.button}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndApplicantsSubmitContent.button,
+        exact: true,
+      })
+      .click();
   }
 }

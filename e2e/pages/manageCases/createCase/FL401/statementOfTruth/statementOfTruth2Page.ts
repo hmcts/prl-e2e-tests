@@ -68,9 +68,12 @@ export class StatementOfTruth2Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth2Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -95,8 +98,13 @@ export class StatementOfTruth2Page {
     isResubmit: boolean,
   ): Promise<void> {
     await page.check(isResubmit ? inputIDs.consentResubmit : inputIDs.consent);
-    await page.click(
-      `${Selectors.button}:text-is("${isResubmit ? CommonStaticText.saveAndContinue : StatementOfTruth2Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: isResubmit
+          ? CommonStaticText.saveAndContinue
+          : StatementOfTruth2Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

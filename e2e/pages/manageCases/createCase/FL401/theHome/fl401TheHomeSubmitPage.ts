@@ -263,8 +263,11 @@ export class Fl401TheHomeSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${Fl401TheHomeSubmitContent.saveAndContinue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: Fl401TheHomeSubmitContent.saveAndContinue,
+        exact: true,
+      })
+      .click();
   }
 }

@@ -93,9 +93,12 @@ export class RespondentDetailsPage {
       RespondentDetailsContent.invalidContactNumber,
     );
 
-    await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RespondentDetailsContent.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -183,9 +186,12 @@ export class RespondentDetailsPage {
       }
     }
 
-    await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RespondentDetailsContent.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async checkPopupTextLoads(
@@ -231,9 +237,12 @@ export class RespondentDetailsPage {
     page: Page,
     accessibilityTest: boolean,
   ): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${RespondentDetailsContent.findAddress}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RespondentDetailsContent.findAddress,
+        exact: true,
+      })
+      .click();
 
     await page.selectOption(`${inputFieldIds.addressList}`, {
       label: `${RespondentDetailsContent.buckinghamPalace}`,

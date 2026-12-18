@@ -137,8 +137,8 @@ export class FL401ReviewDocuments2Page {
           `Unknown value for yesNoNotSureRestrictDocs: ${yesNoNotSureRestrictDocs}`,
         );
     }
-    await page.click(
-      `${Selectors.button}:text-is("${CommonStaticText.continue}")`,
-    );
+    await page
+      .getByRole("button", { name: CommonStaticText.continue, exact: true })
+      .click();
   }
 }

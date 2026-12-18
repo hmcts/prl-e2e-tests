@@ -160,8 +160,11 @@ export class RelationshipToRespondentSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${RelationshipToRespondentSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: RelationshipToRespondentSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

@@ -106,8 +106,11 @@ export class MiamPolicyUpgrade8Page {
     const fileInput = page.locator(`${UniqueSelectors.uploadFileInput}`);
     await fileInput.setInputFiles(config.testPdfFile);
     await page.waitForTimeout(5000);
-    await page.click(
-      `${Selectors.button}:text-is("${MiamPolicyUpgrade8Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: MiamPolicyUpgrade8Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

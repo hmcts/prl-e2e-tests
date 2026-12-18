@@ -167,8 +167,11 @@ export class OtherChildNotInTheCaseSubmitPage {
   }
 
   private static async fillInFields(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherChildNotInTheCaseSubmitContent.button}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherChildNotInTheCaseSubmitContent.button,
+        exact: true,
+      })
+      .click();
   }
 }

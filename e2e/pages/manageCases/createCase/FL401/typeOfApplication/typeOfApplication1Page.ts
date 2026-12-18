@@ -43,9 +43,12 @@ export class TypeOfApplication1Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: TypeOfApplication1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -70,8 +73,11 @@ export class TypeOfApplication1Page {
       const checkbox = page.locator(selector);
       await checkbox.check();
     }
-    await page.click(
-      `${Selectors.button}:text-is("${TypeOfApplication1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: TypeOfApplication1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

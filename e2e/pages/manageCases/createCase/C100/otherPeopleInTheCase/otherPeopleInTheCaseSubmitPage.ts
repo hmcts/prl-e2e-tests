@@ -221,8 +221,11 @@ export class OtherPeopleInTheCaseSubmitPage {
   }
 
   private static async continue(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${OtherPeopleInTheCaseSubmitContent.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: OtherPeopleInTheCaseSubmitContent.continue,
+        exact: true,
+      })
+      .click();
   }
 }

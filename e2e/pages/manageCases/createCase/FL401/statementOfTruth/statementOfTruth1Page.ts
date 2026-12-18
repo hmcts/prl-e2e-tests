@@ -80,9 +80,12 @@ export class StatementOfTruth1Page {
   }
 
   private static async checkErrorMessaging(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -108,9 +111,12 @@ export class StatementOfTruth1Page {
       const inputKey = key as keyof typeof inputIDs;
       await page.fill(inputIDs[inputKey], value);
     }
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -157,8 +163,11 @@ export class StatementOfTruth1Page {
         );
       }
     }
-    await page.click(
-      `${Selectors.button}:text-is("${StatementOfTruth1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: StatementOfTruth1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 }

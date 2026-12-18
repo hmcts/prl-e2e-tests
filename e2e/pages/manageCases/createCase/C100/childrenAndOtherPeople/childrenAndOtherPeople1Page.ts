@@ -94,12 +94,18 @@ export class ChildrenAndOtherPeople1Page {
   }
 
   private static async triggerErrorMessages(page: Page): Promise<void> {
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -133,12 +139,18 @@ export class ChildrenAndOtherPeople1Page {
     );
     await page.click(`${UniqueSelectors.childLiveWithThisPersonYes}`);
     await page.waitForTimeout(1000);
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-    );
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
+      .click();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -190,15 +202,19 @@ export class ChildrenAndOtherPeople1Page {
     }
     await page.waitForTimeout(1000);
     await page
-      .locator(
-        `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-      )
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
       .waitFor({
         state: "visible",
       });
-    await page.click(
-      `${Selectors.button}:text-is("${ChildrenAndOtherPeople1Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: ChildrenAndOtherPeople1Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async giveDetailsOtherRelationshipStaticText(

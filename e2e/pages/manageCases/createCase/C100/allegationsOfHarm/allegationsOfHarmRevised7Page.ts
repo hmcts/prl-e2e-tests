@@ -89,9 +89,12 @@ export class AllegationsOfHarmRevised7Page {
       `${AllegationsOfHarmRevised7Content.durationOfBehaviour}`,
     );
     await this.handleSeekHelp(page);
-    await page.click(
-      `${Selectors.button}:text-is("${AllegationsOfHarmRevised7Content.continue}")`,
-    );
+    await page
+      .getByRole("button", {
+        name: AllegationsOfHarmRevised7Content.continue,
+        exact: true,
+      })
+      .click();
   }
 
   private static async handleSeekHelp(page: Page): Promise<void> {
