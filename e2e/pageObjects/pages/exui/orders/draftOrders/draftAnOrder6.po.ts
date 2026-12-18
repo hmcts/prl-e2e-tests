@@ -175,8 +175,8 @@ export class DraftAnOrder6Page extends EventPage {
     }
     await this.page.getByRole("radio", { name: orderLength }).check();
     if (specificDateAndTime) {
-      await this.page
-        .getByRole("textbox", { name: "Please enter a date and time" })
+      await this.page.locator("#orderSpecifiedDateTime")
+        .getByRole("textbox")
         .fill(specificDateAndTime);
     }
     if (costsOfApplication) {
