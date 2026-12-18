@@ -25,7 +25,7 @@ export class SubmitAndPayPage3 extends EventPage {
   }
 
   async assertPageContents(): Promise<void> {
-    await expect(this.pageHeading).toBeVisible();
+    await this.assertPageHeadings();
     await this.pageUtils.assertStrings(this.paragraphs);
     await this.pageUtils.assertStrings(this.labels);
     await expect(this.yesRadio).toBeVisible();

@@ -41,7 +41,7 @@ export class SubmitAndPayPage1 extends EventPage {
   }
 
   async assertPageContents(): Promise<void> {
-    await expect(this.pageHeading).toBeVisible();
+    await this.assertPageHeadings();
     await expect(this.subHeading).toBeVisible();
     await expect(this.subHeading2).toBeVisible();
     await this.pageUtils.assertStrings(
@@ -52,6 +52,7 @@ export class SubmitAndPayPage1 extends EventPage {
       this.listItems,
       this.confidentialityDisclaimer,
     );
+    await expect(this.previousButton).toBeVisible();
     await expect(this.continueButton).toBeVisible();
     await expect(this.cancelButton).toBeVisible();
   }

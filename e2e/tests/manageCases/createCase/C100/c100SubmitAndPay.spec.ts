@@ -40,7 +40,10 @@ test.describe("C100 Create case Submit and Pay tests", (): void => {
     await submitAndPay.submitAndPayPage3.selectHelpWithFees("No");
     await submitAndPay.submitAndPayPage3.clickContinue();
 
-    await submitAndPay.submitAndPaySubmitPage.assertPageContents();
+    await submitAndPay.submitAndPaySubmitPage.assertPageContents(
+      ["createCase", "C100", "submitAndPay"],
+      "submit-and-pay",
+    );
     await submitAndPay.submitAndPaySubmitPage.verifyAccessibility();
     await submitAndPay.submitAndPaySubmitPage.clickSubmit();
 
