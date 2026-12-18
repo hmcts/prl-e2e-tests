@@ -18,6 +18,7 @@ export interface WelshLanguageRequirementsScenario extends WelshLanguageRequirem
   expectedFinalDocuments: string[];
   snapshotPath: string[];
   snapshotName: string;
+  isNightly: boolean;
 }
 
 export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirementsScenario[] =
@@ -30,6 +31,7 @@ export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirem
       expectedFinalDocuments: [FinalDocument.english],
       snapshotPath,
       snapshotName: "welsh-documents-not-wanted",
+      isNightly: false,
     },
     {
       description: "English application translated into Welsh",
@@ -39,6 +41,7 @@ export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirem
       expectedFinalDocuments: [FinalDocument.welsh, FinalDocument.english],
       snapshotPath,
       snapshotName: "english-application-translated-into-welsh",
+      isNightly: true,
     },
     {
       description: "English application not translated",
@@ -48,6 +51,7 @@ export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirem
       expectedFinalDocuments: [FinalDocument.english],
       snapshotPath,
       snapshotName: "english-application-not-translated",
+      isNightly: false,
     },
     {
       description: "Welsh application translated into English",
@@ -57,6 +61,7 @@ export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirem
       expectedFinalDocuments: [FinalDocument.welsh, FinalDocument.english],
       snapshotPath,
       snapshotName: "welsh-application-translated-into-english",
+      isNightly: false,
     },
     {
       description: "Welsh application not translated",
@@ -66,5 +71,6 @@ export const WelshLanguageRequirementsCaseWorkerScenarios: WelshLanguageRequirem
       expectedFinalDocuments: [FinalDocument.welsh],
       snapshotPath,
       snapshotName: "welsh-application-not-translated",
+      isNightly: false,
     },
   ];

@@ -26,10 +26,11 @@ export abstract class EventPage extends Base {
   readonly markCaseAsRestrictedButton: Locator = this.page.getByRole("button", {
     name: "Mark case as restricted",
   });
-  readonly closeAndReturnToCaseDetailsButton: Locator = this.page.locator(
-    Selectors.button,
+  readonly closeAndReturnToCaseDetailsButton: Locator = this.page.getByRole(
+    "button",
     {
-      hasText: "Close and Return to case details",
+      name: "Close and Return to case details",
+      exact: true,
     },
   );
 

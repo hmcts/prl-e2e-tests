@@ -17,8 +17,8 @@ export class ManageDocumentsNew1Page extends EventPage {
   readonly heading3: Locator = this.page.locator(Selectors.headingH3, {
     hasText: "Add a document",
   });
-  readonly removeButton: Locator = this.page.locator(Selectors.button, {
-    hasText: CommonStaticText.remove,
+  readonly removeButton: Locator = this.page.getByRole("button", {
+    name: CommonStaticText.remove,
   });
   readonly warningText: Locator = this.page.locator(
     Selectors.GovukWarningText,
@@ -65,14 +65,10 @@ export class ManageDocumentsNew1Page extends EventPage {
     await this.pageUtils.assertStrings(this.formHints);
     await this.pageUtils.assertStrings(this.formLabels);
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
-        hasText: new RegExp(`^${CommonStaticText.yes}$`),
-      }),
+      this.page.getByText("Yes", { exact: true }).filter({ visible: true }),
     ).toHaveCount(2);
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
-        hasText: new RegExp(`^${CommonStaticText.no}$`),
-      }),
+      this.page.getByText("No", { exact: true }).filter({ visible: true }),
     ).toHaveCount(2);
   }
 

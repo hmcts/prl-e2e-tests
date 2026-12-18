@@ -1,8 +1,7 @@
 import { expect, Locator, Page } from "@playwright/test";
 import { EventPage } from "../eventPage.po.js";
-import { Selectors } from "../../../../common/selectors.js";
-import { CommonStaticText } from "../../../../common/commonStaticText.js";
-import { Language, YesNo } from "../../../../common/types.js";
+import { Language } from "../../../../common/types.js";
+import { PageUtils } from "../../../../utils/page.utils.js";
 
 /** The answers that drive the Welsh language requirements event. */
 export interface WelshLanguageRequirementsOptions {
@@ -11,56 +10,29 @@ export interface WelshLanguageRequirementsOptions {
   doesApplicationNeedTranslating: boolean;
 }
 
-interface RadioQuestion<Option extends string> {
-  readonly label: string;
-  readonly options: Readonly<Record<Option, string>>;
-}
-
-const NEEDS_WELSH: RadioQuestion<YesNo> = {
-  label:
-    "Does any person in this case want orders or documents in Welsh? (Optional)",
-  options: {
-    Yes: "#welshLanguageRequirement_Yes",
-    No: "#welshLanguageRequirement_No",
-  },
-};
-
-const LANGUAGE: RadioQuestion<Language> = {
-  label:
-    "*Which language are you using to complete this application? (Optional)",
-  options: {
-    English: "#welshLanguageRequirementApplication-english",
-    Welsh: "#welshLanguageRequirementApplication-welsh",
-  },
-};
-
-const TRANSLATE_INTO_WELSH: RadioQuestion<YesNo> = {
-  label: "*Does this application need to be translated into Welsh? (Optional)",
-  options: {
-    Yes: "#languageRequirementApplicationNeedWelsh_Yes",
-    No: "#languageRequirementApplicationNeedWelsh_No",
-  },
-};
-
-const TRANSLATE_INTO_ENGLISH: RadioQuestion<YesNo> = {
-  label:
-    "*Does this application need to be translated into English? (Optional)",
-  options: {
-    Yes: "#welshLanguageRequirementApplicationNeedEnglish_Yes",
-    No: "#welshLanguageRequirementApplicationNeedEnglish_No",
-  },
-};
-
 export class WelshLanguageRequirements1Page extends EventPage {
-  private readonly needsWelshLabel: Locator = this.page.locator(
-    `${Selectors.GovukFormLabel}:text-is("${NEEDS_WELSH.label}")`,
-  );
-  private readonly needsWelshYesLabel: Locator = this.page.locator(
-    `#welshLanguageRequirement_radio ${Selectors.GovukFormLabel}:text-is("${CommonStaticText.yes}")`,
-  );
-  private readonly needsWelshNoLabel: Locator = this.page.locator(
-    `#welshLanguageRequirement_radio ${Selectors.GovukFormLabel}:text-is("${CommonStaticText.no}")`,
-  );
+  private readonly doesAnyoneWantDocumentsInWelsh: Locator =
+    this.page.getByRole("group", {
+      name: "Does any person in this case want orders or documents in Welsh? (Optional)",
+    });
+
+  private readonly whichLanguageGroup: Locator = this.page.getByRole("group", {
+    name: "*Which language are you using to complete this application? (Optional)",
+  });
+
+  // only exists if the selected language is English
+  private readonly needToBeTranslatedIntoWelshGroup: Locator =
+    this.page.getByRole("group", {
+      name: "*Does this application need to be translated into Welsh? (Optional)",
+    });
+
+  // only exists if the selected language is Welsh
+  private readonly needToBeTranslatedIntoEnglishGroup: Locator =
+    this.page.getByRole("group", {
+      name: "*Does this application need to be translated into English? (Optional)",
+    });
+
+  private readonly pageUtils: PageUtils = new PageUtils(this.page);
 
   constructor(page: Page) {
     super(page, "Welsh language requirements");
@@ -68,53 +40,62 @@ export class WelshLanguageRequirements1Page extends EventPage {
 
   async assertPageContents(): Promise<void> {
     await this.assertPageHeadings();
-    await Promise.all([
-      expect.soft(this.needsWelshLabel).toBeVisible(),
-      expect.soft(this.needsWelshYesLabel).toBeVisible(),
-      expect.soft(this.needsWelshNoLabel).toBeVisible(),
-      expect.soft(this.previousButton).toBeVisible(),
-      expect.soft(this.continueButton).toBeVisible(),
+    await this.pageUtils.assertRadioButtonsVisible(
+      this.doesAnyoneWantDocumentsInWelsh,
+      ["Yes", "No"],
+    );
+    await this.pageUtils.assertRadioButtonsVisible(this.whichLanguageGroup, [
+      "English",
+      "Welsh",
     ]);
+    await this.pageUtils.assertRadioButtonsVisible(
+      this.needToBeTranslatedIntoWelshGroup,
+      ["Yes", "No"],
+    );
+    await expect(this.continueButton).toBeVisible();
+    await expect(this.previousButton).toBeVisible();
   }
 
-  /**
-   * Answers the event's conditional radio chain. Each answer reveals the next
-   * question, and CCD keeps a question that has not been reached in the DOM but
-   * hidden, so waiting for its label to become visible is the wait for the
-   * question actually being revealed.
-   *
-   * @param options the answers to give.
-   */
   async selectWelshLanguageRequirements({
     needDocumentsInWelsh,
     languageToCompleteApplication,
     doesApplicationNeedTranslating,
   }: WelshLanguageRequirementsOptions): Promise<void> {
-    await this.answer(NEEDS_WELSH, needDocumentsInWelsh ? "Yes" : "No");
-    if (!needDocumentsInWelsh) {
-      return;
+    if (needDocumentsInWelsh) {
+      await this.doesAnyoneWantDocumentsInWelsh
+        .getByRole("radio", {
+          name: "Yes",
+          exact: true,
+        })
+        .check();
+      await this.whichLanguageGroup
+        .getByRole("radio", {
+          name: languageToCompleteApplication,
+          exact: true,
+        })
+        .check();
+      if (languageToCompleteApplication === "English") {
+        await this.needToBeTranslatedIntoWelshGroup
+          .getByRole("radio", {
+            name: doesApplicationNeedTranslating ? "Yes" : "No",
+            exact: true,
+          })
+          .check();
+      } else {
+        await this.needToBeTranslatedIntoEnglishGroup
+          .getByRole("radio", {
+            name: doesApplicationNeedTranslating ? "Yes" : "No",
+            exact: true,
+          })
+          .check();
+      }
+    } else {
+      await this.doesAnyoneWantDocumentsInWelsh
+        .getByRole("radio", {
+          name: "No",
+          exact: true,
+        })
+        .check();
     }
-
-    await this.answer(LANGUAGE, languageToCompleteApplication);
-    await this.answer(
-      languageToCompleteApplication === "English"
-        ? TRANSLATE_INTO_WELSH
-        : TRANSLATE_INTO_ENGLISH,
-      doesApplicationNeedTranslating ? "Yes" : "No",
-    );
-  }
-
-  private async answer<Option extends string>(
-    question: RadioQuestion<Option>,
-    option: Option,
-  ): Promise<void> {
-    await this.label(question).waitFor();
-    await this.page.locator(question.options[option]).check();
-  }
-
-  private label(question: { readonly label: string }): Locator {
-    return this.page.locator(Selectors.GovukFormLabel, {
-      hasText: question.label,
-    });
   }
 }

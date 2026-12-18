@@ -21,7 +21,7 @@ test.describe("Welsh Language Requirements task for DA Solicitor case tests as C
   );
 
   scenarios.forEach((scenario: WelshLanguageRequirementsScenario) => {
-    test(`Complete Welsh Language Requirements with ${scenario.description}. @regression @accessibility @nightly`, async ({
+    test(`Complete Welsh Language Requirements with ${scenario.description}.${scenario.isNightly ? " @nightly" : ""} @regression @accessibility`, async ({
       caseWorker,
     }): Promise<void> => {
       const { summaryPage, caseDocumentsPage, welshLanguageRequirements } =

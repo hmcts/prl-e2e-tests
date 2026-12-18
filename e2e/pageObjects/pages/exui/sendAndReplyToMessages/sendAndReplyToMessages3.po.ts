@@ -1,17 +1,23 @@
 import { EventPage } from "../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../common/selectors.js";
 
 export class SendAndReplyToMessages3Page extends EventPage {
-  readonly messageLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: "Enter your message",
-  });
-  readonly messageHint: Locator = this.page.locator(Selectors.GovukFormHint, {
-    hasText:
-      "Explain what you're requesting and why. Include answers and decisions you need.",
-  });
-  readonly messageContentTextArea: Locator =
-    this.page.locator("#messageContent");
+  private readonly messageLabel: Locator = this.page.getByText(
+    "Enter your message",
+    {
+      exact: true,
+    },
+  );
+
+  private readonly messageHint: Locator = this.page.getByText(
+    "Explain what you're requesting and why. Include answers and decisions you need.",
+    { exact: true },
+  );
+
+  private readonly messageContentTextArea: Locator = this.page.getByLabel(
+    "Enter your message",
+    { exact: true },
+  );
 
   constructor(page: Page) {
     super(page, "Send and reply to messages");

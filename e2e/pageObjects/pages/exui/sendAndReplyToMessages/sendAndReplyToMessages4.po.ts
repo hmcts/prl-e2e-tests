@@ -5,16 +5,21 @@ import { Selectors } from "../../../../common/selectors.js";
 import { DateHelperUtils } from "../../../../utils/dateHelpers.utils.js";
 
 export class SendAndReplyToMessages4Page extends EventPage {
-  readonly respondToMessageYesRadio: Locator = this.page.locator(
-    "#respondToMessage_Yes",
-  );
-  readonly respondToMessageNoRadio: Locator = this.page.locator(
-    "#respondToMessage_No",
-  );
-  readonly formHint: Locator = this.page.locator(Selectors.GovukFormHint, {
-    hasText:
+  private readonly doYouNeedToRespondToThisMessageGroup: Locator =
+    this.page.getByRole("group", {
+      name: "Do you need to respond to this message?",
+    });
+  private readonly responseFormHint: Locator =
+    this.doYouNeedToRespondToThisMessageGroup.getByText(
       "If no response is required, the message will be marked as closed.",
-  });
+      { exact: true },
+    );
+  private readonly messageTableHeading: Locator = this.page.getByText(
+    "Message",
+    {
+      exact: true,
+    },
+  );
   readonly caseFieldLabel1: Locator = this.page.locator(
     Selectors.GovukTextFieldLabel,
     {
@@ -103,8 +108,12 @@ export class SendAndReplyToMessages4Page extends EventPage {
     caseType: string,
   ): Promise<void> {
     await this.assertPageHeadings();
-    await expect(this.formHint).toBeVisible();
-
+    await expect(this.responseFormHint).toBeVisible();
+    await this.pageUtils.assertRadioButtonsVisible(
+      this.doYouNeedToRespondToThisMessageGroup,
+      ["Yes", "No"],
+    );
+    await expect(this.messageTableHeading).toBeVisible();
     if (isJudge) {
       await this.pageUtils.assertStrings(
         this.replyingMessagesFormLabelsForJudiciary,
@@ -150,10 +159,8 @@ export class SendAndReplyToMessages4Page extends EventPage {
   }
 
   async respondToMessage(responseRequired: boolean): Promise<void> {
-    if (responseRequired) {
-      await this.respondToMessageYesRadio.check();
-    } else {
-      await this.respondToMessageNoRadio.check();
-    }
+    await this.doYouNeedToRespondToThisMessageGroup
+      .getByRole("radio", { name: responseRequired ? "Yes" : "No" })
+      .check();
   }
 }

@@ -15,10 +15,10 @@ export class SendAndReplyToMessages5Page extends EventPage {
     "#replyMessageObject_messageContent",
   );
 
-  readonly formHint: Locator = this.page.locator(Selectors.GovukFormHint, {
-    hasText:
-      "Explain what you're requesting and why. Include answers and decisions you need.",
-  });
+  readonly formHint: Locator = this.page.getByText(
+    "Explain what you're requesting and why. Include answers and decisions you need.",
+    { exact: true },
+  );
 
   readonly circuitJudgeformLabel: Locator = this.page.locator(
     Selectors.GovukFormLabel,
@@ -124,10 +124,9 @@ export class SendAndReplyToMessages5Page extends EventPage {
     } else {
       await this.pageUtils.assertStrings(this.replyingMessagesHeadingH4ForLA);
       await expect(this.legalAdvisorFormLabel).toBeVisible();
-      const email = judgeOrLegalAdviserName;
       await expect(
         this.page.locator(Selectors.GovukFormLabel, {
-          hasText: email,
+          hasText: judgeOrLegalAdviserName,
         }),
       ).toBeVisible();
     }

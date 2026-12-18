@@ -26,4 +26,18 @@ export class PageUtils {
       }
     }
   }
+
+  async assertRadioButtonsVisible(
+    group: Locator,
+    options: string[]
+  ): Promise<void> {
+    for (const option of options) {
+      await expect(
+        group.getByRole("radio", {
+          name: option,
+          exact: true,
+        })
+      ).toBeVisible();
+    }
+  }
 }

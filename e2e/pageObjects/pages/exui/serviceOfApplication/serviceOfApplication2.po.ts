@@ -59,7 +59,9 @@ export class ServiceOfApplication2Page extends EventPage {
         ).toBeVisible();
       }
       await expect(
-        this.page.locator('.form-label:text-is("Select orders")'),
+        this.page
+          .getByRole("group", { name: "Select orders" })
+          .locator("legend"),
       ).toBeVisible();
       await this.pageUtils.assertStrings([
         "There are confidential details on the case.",

@@ -23,7 +23,7 @@ export class CaseFileViewPage extends CaseAccessViewPage {
       const folderButton = currentContainer
         .locator(":scope > cdk-nested-tree-node > button.node")
         .filter({
-          has: this.page.locator(".node__name--folder", {
+          has: this.page.locator(".node__name--folder").filter({
             hasText: folderName,
           }),
         });
@@ -44,9 +44,9 @@ export class CaseFileViewPage extends CaseAccessViewPage {
       await expect(currentContainer).toBeAttached();
     }
 
-    const document = currentContainer.locator(
-      `:scope > cdk-nested-tree-node > button.case-file__node[aria-label="${expectedDocumentName}"]`,
-    );
+    const document = currentContainer.getByRole("button", {
+      name: expectedDocumentName,
+    });
 
     if (shouldExist) {
       await expect(document).toHaveCount(1);
