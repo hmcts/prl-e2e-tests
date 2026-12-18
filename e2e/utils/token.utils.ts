@@ -29,10 +29,10 @@ export class TokenUtils {
 
   private readonly ccdCaseData = {
     grantType: "password",
-    username: process.env.CCD_DATA_STORE_CLIENT_USERNAME as string,
-    password: process.env.CCD_DATA_STORE_CLIENT_PASSWORD as string,
+    username: process.env.PRL_SYSTEM_UPDATE_USER_USERNAME as string,
+    password: process.env.PRL_SYSTEM_UPDATE_USER_PASSWORD as string,
     clientId: process.env.CCD_DATA_STORE_CLIENT_ID as string,
-    clientSecret: process.env.CCD_DATA_STORE_SECRET as string,
+    clientSecret: process.env.IDAM_SECRET as string,
     scope: "openid profile roles",
     redirectUri: process.env.MANAGE_CASE_REDIRECT_URI as string,
   };
@@ -42,8 +42,8 @@ export class TokenUtils {
     clientSecret: process.env.IDAM_SECRET as string,
     grantType: "password",
     scope: "openid profile roles",
-    username: process.env.CCD_DATA_STORE_CLIENT_USERNAME as string,
-    password: process.env.CCD_DATA_STORE_CLIENT_PASSWORD as string,
+    username: process.env.PRL_SYSTEM_UPDATE_USER_USERNAME as string,
+    password: process.env.PRL_SYSTEM_UPDATE_USER_PASSWORD as string,
   };
 
   /**
