@@ -84,13 +84,7 @@ export class MiamPolicyUpgrade6Page {
         `${Selectors.GovukFormHint}:text-is("${MiamPolicyUpgrade6Content.formHint}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        MiamPolicyUpgrade6Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, MiamPolicyUpgrade6Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -144,12 +138,14 @@ export class MiamPolicyUpgrade6Page {
           3,
           MiamPolicyUpgrade6Content,
           "formLabelEvidence",
-          `${Selectors.GovukFormLabel}`,
         );
         await page.click(`${UniqueSelectors.aMiamCertificate}`);
         await Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade6Content.formLabelEvidenceUploadMiam}")`,
+          page.getByText(
+            MiamPolicyUpgrade6Content.formLabelEvidenceUploadMiam,
+            { exact: true },
+          ),
           1,
         );
         const fileInput2 = page.locator(`${UniqueSelectors.uploadFileInput2}`);
@@ -167,13 +163,15 @@ export class MiamPolicyUpgrade6Page {
           3,
           MiamPolicyUpgrade6Content,
           "formLabelEvidence",
-          `${Selectors.GovukFormLabel}`,
         );
         await page.click(`${UniqueSelectors.MiamAttendenceDetails}`);
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade6Content.formLabelEvidenceProvideMediator}")`,
+            page.getByText(
+              MiamPolicyUpgrade6Content.formLabelEvidenceProvideMediator,
+              { exact: true },
+            ),
             1,
           ),
           Helpers.checkVisibleAndPresent(
@@ -196,7 +194,9 @@ export class MiamPolicyUpgrade6Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade6Content.formLabelAttended}")`,
+        page.getByText(MiamPolicyUpgrade6Content.formLabelAttended, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(

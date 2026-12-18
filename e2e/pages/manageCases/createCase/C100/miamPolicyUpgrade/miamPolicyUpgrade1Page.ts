@@ -63,17 +63,21 @@ export class MiamPolicyUpgrade1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade1Content.formLabel1}")`,
+        page.getByText(MiamPolicyUpgrade1Content.formLabel1, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}[for="mpuChildInvolvedInMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+        page
+          .locator('label[for="mpuChildInvolvedInMiam_Yes"]')
+          .getByText(MiamPolicyUpgrade1Content.formLabelYes, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}[for="mpuChildInvolvedInMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+        page
+          .locator('label[for="mpuChildInvolvedInMiam_No"]')
+          .getByText(MiamPolicyUpgrade1Content.formLabelNo, { exact: true }),
         1,
       ),
     ]);
@@ -95,17 +99,27 @@ export class MiamPolicyUpgrade1Page {
         await Promise.all([
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade1Content.additionalFormLabel1}")`,
+            page.getByText(MiamPolicyUpgrade1Content.additionalFormLabel1, {
+              exact: true,
+            }),
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            page
+              .locator('label[for="mpuApplicantAttendedMiam_Yes"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelYes, {
+                exact: true,
+              }),
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            page
+              .locator('label[for="mpuApplicantAttendedMiam_No"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelNo, {
+                exact: true,
+              }),
             1,
           ),
         ]);
@@ -119,7 +133,6 @@ export class MiamPolicyUpgrade1Page {
           2,
           MiamPolicyUpgrade1Content,
           "additionalFormLabel",
-          `${Selectors.GovukFormLabel}`,
         );
         await Promise.all([
           Helpers.checkGroup(
@@ -127,26 +140,41 @@ export class MiamPolicyUpgrade1Page {
             2,
             MiamPolicyUpgrade1Content,
             "additionalFormLabel",
-            `${Selectors.GovukFormLabel}`,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            page
+              .locator('label[for="mpuApplicantAttendedMiam_Yes"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelYes, {
+                exact: true,
+              }),
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuClaimingExemptionMiam_Yes"]:text-is("${MiamPolicyUpgrade1Content.formLabelYes}")`,
+            page
+              .locator('label[for="mpuClaimingExemptionMiam_Yes"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelYes, {
+                exact: true,
+              }),
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuApplicantAttendedMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            page
+              .locator('label[for="mpuApplicantAttendedMiam_No"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelNo, {
+                exact: true,
+              }),
             1,
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}[for="mpuClaimingExemptionMiam_No"]:text-is("${MiamPolicyUpgrade1Content.formLabelNo}")`,
+            page
+              .locator('label[for="mpuClaimingExemptionMiam_No"]')
+              .getByText(MiamPolicyUpgrade1Content.formLabelNo, {
+                exact: true,
+              }),
             1,
           ),
         ]);

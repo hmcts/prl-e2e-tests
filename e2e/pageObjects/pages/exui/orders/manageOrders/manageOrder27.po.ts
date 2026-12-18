@@ -36,7 +36,7 @@ export class ManageOrder27Page extends EventPage {
     await expect(this.uploadAdditionalDocToServeText).toBeVisible();
     await expect(
       this.page
-        .locator("label.form-label", { hasText: orderType })
+        .getByText(orderType, { exact: true })
         .locator("..")
         .locator('input[type="checkbox"]'),
     ).toBeChecked();

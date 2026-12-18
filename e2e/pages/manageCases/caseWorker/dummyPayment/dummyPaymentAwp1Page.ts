@@ -33,13 +33,7 @@ export class DummyPaymentAwp1Page extends CommonPage {
       `${Selectors.GovukHeadingL}:text-is("${DummyPaymentAwp1Content.pageTitle}")`,
     );
     await Promise.all([
-      Helpers.checkGroup(
-        page,
-        2,
-        DummyPaymentAwp1Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 2, DummyPaymentAwp1Content, `formLabel`),
       Helpers.checkGroup(
         page,
         2,

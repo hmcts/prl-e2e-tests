@@ -56,26 +56,26 @@ export class ChildDetailsRevised2Page {
         `${Selectors.GovukHeadingL}:text-is("${ChildDetailsRevised2Content.pageTitle}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        2,
-        ChildDetailsRevised2Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 2, ChildDetailsRevised2Content, `formLabel`),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelYes}")`,
+        page.getByText(ChildDetailsRevised2Content.formLabelYes, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelNo}")`,
+        page.getByText(ChildDetailsRevised2Content.formLabelNo, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelDontKnow}")`,
+        page.getByText(ChildDetailsRevised2Content.formLabelDontKnow, {
+          exact: true,
+        }),
         2,
       ),
     ]);
@@ -98,7 +98,9 @@ export class ChildDetailsRevised2Page {
     if (yesNoDontKnowC100ChildDetailsRevisedAdditionalQuestions === "yes") {
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised2Content.formLabelChildrenKnown}")`,
+        page.getByText(ChildDetailsRevised2Content.formLabelChildrenKnown, {
+          exact: true,
+        }),
         1,
       );
       await page.fill(

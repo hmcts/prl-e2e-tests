@@ -96,13 +96,7 @@ export class ChildrenAndApplicants1Page {
         `caseFieldLabel`,
         `${Selectors.GovukTextFieldLabel}`,
       ),
-      Helpers.checkGroup(
-        page,
-        4,
-        ChildrenAndApplicants1Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 4, ChildrenAndApplicants1Content, `formLabel`),
       Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.GovukText16}:text-is("${ApplicantDetails1Content.applicantFirstName} ${ApplicantDetails1Content.applicantLastName}")`,
@@ -183,7 +177,10 @@ export class ChildrenAndApplicants1Page {
   private static async handleOtherRelationship(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildrenAndApplicants1Content.formLabelApplicantRelationshipOther}")`,
+      page.getByText(
+        ChildrenAndApplicants1Content.formLabelApplicantRelationshipOther,
+        { exact: true },
+      ),
       1,
     );
     await page.fill(

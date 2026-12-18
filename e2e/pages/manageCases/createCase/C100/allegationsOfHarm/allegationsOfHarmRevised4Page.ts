@@ -44,7 +44,6 @@ export class AllegationsOfHarmRevised4Page {
         6,
         AllegationsOfHarmRevised4Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {

@@ -64,13 +64,7 @@ export class MiamPolicyUpgrade7Page {
         `${Selectors.p}:text-is("${MiamPolicyUpgrade7Content.p}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        7,
-        MiamPolicyUpgrade7Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 7, MiamPolicyUpgrade7Content, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.GovukFormHint}:text-is("${MiamPolicyUpgrade7Content.formHint}")`,

@@ -143,16 +143,17 @@ export class RelationshipToRespondent2Page {
     page,
     accessibilityTest,
   }: OtherRelationshipCheckPageLoadsOptions): Promise<void> {
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.pageLoadCheckOther}")`,
-    );
+    await page
+      .getByText(RelationshipToRespondent2Content.pageLoadCheckOther, {
+        exact: true,
+      })
+      .waitFor();
     await Promise.all([
       Helpers.checkGroup(
         page,
         14,
         RelationshipToRespondent2Content,
         "isNoneFormLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
@@ -192,9 +193,11 @@ export class RelationshipToRespondent2Page {
       ),
     ]);
     await page.click(otherRelationshipIDs.radioOther);
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
-    );
+    await page
+      .getByText(RelationshipToRespondent2Content.relationshipOtherLabel, {
+        exact: true,
+      })
+      .waitFor();
     await page.click(
       `${Selectors.button}:text-is("${RelationshipToRespondent2Content.continue}")`,
     );
@@ -225,9 +228,11 @@ export class RelationshipToRespondent2Page {
       `radio${respondentRelationshipOther}` as keyof typeof otherRelationshipIDs;
     await page.click(otherRelationshipIDs[radioKey]);
     if (respondentRelationshipOther === "Other") {
-      await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.relationshipOtherLabel}")`,
-      );
+      await page
+        .getByText(RelationshipToRespondent2Content.relationshipOtherLabel, {
+          exact: true,
+        })
+        .waitFor();
       await page.fill(
         otherRelationshipIDs.radioOtherInput,
         RelationshipToRespondent2Content.relationshipOtherInput,
@@ -266,21 +271,26 @@ export class RelationshipToRespondent2Page {
         3,
         RelationshipToRespondent2Content,
         "notNoneFormLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.dayLabel}")`,
+        page.getByText(RelationshipToRespondent2Content.dayLabel, {
+          exact: true,
+        }),
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.monthLabel}")`,
+        page.getByText(RelationshipToRespondent2Content.monthLabel, {
+          exact: true,
+        }),
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RelationshipToRespondent2Content.yearLabel}")`,
+        page.getByText(RelationshipToRespondent2Content.yearLabel, {
+          exact: true,
+        }),
         3,
       ),
       Helpers.checkVisibleAndPresent(

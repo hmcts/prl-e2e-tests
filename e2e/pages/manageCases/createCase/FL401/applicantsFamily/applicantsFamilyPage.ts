@@ -57,7 +57,7 @@ export class ApplicantsFamilyPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantsFamilyContent.questionLabel}")`,
+        page.getByText(ApplicantsFamilyContent.questionLabel, { exact: true }),
         1,
       ),
     ]);
@@ -189,13 +189,7 @@ export class ApplicantsFamilyPage {
     page: Page,
     accessibilityTest: boolean,
   ): Promise<void> {
-    await Helpers.checkGroup(
-      page,
-      8,
-      ApplicantsFamilyContent,
-      "formLabel",
-      `${Selectors.GovukFormLabel}`,
-    );
+    await Helpers.checkGroup(page, 8, ApplicantsFamilyContent, "formLabel");
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
     }

@@ -38,7 +38,9 @@ export class WithoutNoticeOrder1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails1Content.formLabel}")`,
+        page.getByText(WithoutNoticeOrderDetails1Content.formLabel, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkGroup(
@@ -46,7 +48,6 @@ export class WithoutNoticeOrder1Page {
         2,
         WithoutNoticeOrderDetails1Content,
         "formControl",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {

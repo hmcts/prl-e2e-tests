@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from "@playwright/test";
 import { EventPage } from "../eventPage.po.ts";
-import { Selectors } from "../../../../common/selectors.ts";
 import { Helpers } from "../../../../common/helpers.ts";
 
 export type C100ChildGender = "female" | "male" | "other";
@@ -23,24 +22,16 @@ export class AmendChildDetails1Page extends EventPage {
   };
 
   private readonly firstNameLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.firstNameLabel,
-    })
+    .getByText(this.pageContent.firstNameLabel, { exact: true })
     .first();
   private readonly lastNameLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.lastNameLabel,
-    })
+    .getByText(this.pageContent.lastNameLabel, { exact: true })
     .first();
   private readonly dateOfBirthLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.dateOfBirthLabel,
-    })
+    .getByText(this.pageContent.dateOfBirthLabel, { exact: true })
     .first();
   private readonly genderLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.genderLabel,
-    })
+    .getByText(this.pageContent.genderLabel, { exact: true })
     .first();
 
   private readonly firstNameField: Locator = this.page.locator(

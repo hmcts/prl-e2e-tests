@@ -47,9 +47,9 @@ export class SubmitAndPay3Page {
     page: page,
     accessibilityTest: accessibilityTest,
   }: checkPageLoadsOptions): Promise<void> {
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabel}")`,
-    );
+    await page
+      .getByText(SubmitAndPay3Content.formLabel, { exact: true })
+      .waitFor();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -58,12 +58,12 @@ export class SubmitAndPay3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelYes}")`,
+        page.getByText(SubmitAndPay3Content.formLabelYes, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelNo}")`,
+        page.getByText(SubmitAndPay3Content.formLabelNo, { exact: true }),
         1,
       ),
     ]);
@@ -85,7 +85,7 @@ export class SubmitAndPay3Page {
       );
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay3Content.formLabelHidden}")`,
+        page.getByText(SubmitAndPay3Content.formLabelHidden, { exact: true }),
         1,
       );
     } else {

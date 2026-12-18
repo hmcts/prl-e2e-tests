@@ -88,7 +88,6 @@ export class AllegationsOfHarmRevised3Page {
         10,
         AllegationsOfHarmRevised3Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -134,7 +133,9 @@ export class AllegationsOfHarmRevised3Page {
     await page.click(`${uniqueSelectors.applicantHelpRadioYes}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised3Content.formLabelYesExtra}")`,
+      page.getByText(AllegationsOfHarmRevised3Content.formLabelYesExtra, {
+        exact: true,
+      }),
       1,
     );
     await page.fill(

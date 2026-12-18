@@ -70,13 +70,7 @@ export class ChildDetailsRevised1Page {
         `h3`,
         `${Selectors.h3}`,
       ),
-      Helpers.checkGroup(
-        page,
-        16,
-        ChildDetailsRevised1Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 16, ChildDetailsRevised1Content, `formLabel`),
       Helpers.checkGroup(
         page,
         2,
@@ -140,7 +134,9 @@ export class ChildDetailsRevised1Page {
   private static async handleOtherChildGender(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildDetailsRevised1Content.formLabelChildGenderOptional}")`,
+      page.getByText(ChildDetailsRevised1Content.formLabelChildGenderOptional, {
+        exact: true,
+      }),
       1,
     );
     await page.fill(

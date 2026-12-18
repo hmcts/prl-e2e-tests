@@ -3,11 +3,9 @@ import { expect, Locator, Page } from "@playwright/test";
 import { Selectors } from "../../../../common/selectors.js";
 
 export class ListOnNotice2Page extends EventPage {
-  private readonly editMessageLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Edit your message (Optional)",
-    },
+  private readonly editMessageLabel: Locator = this.page.getByText(
+    "Edit your message (Optional)",
+    { exact: true },
   );
   private readonly reasonHint: Locator = this.page.locator(
     Selectors.GovukFormHint,

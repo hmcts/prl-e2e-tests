@@ -43,9 +43,9 @@ export class StatementOfTruth2Page {
     page,
     accessibilityTest,
   }: CheckPageLoadsOptions): Promise<void> {
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${StatementOfTruth2Content.formLabel}")`,
-    );
+    await page
+      .getByText(StatementOfTruth2Content.formLabel, { exact: true })
+      .waitFor();
     await Promise.all([
       Helpers.checkGroup(
         page,

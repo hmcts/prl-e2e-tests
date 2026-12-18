@@ -1,14 +1,11 @@
 import { EventPage } from "../eventPage.po.js";
 import { Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../common/selectors.js";
 import { PageUtils } from "../../../../utils/page.utils.js";
 
 export class ServiceOfDocuments3Page extends EventPage {
   private readonly pageUtils: PageUtils = new PageUtils(this.page);
 
-  private readonly formLabelsContainer: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-  );
+  private readonly formLabelsContainer: Locator = this.page.locator("body");
   private readonly formLabels: string[] = [
     "Does someone need to check the documents?",
     "A manager needs to check the documents",

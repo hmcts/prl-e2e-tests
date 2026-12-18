@@ -28,9 +28,9 @@ export class ReviewDocuments2Page extends EventPage {
     "Confidential information included",
     "Document",
   ];
-  readonly documentCategoryLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    { hasText: "Document Category" },
+  readonly documentCategoryLabel: Locator = this.page.getByText(
+    "Document Category",
+    { exact: true },
   );
   readonly govHint: Locator = this.page.locator(Selectors.GovukHint, {
     hasText: "The document will open in a new tab.",
@@ -39,9 +39,9 @@ export class ReviewDocuments2Page extends EventPage {
     hasText:
       "Restricted documents can only be seen by court staff and the judiciary. They can be found in case file view and the confidential details tab.",
   });
-  readonly restrictAccessLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    { hasText: "Do you want to restrict access to this document?" },
+  readonly restrictAccessLabel: Locator = this.page.getByText(
+    "Do you want to restrict access to this document?",
+    { exact: true },
   );
   readonly bodyText: Locator = this.page.locator(Selectors.p, {
     hasText:

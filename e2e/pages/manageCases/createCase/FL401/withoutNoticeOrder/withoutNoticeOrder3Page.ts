@@ -43,9 +43,11 @@ export class WithoutNoticeOrder3Page {
     page: Page,
     accessibilityTest: boolean,
   ): Promise<void> {
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${WithoutNoticeOrderDetails3Content.pageLoadText}")`,
-    );
+    await page
+      .getByText(WithoutNoticeOrderDetails3Content.pageLoadText, {
+        exact: true,
+      })
+      .waitFor();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -62,7 +64,6 @@ export class WithoutNoticeOrder3Page {
         3,
         WithoutNoticeOrderDetails3Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -85,7 +86,6 @@ export class WithoutNoticeOrder3Page {
         3,
         WithoutNoticeOrderDetails3Content,
         "yesFormLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {

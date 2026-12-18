@@ -11,34 +11,25 @@ export class AllocatedJudge1Page extends EventPage {
   readonly p: Locator = this.page.locator(Selectors.p, {
     hasText: "You can update this at any point in the case",
   });
-  readonly actionFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Do you want to allocate a specific judge or legal adviser?",
-    },
+  readonly actionFormLabel: Locator = this.page.getByText(
+    "Do you want to allocate a specific judge or legal adviser?",
+    { exact: true },
   );
   readonly isJudgeOrLegalAdviserFormLabels: string[] = [
     "Please select judge or legal adviser",
     "Judge",
     "Legal adviser",
   ];
-  readonly nameOfJudgeLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Name of judge",
-    },
+  readonly nameOfJudgeLabel: Locator = this.page.getByText("Name of judge", {
+    exact: true,
+  });
+  readonly nameOfLegalAdviserLabel: Locator = this.page.getByText(
+    "Name of legal adviser",
+    { exact: true },
   );
-  readonly nameOfLegalAdviserLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Name of legal adviser",
-    },
-  );
-  readonly tierOfJudiciaryLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Select the tier of judiciary",
-    },
+  readonly tierOfJudiciaryLabel: Locator = this.page.getByText(
+    "Select the tier of judiciary",
+    { exact: true },
   );
   readonly judiciaryTierFormLabels: string[] = [
     "Magistrates",
@@ -46,11 +37,11 @@ export class AllocatedJudge1Page extends EventPage {
     "Circuit Judge",
     "High Court Judge",
   ];
-  readonly formLabelYes: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: CommonStaticText.yes,
+  readonly formLabelYes: Locator = this.page.getByText(CommonStaticText.yes, {
+    exact: true,
   });
-  readonly formLabelNo: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: CommonStaticText.no,
+  readonly formLabelNo: Locator = this.page.getByText(CommonStaticText.no, {
+    exact: true,
   });
   readonly radioYes: Locator = this.page.locator(
     "#isSpecificJudgeOrLegalAdviserNeeded_Yes",

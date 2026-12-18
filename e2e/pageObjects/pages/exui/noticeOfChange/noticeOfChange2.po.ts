@@ -15,13 +15,13 @@ export class NoticeOfChange2Page extends Base {
   private readonly textLabel1: Locator = this.page.locator(Selectors.p, {
     hasText: `You must enter the client details exactly as they're written on the case, including any mistakes. If the client's name is Smyth but it has been labelled \"Smith\", you should enter Smith. Please ensure that you are only performing a notice of change on behalf of the client that you are representing.`,
   });
-  private readonly textLabel2: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    { hasText: "Your client's first name" },
+  private readonly textLabel2: Locator = this.page.getByText(
+    "Your client's first name",
+    { exact: true },
   );
-  private readonly textLabel3: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    { hasText: "Your client's last name" },
+  private readonly textLabel3: Locator = this.page.getByText(
+    "Your client's last name",
+    { exact: true },
   );
 
   constructor(page: Page) {

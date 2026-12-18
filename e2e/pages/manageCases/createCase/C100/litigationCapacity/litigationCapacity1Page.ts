@@ -55,21 +55,17 @@ export class LitigationCapacity1Page {
         `${Selectors.GovukHeadingL}:text-is("${LitigationCapacity1Content.pageTitle}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        LitigationCapacity1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, LitigationCapacity1Content, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${LitigationCapacity1Content.formLabelYes}")`,
+        page.getByText(LitigationCapacity1Content.formLabelYes, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${LitigationCapacity1Content.formLabelNo}")`,
+        page.getByText(LitigationCapacity1Content.formLabelNo, { exact: true }),
         1,
       ),
     ]);

@@ -40,11 +40,9 @@ export class EditAndApproveAnOrder2Page extends EventPage {
   private readonly courtAdminEditOrderLabel: Locator = this.page.locator(
     "#whatToDoWithOrderCourtAdmin-editTheOrderAndServe",
   );
-  private readonly giveInstructionsFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Give instructions to the legal representative",
-    },
+  private readonly giveInstructionsFormLabel: Locator = this.page.getByText(
+    "Give instructions to the legal representative",
+    { exact: true },
   );
   private readonly giveInstructionsToTheLegalRepresentativeTextbox: Locator =
     this.page.locator("#instructionsToLegalRepresentative");

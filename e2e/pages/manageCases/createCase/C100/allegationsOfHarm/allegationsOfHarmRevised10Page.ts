@@ -63,7 +63,6 @@ export class AllegationsOfHarmRevised10Page {
         6,
         AllegationsOfHarmRevised10Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -153,7 +152,9 @@ export class AllegationsOfHarmRevised10Page {
     await page.click(`${uniqueSelectors.policeInvolvedYesRadio}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelGiveDetails}")`,
+      page.getByText(AllegationsOfHarmRevised10Content.formLabelGiveDetails, {
+        exact: true,
+      }),
       2,
     );
     await page.fill(
@@ -181,27 +182,39 @@ export class AllegationsOfHarmRevised10Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMultiplePassports}")`,
+        page.getByText(
+          AllegationsOfHarmRevised10Content.formLabelMultiplePassports,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelPassportPossession}")`,
+        page.getByText(
+          AllegationsOfHarmRevised10Content.formLabelPassportPossession,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelMother}")`,
+        page.getByText(AllegationsOfHarmRevised10Content.formLabelMother, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelFather}")`,
+        page.getByText(AllegationsOfHarmRevised10Content.formLabelFather, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther1}")`,
+        page.getByText(AllegationsOfHarmRevised10Content.formLabelOther1, {
+          exact: true,
+        }),
         1,
       ),
     ]);
@@ -210,7 +223,9 @@ export class AllegationsOfHarmRevised10Page {
     }
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised10Content.formLabelOther2}")`,
+      page.getByText(AllegationsOfHarmRevised10Content.formLabelOther2, {
+        exact: true,
+      }),
       1,
     );
     await page.fill(

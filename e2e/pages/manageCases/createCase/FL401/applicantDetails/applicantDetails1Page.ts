@@ -102,13 +102,7 @@ export class ApplicantDetails1Page {
         `${Selectors.GovukFormHint}:text-is("${ApplicantDetails1Content.formHintDoB}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        ApplicantDetails1Content,
-        "dateLabel",
-        `${uniqueSelectorPaths.dobFormLabel} > ${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, ApplicantDetails1Content, "dateLabel"),
       Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.h2}:text-is("${ApplicantDetails1Content.h2Heading1}")`,
@@ -121,16 +115,13 @@ export class ApplicantDetails1Page {
         "govParagraph",
         `${Selectors.p}`,
       ),
-      Helpers.checkGroup(
-        page,
-        18,
-        ApplicantDetails1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 18, ApplicantDetails1Content, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.formLabelApplicantLivesInRefuge}")`,
+        page.getByText(
+          ApplicantDetails1Content.formLabelApplicantLivesInRefuge,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -320,9 +311,9 @@ export class ApplicantDetails1Page {
       await page.click(
         `${uniqueSelectorPaths[findAddressUniqueKey]} > button:text-is("${ApplicantDetails1Content.postcodeButton_2}")`,
       );
-      await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
-      );
+      await page
+        .getByText(ApplicantDetails1Content.selectAddress, { exact: true })
+        .waitFor();
       const selectAddressID =
         `${person}SelectAddress` as keyof typeof applicantInputIDs;
       await page
@@ -338,49 +329,53 @@ export class ApplicantDetails1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.selectAddress}")`,
+        page.getByText(ApplicantDetails1Content.selectAddress, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        uniqueSelectorPaths.applicantAddressUniqueSelector +
-          "label > " +
-          `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.buildingAndStreet}")`,
+        page.getByText(ApplicantDetails1Content.buildingAndStreet, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.buildingAndStreetOptional}")`,
+        page.getByText(ApplicantDetails1Content.buildingAndStreetOptional, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressLine2}")`,
+        page.getByText(ApplicantDetails1Content.addressLine2, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressLine3}")`,
+        page.getByText(ApplicantDetails1Content.addressLine3, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.townOrCity}")`,
+        page.getByText(ApplicantDetails1Content.townOrCity, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressCounty}")`,
+        page.getByText(ApplicantDetails1Content.addressCounty, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.postalCode}")`,
+        page.getByText(ApplicantDetails1Content.postalCode, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.addressCountry}")`,
+        page.getByText(ApplicantDetails1Content.addressCountry, {
+          exact: true,
+        }),
         2,
       ),
     ]);
@@ -494,9 +489,9 @@ export class ApplicantDetails1Page {
     await page.click(applicantInputIDs.applicantGenderOther);
     await page.click(applicantInputIDs.canProvideEmailAddressYes);
     await page.click(applicantInputIDs.applicantLivesInRefugeYes);
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${ApplicantDetails1Content.applicantEmail}")`,
-    );
+    await page
+      .getByText(ApplicantDetails1Content.applicantEmail, { exact: true })
+      .waitFor();
     await page.click(
       `${Selectors.button}:text-is("${ApplicantDetails1Content.continue}")`,
     );

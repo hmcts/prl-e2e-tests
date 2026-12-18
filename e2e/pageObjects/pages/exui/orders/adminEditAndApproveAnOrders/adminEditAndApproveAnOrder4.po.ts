@@ -10,11 +10,9 @@ export class AdminEditAndApproveAnOrder4Page extends EventPage {
   private readonly previewOrderPara: Locator = this.page.locator(Selectors.p, {
     hasText: "Preview the draft order",
   });
-  private readonly editOrderFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Do you want to edit the order?",
-    },
+  private readonly editOrderFormLabel: Locator = this.page.getByText(
+    "Do you want to edit the order?",
+    { exact: true },
   );
 
   constructor(page: Page) {

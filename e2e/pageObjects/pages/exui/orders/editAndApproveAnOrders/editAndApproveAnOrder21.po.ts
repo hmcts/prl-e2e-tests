@@ -4,18 +4,14 @@ import { Selectors } from "../../../../../common/selectors.js";
 import { OrderTypes } from "../../../../../common/types.js";
 
 export class EditAndApproveAnOrder21Page extends EventPage {
-  private readonly adminFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Directions to admin: (Optional)",
-    },
+  private readonly adminFormLabel: Locator = this.page.getByText(
+    "Directions to admin: (Optional)",
+    { exact: true },
   );
 
-  private readonly applicationServeFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Once this order is complete, can the application be served?",
-    },
+  private readonly applicationServeFormLabel: Locator = this.page.getByText(
+    "Once this order is complete, can the application be served?",
+    { exact: true },
   );
   private readonly formHint: Locator = this.page.locator(
     Selectors.GovukFormHint,

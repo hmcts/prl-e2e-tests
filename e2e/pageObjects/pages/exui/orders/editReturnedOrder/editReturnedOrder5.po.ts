@@ -1,6 +1,5 @@
 import { EventPage } from "../../eventPage.po.ts";
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../../common/selectors.ts";
 import {
   NonMolestationRespondentMustNotDoOptions,
   NonMolestationRespondentMustNotDoOptionsArray,
@@ -82,9 +81,7 @@ export class EditReturnedOrder5Page extends EventPage {
     await expect(this.doesOrderMentionPropertyLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#fl404CustomFields_fl404bMentionedProperty ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#fl404CustomFields_fl404bMentionedProperty"),
     );
     await expect(this.respondentMustNotDoFollowingTitle).toBeVisible();
     await expect(this.selectAnyThatApplyLabel).toBeVisible();

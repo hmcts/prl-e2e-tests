@@ -1,6 +1,5 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Page } from "@playwright/test";
-import { Selectors } from "../../../../../common/selectors.js";
 import { PageUtils } from "../../../../../utils/page.utils.js";
 import { solicitorCaseCreateType } from "../../../../../common/types.js";
 
@@ -116,19 +115,15 @@ export class AdminEditAndApproveAnOrder21Page extends EventPage {
 
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(
-          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukFormLabel}`,
-        ),
+        this.page.locator("#cafcassOrCymruNeedToProvideReport"),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(
-          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukFormLabel}`,
-        ),
+        this.page.locator("#orderEndsInvolvementOfCafcassOrCymru"),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukFormLabel}`),
+        this.page.locator("#doYouWantToServeOrder"),
       );
     }
 
@@ -137,9 +132,7 @@ export class AdminEditAndApproveAnOrder21Page extends EventPage {
     await expect(this.localAuthorityReportText).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#localAuthorityNeedToProvideReport ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#localAuthorityNeedToProvideReport"),
     );
     await expect(this.serveOrderNowText).toBeVisible();
     await expect(this.continueButton).toBeVisible();

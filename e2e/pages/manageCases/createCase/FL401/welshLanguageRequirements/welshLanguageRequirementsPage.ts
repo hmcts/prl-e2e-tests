@@ -47,7 +47,9 @@ export class WelshLanguageRequirementsPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel1}")`,
+        page.getByText(WelshLanguageRequirementsContent.formLabel1, {
+          exact: true,
+        }),
         1,
       ),
     ]);
@@ -64,14 +66,16 @@ export class WelshLanguageRequirementsPage {
   ): Promise<void> {
     if (welshLanguageRequirementsAllOptionsYes) {
       await page.click(radioIds.welshLanguageRequirement_Yes);
-      await page.waitForSelector(
-        `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel2}")`,
-      );
+      await page
+        .getByText(WelshLanguageRequirementsContent.formLabel2, { exact: true })
+        .waitFor();
       if (welshLanguageRequirementsSelectWelsh) {
         await page.click(radioIds.welshLanguageRequirementApplication_welsh);
-        await page.waitForSelector(
-          `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel3}")`,
-        );
+        await page
+          .getByText(WelshLanguageRequirementsContent.formLabel3, {
+            exact: true,
+          })
+          .waitFor();
         await page.click(
           radioIds.welshLanguageRequirementApplicationNeedEnglish_Yes,
         );
@@ -80,9 +84,11 @@ export class WelshLanguageRequirementsPage {
         );
       } else {
         await page.click(radioIds.welshLanguageRequirementApplication_english);
-        await page.waitForSelector(
-          `${Selectors.GovukFormLabel}:text-is("${WelshLanguageRequirementsContent.formLabel4}")`,
-        );
+        await page
+          .getByText(WelshLanguageRequirementsContent.formLabel4, {
+            exact: true,
+          })
+          .waitFor();
         await page.click(radioIds.languageRequirementApplicationNeedWelsh_Yes);
         await page.click(
           `${Selectors.button}:text-is("${WelshLanguageRequirementsContent.continue}")`,

@@ -45,19 +45,11 @@ export class selectApplicationType3Page {
         `${Selectors.GovukHeadingL}:text-is("${SelectApplicationType3Content.title}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        SelectApplicationType3Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, SelectApplicationType3Content, "formLabel"),
     ]);
     await expect(
       page
-        .locator(
-          `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType3Content.yesFormLabel}")`,
-        )
+        .getByText(SelectApplicationType3Content.yesFormLabel, { exact: true })
         .first(),
     ).toBeVisible();
     if (accessibilityTest) {
@@ -133,7 +125,9 @@ export class selectApplicationType3Page {
           ),
           Helpers.checkVisibleAndPresent(
             page,
-            `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType3Content.giveDetailsTextbox}")`,
+            page.getByText(SelectApplicationType3Content.giveDetailsTextbox, {
+              exact: true,
+            }),
             1,
           ),
         ]);

@@ -54,12 +54,16 @@ export class AllegationsOfHarmRevised7Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelYes}")`,
+        page.getByText(AllegationsOfHarmRevised7Content.formLabelYes, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelNo}")`,
+        page.getByText(AllegationsOfHarmRevised7Content.formLabelNo, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkGroup(
@@ -67,7 +71,6 @@ export class AllegationsOfHarmRevised7Page {
         4,
         AllegationsOfHarmRevised7Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -95,7 +98,9 @@ export class AllegationsOfHarmRevised7Page {
     await page.click(`${uniqueSelectors.applicantSeekHelpYesRadio}`);
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised7Content.formLabelSeekHelp}")`,
+      page.getByText(AllegationsOfHarmRevised7Content.formLabelSeekHelp, {
+        exact: true,
+      }),
       1,
     );
     await page.fill(

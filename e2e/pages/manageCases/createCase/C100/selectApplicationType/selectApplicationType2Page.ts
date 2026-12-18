@@ -40,7 +40,9 @@ export class selectApplicationType2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType2Content.formLabel1}")`,
+        page.getByText(SelectApplicationType2Content.formLabel1, {
+          exact: true,
+        }),
         1,
       ),
     ]);
@@ -119,7 +121,9 @@ export class selectApplicationType2Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType2Content.formLabel4}")`,
+        page.getByText(SelectApplicationType2Content.formLabel4, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(

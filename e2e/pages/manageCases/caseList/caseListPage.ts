@@ -84,13 +84,7 @@ export class CaseListPage extends CommonPage {
         `${Selectors.headingH2}:text-is("${CaseListContent.filtersSubtitle}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        13,
-        CaseListContent,
-        "formLabel",
-        Selectors.GovukFormLabel,
-      ),
+      Helpers.checkGroup(page, 13, CaseListContent, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.button}:text-is("${CaseListContent.applyButton}")`,

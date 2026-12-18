@@ -46,35 +46,28 @@ export class TransferToAnotherCourt1Page extends EventPage {
     "I can't find the court",
   ];
 
-  readonly caReasonForTransferLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "The child lives in another jurisdiction.",
-    },
+  readonly caReasonForTransferLabel: Locator = this.page.getByText(
+    "The child lives in another jurisdiction.",
+    { exact: true },
   );
-  readonly daReasonForTransferLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "A party lives in a different court's jurisdiction",
-    },
+  readonly daReasonForTransferLabel: Locator = this.page.getByText(
+    "A party lives in a different court's jurisdiction",
+    { exact: true },
   );
 
-  readonly formLabelCourtName: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Enter court's name (Optional)",
-    },
+  readonly formLabelCourtName: Locator = this.page.getByText(
+    "Enter court's name (Optional)",
+    { exact: true },
   );
-  readonly formLabelCourtEmailAddress: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Enter email address (Optional)",
-    },
+  readonly formLabelCourtEmailAddress: Locator = this.page.getByText(
+    "Enter email address (Optional)",
+    { exact: true },
   );
   readonly formLabelAnotherReasonForTransferDetails: Locator =
-    this.page.locator(Selectors.GovukFormLabel, {
-      hasText: "State why this case should be transferred to another court.",
-    });
+    this.page.getByText(
+      "State why this case should be transferred to another court.",
+      { exact: true },
+    );
 
   constructor(page: Page) {
     super(page, "Transfer to another court");

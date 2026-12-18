@@ -20,11 +20,9 @@ export class SendAndReplyToMessages5Page extends EventPage {
     { exact: true },
   );
 
-  readonly circuitJudgeformLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Circuit Judge",
-    },
+  readonly circuitJudgeformLabel: Locator = this.page.getByText(
+    "Circuit Judge",
+    { exact: true },
   );
 
   readonly courtAdminFormLabel = this.page
@@ -80,19 +78,13 @@ export class SendAndReplyToMessages5Page extends EventPage {
   readonly strong: Locator = this.page.locator(Selectors.strong, {
     hasText: "Your message",
   });
-  readonly c100FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText:
-        "Applications -> Applicant documents -> Applicant application -> Draft_C100_application.pdf",
-    },
+  readonly c100FormLabel: Locator = this.page.getByText(
+    "Applications -> Applicant documents -> Applicant application -> Draft_C100_application.pdf",
+    { exact: true },
   );
-  readonly fl401FormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText:
-        "Applications -> Applicant documents -> Applicant application -> FL401FinalDocumentWelsh.pdf",
-    },
+  readonly fl401FormLabel: Locator = this.page.getByText(
+    "Applications -> Applicant documents -> Applicant application -> FL401FinalDocumentWelsh.pdf",
+    { exact: true },
   );
 
   constructor(page: Page) {
@@ -117,17 +109,13 @@ export class SendAndReplyToMessages5Page extends EventPage {
       await expect(this.judiciaryFormLabel).toBeVisible();
       await expect(this.circuitJudgeformLabel).toBeVisible();
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
-          hasText: judgeOrLegalAdviserName,
-        }),
+        this.page.getByText(judgeOrLegalAdviserName, { exact: true }),
       ).toBeVisible();
     } else {
       await this.pageUtils.assertStrings(this.replyingMessagesHeadingH4ForLA);
       await expect(this.legalAdvisorFormLabel).toBeVisible();
       await expect(
-        this.page.locator(Selectors.GovukFormLabel, {
-          hasText: judgeOrLegalAdviserName,
-        }),
+        this.page.getByText(judgeOrLegalAdviserName, { exact: true }),
       ).toBeVisible();
     }
     await this.pageUtils.assertStrings(this.replyingMessageContentsFormLabels);
@@ -142,8 +130,8 @@ export class SendAndReplyToMessages5Page extends EventPage {
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();
     await expect(
-      this.page.locator(Selectors.GovukFormLabel, {
-        hasText: this.dateHelpersUtils.todayDate().toString(),
+      this.page.getByText(this.dateHelpersUtils.todayDate().toString(), {
+        exact: true,
       }),
     ).toBeVisible();
     if (caseType === "C100") {

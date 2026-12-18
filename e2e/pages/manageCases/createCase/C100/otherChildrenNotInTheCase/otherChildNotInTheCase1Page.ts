@@ -77,13 +77,7 @@ export class OtherChildNotInTheCase1Page {
       `${Selectors.GovukHeadingL}:text-is("${OtherChildNotInTheCase1Content.pageTitle}")`,
     );
     await Promise.all([
-      Helpers.checkGroup(
-        page,
-        3,
-        OtherChildNotInTheCase1Content,
-        `formLabel`,
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, OtherChildNotInTheCase1Content, `formLabel`),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -201,7 +195,10 @@ export class OtherChildNotInTheCase1Page {
         );
         await Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelOtherChildGender}")`,
+          page.getByText(
+            OtherChildNotInTheCase1Content.formLabelOtherChildGender,
+            { exact: true },
+          ),
           1,
         );
         await page.fill(
@@ -233,7 +230,10 @@ export class OtherChildNotInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthTitle}")`,
+        page.getByText(
+          OtherChildNotInTheCase1Content.formLabelDateOfBirthTitle,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -243,17 +243,25 @@ export class OtherChildNotInTheCase1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthDay}")`,
+        page.getByText(OtherChildNotInTheCase1Content.formLabelDateOfBirthDay, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthMonth}")`,
+        page.getByText(
+          OtherChildNotInTheCase1Content.formLabelDateOfBirthMonth,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherChildNotInTheCase1Content.formLabelDateOfBirthYear}")`,
+        page.getByText(
+          OtherChildNotInTheCase1Content.formLabelDateOfBirthYear,
+          { exact: true },
+        ),
         1,
       ),
     ]);

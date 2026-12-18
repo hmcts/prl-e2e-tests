@@ -53,13 +53,7 @@ export class ChildrenAndRespondents1Page {
         `${Selectors.p}:text-is("${ChildrenAndRespondents1Content.p}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        2,
-        ChildrenAndRespondents1Content,
-        "formLabel",
-        Selectors.GovukFormLabel,
-      ),
+      Helpers.checkGroup(page, 2, ChildrenAndRespondents1Content, "formLabel"),
       Helpers.checkGroup(
         page,
         2,
@@ -76,12 +70,16 @@ export class ChildrenAndRespondents1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelYes}")`,
+        page.getByText(ChildrenAndRespondents1Content.formLabelYes, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelNo}")`,
+        page.getByText(ChildrenAndRespondents1Content.formLabelNo, {
+          exact: true,
+        }),
         1,
       ),
     ]);
@@ -180,7 +178,10 @@ export class ChildrenAndRespondents1Page {
       );
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndRespondents1Content.formLabelOtherRelationship}")`,
+        page.getByText(
+          ChildrenAndRespondents1Content.formLabelOtherRelationship,
+          { exact: true },
+        ),
         1,
       );
       await page.click(`${UniqueSelectors.childLiveWithThisPersonNo}`);

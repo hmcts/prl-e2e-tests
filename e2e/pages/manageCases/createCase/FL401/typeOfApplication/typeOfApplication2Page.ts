@@ -44,13 +44,7 @@ export class TypeOfApplication2Page {
         `${Selectors.p}:text-is("${TypeOfApplication2Content.p1}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        TypeOfApplication2Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, TypeOfApplication2Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -69,7 +63,9 @@ export class TypeOfApplication2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${TypeOfApplication2Content.formLabelLinkedC100}")`,
+        page.getByText(TypeOfApplication2Content.formLabelLinkedC100, {
+          exact: true,
+        }),
         1,
       ),
     ]);

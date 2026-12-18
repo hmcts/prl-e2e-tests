@@ -120,13 +120,7 @@ export class OtherProceedings1Page {
         `${Selectors.p}:text-is("${OtherProceedingsContent.p1}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        4,
-        OtherProceedingsContent,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 4, OtherProceedingsContent, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -186,7 +180,6 @@ export class OtherProceedings1Page {
       26,
       OtherProceedingsContent,
       "proceedingsFormLabel",
-      `${Selectors.GovukFormLabel}`,
     );
     for (const checkbox of Object.values(checkboxIDs)) {
       await page.click(checkbox);

@@ -6,11 +6,9 @@ export class ListWithoutNotice1Page extends EventPage {
   private readonly heading2: Locator = this.page.locator(Selectors.h2, {
     hasText: "Next hearing details",
   });
-  private readonly adminHearingLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Give admin hearing instructions",
-    },
+  private readonly adminHearingLabel: Locator = this.page.getByText(
+    "Give admin hearing instructions",
+    { exact: true },
   );
   private readonly textArea: Locator = this.page.locator(
     "#listWithoutNoticeHearingInstruction",

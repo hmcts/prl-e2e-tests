@@ -57,7 +57,7 @@ export class SubmitAndPay1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SubmitAndPay1Content.formLabel}")`,
+        page.getByText(SubmitAndPay1Content.formLabel, { exact: true }),
         1,
       ),
       expect(

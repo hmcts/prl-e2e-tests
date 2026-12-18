@@ -14,9 +14,9 @@ export class ReviewDocuments1Page extends EventPage {
     hasText:
       "Once you have selected a document to review, you will be asked on the next page if it needs to be restricted.",
   });
-  readonly selectDocumentLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    { hasText: "Select document" },
+  readonly selectDocumentLabel: Locator = this.page.getByText(
+    "Select document",
+    { exact: true },
   );
 
   constructor(page: Page) {

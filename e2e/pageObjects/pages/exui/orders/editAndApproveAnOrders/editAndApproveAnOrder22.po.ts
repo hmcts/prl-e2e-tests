@@ -1,7 +1,6 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
 import { PageUtils } from "../../../../../utils/page.utils.js";
-import { Selectors } from "../../../../../common/selectors.js";
 
 export class EditAndApproveAnOrder22Page extends EventPage {
   readonly urgentYesRadio: Locator = this.page.locator(
@@ -38,7 +37,7 @@ export class EditAndApproveAnOrder22Page extends EventPage {
     await this.pageUtils.assertStrings(this.formLabels);
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#checkIsThisUrgent ${Selectors.GovukFormLabel}`),
+      this.page.locator("#checkIsThisUrgent"),
     );
     await expect(this.page.getByText(this.hintText)).toBeVisible();
     await expect(this.continueButton).toBeVisible();

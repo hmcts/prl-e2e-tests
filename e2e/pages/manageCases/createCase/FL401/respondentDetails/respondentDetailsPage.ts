@@ -74,13 +74,7 @@ export class RespondentDetailsPage {
         `${Selectors.p}:text-is("${RespondentDetailsContent.textOnPage}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        8,
-        RespondentDetailsContent,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 8, RespondentDetailsContent, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -201,22 +195,30 @@ export class RespondentDetailsPage {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp1}")`,
+        page.getByText(RespondentDetailsContent.formLabelPopUp1, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp2}")`,
+        page.getByText(RespondentDetailsContent.formLabelPopUp2, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp3}")`,
+        page.getByText(RespondentDetailsContent.formLabelPopUp3, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${RespondentDetailsContent.formLabelPopUp4}")`,
+        page.getByText(RespondentDetailsContent.formLabelPopUp4, {
+          exact: true,
+        }),
         1,
       ),
     ]);

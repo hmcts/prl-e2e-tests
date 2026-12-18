@@ -69,22 +69,22 @@ export class OtherProceedingsPage {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.questionLabel}")`,
+        page.getByText(OtherProceedingsContent.questionLabel, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.yes}")`,
+        page.getByText(OtherProceedingsContent.yes, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.no}")`,
+        page.getByText(OtherProceedingsContent.no, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherProceedingsContent.dontKnow}")`,
+        page.getByText(OtherProceedingsContent.dontKnow, { exact: true }),
         1,
       ),
     ]);
@@ -201,12 +201,6 @@ export class OtherProceedingsPage {
   }
 
   private static async checkFormLoads(page: Page): Promise<void> {
-    await Helpers.checkGroup(
-      page,
-      5,
-      OtherProceedingsContent,
-      "formLabel",
-      `${Selectors.GovukFormLabel}`,
-    );
+    await Helpers.checkGroup(page, 5, OtherProceedingsContent, "formLabel");
   }
 }

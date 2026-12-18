@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from "@playwright/test";
 import { EventPage } from "../eventPage.po.ts";
-import { Selectors } from "../../../../common/selectors.ts";
 import { yesNoDontKnow } from "../../../../common/types.ts";
 
 interface FillInFieldsOptions {
@@ -17,19 +16,13 @@ export class AmendChildDetails2Page extends EventPage {
   };
 
   private readonly yesLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.yesLabel,
-    })
+    .getByText(this.pageContent.yesLabel, { exact: true })
     .first();
   private readonly noLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.noLabel,
-    })
+    .getByText(this.pageContent.noLabel, { exact: true })
     .first();
   private readonly dontKnowLabelLocator: Locator = this.page
-    .locator(Selectors.GovukFormLabel, {
-      hasText: this.pageContent.dontKnowLabel,
-    })
+    .getByText(this.pageContent.dontKnowLabel, { exact: true })
     .first();
 
   private readonly childrenKnownToAuthorityRadio = (value: yesNoDontKnow) =>

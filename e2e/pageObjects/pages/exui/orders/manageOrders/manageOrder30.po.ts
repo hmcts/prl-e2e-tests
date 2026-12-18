@@ -1,7 +1,6 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
 import { PageUtils } from "../../../../../utils/page.utils.js";
-import { Selectors } from "../../../../../common/selectors.js";
 
 export interface ManageOrder30Params {
   serveApplication: boolean;
@@ -35,7 +34,7 @@ export class ManageOrder30Page extends EventPage {
     await expect(this.applicationServeText).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#isOrderCompleteToServe ${Selectors.GovukFormLabel}`),
+      this.page.locator("#isOrderCompleteToServe"),
     );
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();

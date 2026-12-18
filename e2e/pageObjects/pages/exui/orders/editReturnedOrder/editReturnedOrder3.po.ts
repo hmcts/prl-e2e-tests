@@ -6,7 +6,6 @@ import {
   OrderTypes,
   solicitorCaseCreateType,
 } from "../../../../../common/types.ts";
-import { Selectors } from "../../../../../common/selectors.ts";
 import { PageUtils } from "../../../../../utils/page.utils.ts";
 
 interface DayMonthYear {
@@ -43,12 +42,9 @@ export class EditReturnedOrder3Page extends EventPage {
   private readonly judgeOrMagistratesTitle: Locator = this.page.getByText(
     "Judge or Magistrate's title",
   );
-  private readonly amendTitleLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText:
-        "Select or amend the title of the Judge or magistrate (Optional)",
-    },
+  private readonly amendTitleLabel: Locator = this.page.getByText(
+    "Select or amend the title of the Judge or magistrate (Optional)",
+    { exact: true },
   );
   private readonly judgeFullNameLabel: Locator = this.page.getByText(
     "Judge's full name (Optional)",
@@ -89,14 +85,12 @@ export class EditReturnedOrder3Page extends EventPage {
     await expect(this.consentLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(`#isTheOrderByConsent ${Selectors.GovukFormLabel}`),
+      this.page.locator("#isTheOrderByConsent"),
     );
     await expect(this.approvedAtHearingLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#wasTheOrderApprovedAtHearing ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#wasTheOrderApprovedAtHearing"),
     );
     await expect(this.orderMadeByParagraph).toBeVisible();
     await expect(this.judgeOrMagistratesTitle).toBeVisible();
@@ -107,7 +101,7 @@ export class EditReturnedOrder3Page extends EventPage {
     await expect(this.dateOrderMadeLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.dayMonthYearLabels,
-      this.page.locator(`#dateOrderMade ${Selectors.GovukFormLabel}`),
+      this.page.locator("#dateOrderMade"),
     );
     // if order is DA then check one label if order is CA then check another
     if (caseType === "C100") {

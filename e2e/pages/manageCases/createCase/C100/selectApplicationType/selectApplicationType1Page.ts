@@ -41,9 +41,9 @@ export class selectApplicationType1Page {
     page: Page,
     accessibilityTest: boolean,
   ): Promise<void> {
-    await page.waitForSelector(
-      `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.formLabel0}")`,
-    );
+    await page
+      .getByText(SelectApplicationType1Content.formLabel0, { exact: true })
+      .waitFor();
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
@@ -55,13 +55,7 @@ export class selectApplicationType1Page {
         `${Selectors.p}:text-is("${SelectApplicationType1Content.p1}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        SelectApplicationType1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, SelectApplicationType1Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -98,7 +92,6 @@ export class selectApplicationType1Page {
         5,
         SelectApplicationType1Content,
         "additionalFormLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
 
@@ -166,16 +159,12 @@ export class selectApplicationType1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel1}")`,
+        page.getByText(SelectApplicationType1Content.additionalFormLabel1, {
+          exact: true,
+        }),
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        SelectApplicationType1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, SelectApplicationType1Content, "formLabel"),
     ]);
   }
 
@@ -183,7 +172,9 @@ export class selectApplicationType1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${SelectApplicationType1Content.additionalFormLabel4}")`,
+        page.getByText(SelectApplicationType1Content.additionalFormLabel4, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(

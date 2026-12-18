@@ -62,13 +62,7 @@ export class ChildrenAndOtherPeople1Page {
         `${Selectors.p}:text-is("${ChildrenAndOtherPeople1Content.p}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        2,
-        ChildrenAndOtherPeople1Content,
-        "formLabel",
-        Selectors.GovukFormLabel,
-      ),
+      Helpers.checkGroup(page, 2, ChildrenAndOtherPeople1Content, "formLabel"),
       Helpers.checkGroup(
         page,
         2,
@@ -212,7 +206,10 @@ export class ChildrenAndOtherPeople1Page {
   ): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelOtherRelationship}")`,
+      page.getByText(
+        ChildrenAndOtherPeople1Content.formLabelOtherRelationship,
+        { exact: true },
+      ),
       1,
     );
   }
@@ -223,7 +220,10 @@ export class ChildrenAndOtherPeople1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${ChildrenAndOtherPeople1Content.formLabelConfidentiality}")`,
+        page.getByText(
+          ChildrenAndOtherPeople1Content.formLabelConfidentiality,
+          { exact: true },
+        ),
         1,
       ),
       Helpers.checkVisibleAndPresent(

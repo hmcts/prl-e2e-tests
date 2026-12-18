@@ -128,7 +128,6 @@ export class AllegationsOfHarmRevised2Page {
         11,
         AllegationsOfHarmRevised2Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {
@@ -574,67 +573,94 @@ export class AllegationsOfHarmRevised2Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYes}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelYes, {
+          exact: true,
+        }),
         17,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNo}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelNo, {
+          exact: true,
+        }),
         17,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelYesFields, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYesFields}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelYesFields, {
+          exact: true,
+        }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDateIssued}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelDateIssued, {
+          exact: true,
+        }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelEndDate}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelEndDate, {
+          exact: true,
+        }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelDay}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelDay, {
+          exact: true,
+        }),
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelMonth}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelMonth, {
+          exact: true,
+        }),
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelYear}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelYear, {
+          exact: true,
+        }),
         12,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelOrderCurrent}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelOrderCurrent, {
+          exact: true,
+        }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelNameOfCourt}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelNameOfCourt, {
+          exact: true,
+        }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelCaseNumber}")`,
+        page.getByText(AllegationsOfHarmRevised2Content.formLabelCaseNumber, {
+          exact: true,
+        }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised2Content.formLabelUploadRelevantOrders}")`,
+        page.getByText(
+          AllegationsOfHarmRevised2Content.formLabelUploadRelevantOrders,
+          { exact: true },
+        ),
         6,
       ),
     ]);

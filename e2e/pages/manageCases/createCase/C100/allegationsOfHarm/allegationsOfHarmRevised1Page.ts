@@ -59,7 +59,6 @@ export class AllegationsOfHarmRevised1Page {
         3,
         AllegationsOfHarmRevised1Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {

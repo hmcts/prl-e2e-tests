@@ -73,4 +73,10 @@ export abstract class CreateCasePage extends Base {
       ).toBeVisible();
     }
   }
+
+  protected async assertExactTextContent(texts: string[]): Promise<void> {
+    for (const text of texts) {
+      await expect(this.page.getByText(text, { exact: true })).toBeVisible();
+    }
+  }
 }

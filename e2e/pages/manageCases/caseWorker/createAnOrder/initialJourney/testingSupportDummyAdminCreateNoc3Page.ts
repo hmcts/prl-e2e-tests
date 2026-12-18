@@ -17,10 +17,6 @@ enum caseName {
   fieldIDC100 = "#applicantCaseName",
 }
 
-enum CaseNameFormLabel {
-  formLabelSelector = "span.form-label",
-}
-
 export class TestingSupportDummyAdminCreateNoc3Page {
   public static async testingSupportDummyAdminCreateNoc3Page({
     page,
@@ -52,9 +48,9 @@ export class TestingSupportDummyAdminCreateNoc3Page {
     await pageTitle.waitFor();
     if (solicitorCaseCreateType === "C100") {
       const firstNthFormLabel = page
-        .locator(
-          `${CaseNameFormLabel.formLabelSelector}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formLabel1}")`,
-        )
+        .getByText(TestingSupportDummyAdminCreateNoc3Content.formLabel1, {
+          exact: true,
+        })
         .nth(0);
       await firstNthFormLabel.waitFor();
       await Helpers.checkVisibleAndPresent(
@@ -64,9 +60,9 @@ export class TestingSupportDummyAdminCreateNoc3Page {
       );
     } else if (solicitorCaseCreateType === "FL401") {
       const firstNthFormLabel = page
-        .locator(
-          `${CaseNameFormLabel.formLabelSelector}:text-is("${TestingSupportDummyAdminCreateNoc3Content.formLabel1}")`,
-        )
+        .getByText(TestingSupportDummyAdminCreateNoc3Content.formLabel1, {
+          exact: true,
+        })
         .nth(1);
       await firstNthFormLabel.waitFor();
       await Helpers.checkVisibleAndPresent(

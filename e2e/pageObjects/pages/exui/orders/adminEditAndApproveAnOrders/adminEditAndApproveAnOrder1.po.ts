@@ -1,13 +1,10 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../../common/selectors.js";
 
 export class AdminEditAndApproveAnOrder1Page extends EventPage {
-  private readonly selectOrderLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Select the order",
-    },
+  private readonly selectOrderLabel: Locator = this.page.getByText(
+    "Select the order",
+    { exact: true },
   );
 
   constructor(page: Page) {

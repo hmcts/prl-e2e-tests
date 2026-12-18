@@ -56,16 +56,19 @@ export class AllegationsOfHarmRevised11Page {
         4,
         AllegationsOfHarmRevised11Content,
         `formLabel`,
-        `${Selectors.GovukFormLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelYes}")`,
+        page.getByText(AllegationsOfHarmRevised11Content.formLabelYes, {
+          exact: true,
+        }),
         3,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AllegationsOfHarmRevised11Content.formLabelNo}")`,
+        page.getByText(AllegationsOfHarmRevised11Content.formLabelNo, {
+          exact: true,
+        }),
         3,
       ),
     ]);

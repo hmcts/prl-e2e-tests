@@ -15,11 +15,9 @@ export class AdminEditAndApproveAnOrder22Page extends EventPage {
   private readonly uploadAddDocPara: Locator = this.page.locator(Selectors.p, {
     hasText: "Upload additional documents that you plan to serve",
   });
-  private readonly selectOrderLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Select the orders you plan to serve :",
-    },
+  private readonly selectOrderLabel: Locator = this.page.getByText(
+    "Select the orders you plan to serve :",
+    { exact: true },
   );
 
   constructor(page: Page) {

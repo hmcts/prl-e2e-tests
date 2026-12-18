@@ -35,13 +35,7 @@ export class TypeOfApplication1Page {
         `${Selectors.p}:text-is("${TypeOfApplication1Content.p1}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        3,
-        TypeOfApplication1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 3, TypeOfApplication1Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

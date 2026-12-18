@@ -7,11 +7,9 @@ export class ExitAwaitingInformation1Page extends EventPage {
     hasText: "Return to a previous state",
   });
 
-  private readonly dropdownLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Return to a previous state",
-    },
+  private readonly dropdownLabel: Locator = this.page.getByText(
+    "Return to a previous state",
+    { exact: true },
   );
 
   private readonly previousStateDropdown: Locator = this.page.locator(

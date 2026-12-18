@@ -26,9 +26,10 @@ export class UploadAdditionalApplications4Page extends EventPage {
     "#additionalApplicationsHelpWithFees_No",
   );
 
-  readonly formLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: "Has the applicant applied for Help with Fees?",
-  });
+  readonly formLabel: Locator = this.page.getByText(
+    "Has the applicant applied for Help with Fees?",
+    { exact: true },
+  );
   readonly yesFormLabel = this.page.getByText("Yes", { exact: true }).first();
   readonly noFormLabel = this.page.getByText("No", { exact: true }).first();
 

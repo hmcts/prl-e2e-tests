@@ -16,6 +16,7 @@ enum UniqueSelectors {
   applicantGenderOther = "#otherPartyInTheCaseRevised_0_gender-other",
   applicantPlaceOfBirthKnownYes = "#otherPartyInTheCaseRevised_0_isPlaceOfBirthKnown_Yes",
   applicantPlaceOfBirthKnownNo = "#otherPartyInTheCaseRevised_0_isPlaceOfBirthKnown_No",
+  addressFields = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-address-field > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-text-field > div > label",
   applicantCurrentAddressYes = "#otherPartyInTheCaseRevised_0_isCurrentAddressKnown_Yes",
   applicantCurrentAddressNo = "#otherPartyInTheCaseRevised_0_isCurrentAddressKnown_No",
   otherPersonLivesInRefugeYes = "#otherPartyInTheCaseRevised_0_liveInRefuge-Yes",
@@ -23,7 +24,6 @@ enum UniqueSelectors {
   c8RefugeFormUploadFileInput = "#otherPartyInTheCaseRevised_0_refugeConfidentialityC8Form",
   applicantAddressDropdown = "#otherPartyInTheCaseRevised_0_address_address_addressList",
   applicantLivedAtAddressLessThan5YearsYes = "#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years_Yes",
-  addressFields = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-address-field > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-text-field > div > label > span.form-label",
   applicantLivedAtAddressLessThan5YearsNo = "#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years_No",
   applicantEmailAddressYes = "#otherPartyInTheCaseRevised_0_canYouProvideEmailAddress_Yes",
   applicantEmailAddressNo = "#otherPartyInTheCaseRevised_0_canYouProvideEmailAddress_No",
@@ -45,8 +45,8 @@ enum UniqueSelectors {
 
 enum HiddenFields {
   gender = "div#otherPartyInTheCaseRevised_0_gender > fieldset > legend > label",
-  lessThan5Years = "div#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years > fieldset > legend ",
-  dayMonthYear = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-date-container-field > ccd-write-date-field > div > fieldset > cut-date-input > div > div > .form-label",
+  lessThan5Years = "div#otherPartyInTheCaseRevised_0_isAtAddressLessThan5Years > fieldset > legend",
+  dayMonthYear = "div > ccd-field-write > div > ccd-write-complex-type-field > div > fieldset > ccd-field-write > div > ccd-write-date-container-field > ccd-write-date-field > div > fieldset > cut-date-input > div > div",
 }
 
 enum ApplicantAddressFields {
@@ -361,21 +361,23 @@ export class OtherPeopleInTheCase1Page {
     page: Page,
   ): Promise<void> {
     await Promise.all([
-      Helpers.checkGroup(
-        page,
-        12,
-        OtherPeopleInTheCase1Content,
-        "formLabel",
-        Selectors.GovukFormLabel,
-      ),
+      Helpers.checkGroup(page, 12, OtherPeopleInTheCase1Content, "formLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.gender} > ${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel13}")`,
+        page
+          .locator(HiddenFields.gender)
+          .getByText(OtherPeopleInTheCase1Content.formLabel13, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.lessThan5Years} > ${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel14}")`,
+        page
+          .locator(HiddenFields.lessThan5Years)
+          .getByText(OtherPeopleInTheCase1Content.formLabel14, {
+            exact: true,
+          }),
         1,
       ),
     ]);
@@ -384,7 +386,7 @@ export class OtherPeopleInTheCase1Page {
   private static async preferredGenderValidation(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabel5}")`,
+      page.getByText(OtherPeopleInTheCase1Content.formLabel5, { exact: true }),
       1,
     );
   }
@@ -393,7 +395,9 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelDateOfBirth}")`,
+        page.getByText(OtherPeopleInTheCase1Content.formLabelDateOfBirth, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -403,17 +407,29 @@ export class OtherPeopleInTheCase1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.dayMonthYear}:text-is("${OtherPeopleInTheCase1Content.formLabelDay}")`,
+        page
+          .locator(HiddenFields.dayMonthYear)
+          .getByText(OtherPeopleInTheCase1Content.formLabelDay, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.dayMonthYear}:text-is("${OtherPeopleInTheCase1Content.formLabelMonth}")`,
+        page
+          .locator(HiddenFields.dayMonthYear)
+          .getByText(OtherPeopleInTheCase1Content.formLabelMonth, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${HiddenFields.dayMonthYear}:text-is("${OtherPeopleInTheCase1Content.formLabelYear}")`,
+        page
+          .locator(HiddenFields.dayMonthYear)
+          .getByText(OtherPeopleInTheCase1Content.formLabelYear, {
+            exact: true,
+          }),
         1,
       ),
     ]);
@@ -422,7 +438,9 @@ export class OtherPeopleInTheCase1Page {
   private static async placeOfBirthValidation(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPlaceOfBirth}")`,
+      page.getByText(OtherPeopleInTheCase1Content.FormLabelPlaceOfBirth, {
+        exact: true,
+      }),
       1,
     );
   }
@@ -431,42 +449,72 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.FormLabelPostcode}")`,
+        page.getByText(OtherPeopleInTheCase1Content.FormLabelPostcode, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelBuildingAndStreet}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelBuildingAndStreet, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelAddressLine2}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelAddressLine2, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelAddressLine3}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelAddressLine3, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelTownOrCity}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelTownOrCity, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelCounty}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelCounty, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelPostcodeZipcode}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelPostcodeZipcode, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${UniqueSelectors.addressFields}:text-is("${OtherPeopleInTheCase1Content.formLabelCountry}")`,
+        page
+          .locator(UniqueSelectors.addressFields)
+          .getByText(OtherPeopleInTheCase1Content.formLabelCountry, {
+            exact: true,
+          }),
         1,
       ),
       await expect(page.locator(ApplicantAddressFields.line1)).toHaveValue(
@@ -490,7 +538,10 @@ export class OtherPeopleInTheCase1Page {
   private static async checkApplicantAddress5Years(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantAddressLessThan5Years}")`,
+      page.getByText(
+        OtherPeopleInTheCase1Content.formLabelApplicantAddressLessThan5Years,
+        { exact: true },
+      ),
       1,
     );
   }
@@ -499,7 +550,10 @@ export class OtherPeopleInTheCase1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantEmailAddress}")`,
+        page.getByText(
+          OtherPeopleInTheCase1Content.formLabelApplicantEmailAddress,
+          { exact: true },
+        ),
         1,
       ),
     ]);
@@ -508,7 +562,10 @@ export class OtherPeopleInTheCase1Page {
   private static async checkContactNumber(page: Page): Promise<void> {
     await Helpers.checkVisibleAndPresent(
       page,
-      `${Selectors.GovukFormLabel}:text-is("${OtherPeopleInTheCase1Content.formLabelApplicantContactNumber}")`,
+      page.getByText(
+        OtherPeopleInTheCase1Content.formLabelApplicantContactNumber,
+        { exact: true },
+      ),
       1,
     );
   }

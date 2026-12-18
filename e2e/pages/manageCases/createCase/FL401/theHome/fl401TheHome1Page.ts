@@ -199,56 +199,66 @@ export class Fl401TheHome1Page {
     );
     await Promise.all([
       Helpers.checkGroup(page, 2, Fl401Home1Content, "p", `${Selectors.p}`),
-      Helpers.checkGroup(
-        page,
-        19,
-        Fl401Home1Content,
-        "topFormLabel",
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 19, Fl401Home1Content, "topFormLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelYes}")`,
+        page.getByText(Fl401Home1Content.labelYes, { exact: true }),
         5,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.topLevelSelectors}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+        page.getByText(Fl401Home1Content.labelNo, { exact: true }),
         6,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeAddressLookupDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.enterUKPostcode}")`,
+        page
+          .locator(uniqueSelectors.homeAddressLookupDiv)
+          .getByText(Fl401Home1Content.enterUKPostcode, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.theApplicant}")`,
+        page
+          .locator(uniqueSelectors.homePeopleLiveAtAddress)
+          .getByText(Fl401Home1Content.theApplicant, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.theRespondent}")`,
+        page
+          .locator(uniqueSelectors.homePeopleLiveAtAddress)
+          .getByText(Fl401Home1Content.theRespondent, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homePeopleLiveAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.someoneElsePleaseSpecify}")`,
+        page
+          .locator(uniqueSelectors.homePeopleLiveAtAddress)
+          .getByText(Fl401Home1Content.someoneElsePleaseSpecify, {
+            exact: true,
+          }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
+        page
+          .locator(uniqueSelectors.homeEverLivedAtAddress)
+          .getByText(Fl401Home1Content.yesTheApplicant, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
+        page
+          .locator(uniqueSelectors.homeEverLivedAtAddress)
+          .getByText(Fl401Home1Content.yesTheRespondent, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeEverLivedAtAddress}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
+        page
+          .locator(uniqueSelectors.homeEverLivedAtAddress)
+          .getByText(Fl401Home1Content.yesBothOfThem, { exact: true }),
         1,
       ),
     ]);
@@ -338,13 +348,7 @@ export class Fl401TheHome1Page {
 
   private static async fillAndCheckSecondLevel(page: Page): Promise<void> {
     await Promise.all([
-      Helpers.checkGroup(
-        page,
-        5,
-        Fl401Home1Content,
-        "secondLevelFormLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 5, Fl401Home1Content, "secondLevelFormLabel"),
       Helpers.checkVisibleAndPresent(
         page,
         `${Selectors.GovukFormHint}:text-is("${Fl401Home1Content.adaptedPropertyFormHint}")`,
@@ -393,9 +397,10 @@ export class Fl401TheHome1Page {
       await page.click(
         `${uniqueSelectors[uniqueSelectorKey]}${Selectors.button}:text-is("${Fl401Home1Content.findAddress}")`,
       );
-      await page.waitForSelector(
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.selectAddress}")`,
-      );
+      await page
+        .locator(uniqueSelectors[uniqueSelectorKey])
+        .getByText(Fl401Home1Content.selectAddress, { exact: true })
+        .waitFor();
       const selectAddressInput =
         `${addressType}SelectAddress` as keyof typeof inputIDs;
       await page
@@ -422,21 +427,19 @@ export class Fl401TheHome1Page {
       `${Selectors.button}:text-is("${Fl401Home1Content.childAddNewButton}")`,
     );
     await Promise.all([
-      Helpers.checkGroup(
-        page,
-        4,
-        Fl401Home1Content,
-        "childFormLabel",
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 4, Fl401Home1Content, "childFormLabel"),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelYes}")`,
+        page
+          .locator(uniqueSelectors.homeChildrenDiv)
+          .getByText(Fl401Home1Content.labelYes, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors.homeChildrenDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+        page
+          .locator(uniqueSelectors.homeChildrenDiv)
+          .getByText(Fl401Home1Content.labelNo, { exact: true }),
         2,
       ),
       Helpers.checkVisibleAndPresent(
@@ -470,27 +473,43 @@ export class Fl401TheHome1Page {
       await Promise.all([
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.intendedAddressLabel}")`,
+          page.getByText(Fl401Home1Content.intendedAddressLabel, {
+            exact: true,
+          }),
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.labelNo}")`,
+          page
+            .locator(uniqueSelectors.intendedHomeDiv)
+            .getByText(Fl401Home1Content.labelNo, { exact: true }),
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheApplicant}")`,
+          page
+            .locator(uniqueSelectors.intendedHomeDiv)
+            .getByText(Fl401Home1Content.yesTheApplicant, {
+              exact: true,
+            }),
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesTheRespondent}")`,
+          page
+            .locator(uniqueSelectors.intendedHomeDiv)
+            .getByText(Fl401Home1Content.yesTheRespondent, {
+              exact: true,
+            }),
           1,
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${uniqueSelectors.intendedHomeDiv}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.yesBothOfThem}")`,
+          page
+            .locator(uniqueSelectors.intendedHomeDiv)
+            .getByText(Fl401Home1Content.yesBothOfThem, {
+              exact: true,
+            }),
           1,
         ),
       ]);
@@ -553,37 +572,51 @@ export class Fl401TheHome1Page {
     await Promise.all([
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.buildingAndStreet}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.buildingAndStreet, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressLine2}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.addressLine2, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressLine3}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.addressLine3, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.townOrCity}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.townOrCity, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressCounty}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.addressCounty, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.postalCode}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.postalCode, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${uniqueSelectors[uniqueSelectorKey]}${Selectors.GovukFormLabel}:text-is("${Fl401Home1Content.addressCountry}")`,
+        page
+          .locator(uniqueSelectors[uniqueSelectorKey])
+          .getByText(Fl401Home1Content.addressCountry, { exact: true }),
         1,
       ),
     ]);

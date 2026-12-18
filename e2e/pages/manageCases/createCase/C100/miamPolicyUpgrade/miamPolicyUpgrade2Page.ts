@@ -60,7 +60,9 @@ export class MiamPolicyUpgrade2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade2Content.formLabelQuestion}")`,
+        page.getByText(MiamPolicyUpgrade2Content.formLabelQuestion, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -68,13 +70,7 @@ export class MiamPolicyUpgrade2Page {
         `${Selectors.GovukFormHint}:text-is("${MiamPolicyUpgrade2Content.formHint}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        5,
-        MiamPolicyUpgrade2Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 5, MiamPolicyUpgrade2Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

@@ -2,7 +2,6 @@ import { EventPage } from "../../eventPage.po.js";
 import { expect, Page } from "@playwright/test";
 import { PageUtils } from "../../../../../utils/page.utils.js";
 import { OrderTypes } from "../../../../../common/types.js";
-import { Selectors } from "../../../../../common/selectors.js";
 
 export interface ManageOrder12Params {
   loremIpsum: string;
@@ -44,9 +43,7 @@ export class PowerOfArrestManageOrders12Page extends EventPage {
     await expect(this.dateText).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#fl404CustomFields_fl404bRiskOfSignificantHarm ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#fl404CustomFields_fl404bRiskOfSignificantHarm"),
     );
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();

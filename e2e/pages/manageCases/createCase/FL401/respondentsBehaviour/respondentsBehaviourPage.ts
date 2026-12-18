@@ -49,13 +49,7 @@ export class RespondentsBehaviourPage {
         `${Selectors.p}:text-is("${RespondentsBehaviourContent.textOnPage}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        17,
-        RespondentsBehaviourContent,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 17, RespondentsBehaviourContent, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

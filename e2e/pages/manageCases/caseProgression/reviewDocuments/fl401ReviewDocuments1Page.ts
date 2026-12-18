@@ -43,7 +43,7 @@ export class FL401ReviewDocuments1Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments1Content.label}")`,
+        page.getByText(Fl401ReviewDocuments1Content.label, { exact: true }),
         1,
       ),
     ]);

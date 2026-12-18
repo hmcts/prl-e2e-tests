@@ -7,9 +7,10 @@ export class Fl401AddCaseNumber1Page extends EventPage {
   readonly familyManNumberInput: Locator = this.page.locator(
     "#familymanCaseNumber",
   );
-  readonly formLabel: Locator = this.page.locator(Selectors.GovukFormLabel, {
-    hasText: "FamilyMan case number (Optional)",
-  });
+  readonly formLabel: Locator = this.page.getByText(
+    "FamilyMan case number (Optional)",
+    { exact: true },
+  );
   readonly continueButton: Locator = this.page.locator(Selectors.button, {
     hasText: CommonStaticText.continue,
   });

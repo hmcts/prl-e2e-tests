@@ -118,16 +118,15 @@ export class AttendingTheHearing1Page {
         5,
         AttendingTheHearing1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.yes}")`,
+        page.getByText(AttendingTheHearing1Content.yes, { exact: true }),
         5,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.no}")`,
+        page.getByText(AttendingTheHearing1Content.no, { exact: true }),
         5,
       ),
       Helpers.checkGroup(
@@ -295,7 +294,9 @@ export class AttendingTheHearing1Page {
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.intermediaryFormLabel}")`,
+          page.getByText(AttendingTheHearing1Content.intermediaryFormLabel, {
+            exact: true,
+          }),
           1,
         ),
       ]);
@@ -368,11 +369,13 @@ export class AttendingTheHearing1Page {
           2,
           AttendingTheHearing1Content,
           "fl401welshLabel",
-          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukFormLabel}`,
+          page.locator(uniqueSelectors[welshNeedsFieldsSelector]),
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
+          page.getByText(AttendingTheHearing1Content.peopleInvolved, {
+            exact: true,
+          }),
           1,
         ),
       ]);
@@ -388,11 +391,13 @@ export class AttendingTheHearing1Page {
           2,
           AttendingTheHearing1Content,
           "c100welshLabel",
-          `${uniqueSelectors[welshNeedsFieldsSelector]}${Selectors.GovukFormLabel}`,
+          page.locator(uniqueSelectors[welshNeedsFieldsSelector]),
         ),
         Helpers.checkVisibleAndPresent(
           page,
-          `${Selectors.GovukFormLabel}:text-is("${AttendingTheHearing1Content.peopleInvolved}")`,
+          page.getByText(AttendingTheHearing1Content.peopleInvolved, {
+            exact: true,
+          }),
           1,
         ),
       ]);
@@ -428,7 +433,6 @@ export class AttendingTheHearing1Page {
         6,
         AttendingTheHearing1Content,
         "interpreterLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     const partyOptions: string[] = ["applicant", "respondent", "other"];

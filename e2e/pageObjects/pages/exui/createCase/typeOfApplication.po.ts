@@ -50,14 +50,12 @@ export class TypeOfApplicationPage extends CreateCasePage {
     if (!isDummyCase) {
       await expect(this.retentionWarning).toBeVisible();
     }
-    await this.assertTextContent(Selectors.GovukFormLabel, this.caseTypeLabels);
+    await this.assertExactTextContent(this.caseTypeLabels);
   }
 
   /** The CourtNav question only appears once FL401 has been selected. */
   async assertCourtNavQuestion(): Promise<void> {
-    await this.assertTextContent(Selectors.GovukFormLabel, [
-      this.courtNavLabel,
-    ]);
+    await this.assertExactTextContent([this.courtNavLabel]);
     await expect(this.courtNavHint).toBeVisible();
   }
 

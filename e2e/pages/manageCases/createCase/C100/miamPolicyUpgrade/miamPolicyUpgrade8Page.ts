@@ -69,13 +69,7 @@ export class MiamPolicyUpgrade8Page {
         `${Selectors.strong}:text-is("${MiamPolicyUpgrade8Content.p2}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        4,
-        MiamPolicyUpgrade8Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 4, MiamPolicyUpgrade8Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

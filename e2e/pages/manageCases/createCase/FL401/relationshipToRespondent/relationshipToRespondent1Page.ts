@@ -73,7 +73,6 @@ export class RelationshipToRespondent1Page {
         10,
         RelationshipToRespondent1Content,
         "formLabel",
-        `${Selectors.GovukFormLabel}`,
       ),
     ]);
     if (accessibilityTest) {

@@ -44,7 +44,7 @@ export class OrderOptionsComponent {
   );
   private readonly FCOrders: Locator = this.page.locator("#fcOrders");
   private readonly consentUpload: Locator = this.page.locator(
-    `#isTheOrderUploadedByConsent ${Selectors.GovukFormLabel}`,
+    "#isTheOrderUploadedByConsent",
   );
   private readonly yesAndNoLabels: string[] = ["Yes", "No"];
 

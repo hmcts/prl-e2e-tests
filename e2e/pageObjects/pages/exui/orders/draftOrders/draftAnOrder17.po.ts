@@ -1,6 +1,5 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
-import { Selectors } from "../../../../../common/selectors.js";
 import { OrderTypes } from "../../../../../common/types.js";
 import {
   HearingDetailsParams,
@@ -37,9 +36,7 @@ export class DraftAnOrder17Page extends EventPage {
     await expect(this.judgeProvidedHearingDetailsLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#hasJudgeProvidedHearingDetails ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#hasJudgeProvidedHearingDetails"),
     );
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();

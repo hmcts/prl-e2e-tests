@@ -8,9 +8,7 @@ import { yesNoNA } from "../../../../common/types.js";
 export class ServiceOfDocuments2Page extends EventPage {
   private readonly pageUtils: PageUtils = new PageUtils(this.page);
 
-  private readonly formLabelsContainer: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-  );
+  private readonly formLabelsContainer: Locator = this.page.locator("body");
   private readonly formLabels: string[] = [
     "Does this document need to be personally served on the respondent?",
     "Yes",

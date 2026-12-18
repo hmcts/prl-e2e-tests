@@ -42,9 +42,7 @@ export class C100ConfidentialityStatementPage extends CreateCasePage {
     await expect(this.accessHeading).toBeVisible();
     await this.assertTextContent(Selectors.p, this.paragraphs);
     await this.assertTextContent(Selectors.li, this.listItems);
-    await this.assertTextContent(Selectors.GovukFormLabel, [
-      this.checkboxLabel,
-    ]);
+    await this.assertExactTextContent([this.checkboxLabel]);
   }
 
   async confirmStatementUnderstood(): Promise<void> {

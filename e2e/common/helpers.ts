@@ -74,22 +74,25 @@ export class Helpers {
 
   public static async checkVisibleAndPresent(
     page: Page,
-    selector: string,
+    selector: string | Locator,
     count: number,
   ): Promise<void> {
     try {
+      const target: Locator =
+        typeof selector === "string" ? page.locator(selector) : selector;
       const visibilityPromises: Promise<void>[] = Array.from(
         { length: count },
-        (_, i: number) =>
-          expect.soft(page.locator(selector).nth(i)).toBeVisible(),
+        (_, i: number) => expect.soft(target.nth(i)).toBeVisible(),
       );
       const countPromise: Promise<void> = expect
-        .soft(page.locator(selector))
+        .soft(target)
         .toHaveCount(count);
       await Promise.all([...visibilityPromises, countPromise]);
     } catch (error) {
+      const description =
+        typeof selector === "string" ? selector : "text locator";
       console.error(
-        `An error occurred while checking visibility and count of '${selector}':`,
+        `An error occurred while checking visibility and count of '${description}':`,
         error,
       );
       throw error;
@@ -169,7 +172,7 @@ export class Helpers {
     count: number,
     file: E, // Generic type E allows any enum type
     name: string,
-    selector: string,
+    selector?: string | Locator,
   ): Promise<void[]> {
     return Promise.all([
       ...Array.from({ length: count }, (_, index) => {
@@ -179,11 +182,13 @@ export class Helpers {
             `Check Group will fail on ${name} as the text is undefined. You likely passed a number that was the greater than the count of items in the available group. Task failed on ${page.url()}`,
           );
         }
-        return Helpers.checkVisibleAndPresent(
-          page,
-          `${selector}:text-is("${text}")`,
-          1,
-        );
+        const locator =
+          typeof selector === "string"
+            ? page.locator(`${selector}:text-is("${text}")`)
+            : selector
+              ? selector.getByText(text, { exact: true })
+              : page.getByText(text, { exact: true });
+        return Helpers.checkVisibleAndPresent(page, locator, 1);
       }),
     ]);
   }

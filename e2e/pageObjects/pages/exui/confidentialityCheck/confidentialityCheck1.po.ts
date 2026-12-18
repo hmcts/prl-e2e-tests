@@ -63,17 +63,13 @@ export class ConfidentialityCheck1Page extends EventPage {
     "Cafcass cymru",
   ];
 
-  private readonly formLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Can the application be served?",
-    },
+  private readonly formLabel: Locator = this.page.getByText(
+    "Can the application be served?",
+    { exact: true },
   );
-  private readonly hiddenFormLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Give reasons why the application cannot be served",
-    },
+  private readonly hiddenFormLabel: Locator = this.page.getByText(
+    "Give reasons why the application cannot be served",
+    { exact: true },
   );
   private readonly yesAndNoLabels: string[] = ["Yes", "No"];
   private readonly reason: Locator = this.page.locator("#rejectionReason");
@@ -131,9 +127,7 @@ export class ConfidentialityCheck1Page extends EventPage {
     await expect(this.formLabel).toBeVisible();
     await this.pageUtils.assertStrings(
       this.yesAndNoLabels,
-      this.page.locator(
-        `#applicationServedYesNo_radio ${Selectors.GovukFormLabel}`,
-      ),
+      this.page.locator("#applicationServedYesNo_radio"),
     );
     await expect(this.continueButton).toBeVisible();
     await expect(this.previousButton).toBeVisible();

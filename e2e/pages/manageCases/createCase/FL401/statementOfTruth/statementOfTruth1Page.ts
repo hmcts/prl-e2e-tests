@@ -72,13 +72,7 @@ export class StatementOfTruth1Page {
         `${Selectors.p}:text-is("${StatementOfTruth1Content.p1}")`,
         1,
       ),
-      Helpers.checkGroup(
-        page,
-        8,
-        StatementOfTruth1Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 8, StatementOfTruth1Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();

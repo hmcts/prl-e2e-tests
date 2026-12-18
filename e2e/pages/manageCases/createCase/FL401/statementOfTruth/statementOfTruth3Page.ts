@@ -49,7 +49,7 @@ export class StatementOfTruth3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${StatementOfTruth3Content.formLabel1}")`,
+        page.getByText(StatementOfTruth3Content.formLabel1, { exact: true }),
         1,
       ),
     ]);

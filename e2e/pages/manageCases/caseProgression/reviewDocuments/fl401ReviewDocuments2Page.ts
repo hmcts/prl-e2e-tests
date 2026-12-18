@@ -69,7 +69,9 @@ export class FL401ReviewDocuments2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments2Content.documentCategoryLabel}")`,
+        page.getByText(Fl401ReviewDocuments2Content.documentCategoryLabel, {
+          exact: true,
+        }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
@@ -94,7 +96,7 @@ export class FL401ReviewDocuments2Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${Fl401ReviewDocuments2Content.label}")`,
+        page.getByText(Fl401ReviewDocuments2Content.label, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(

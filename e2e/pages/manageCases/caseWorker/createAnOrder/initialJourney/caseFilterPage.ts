@@ -34,13 +34,7 @@ export class CaseFilterPage {
       `${Selectors.h1}:text-is("${CaseFilterContent.pageTitle}")`,
     );
     await pageTitle.waitFor();
-    await Helpers.checkGroup(
-      page,
-      3,
-      CaseFilterContent,
-      "formLabel",
-      Selectors.GovukFormLabel,
-    );
+    await Helpers.checkGroup(page, 3, CaseFilterContent, "formLabel");
     if (accessibilityTest) {
       // await new AxeUtils(page).audit();
     }

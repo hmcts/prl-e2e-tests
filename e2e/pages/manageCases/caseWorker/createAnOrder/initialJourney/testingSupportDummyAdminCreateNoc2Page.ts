@@ -57,7 +57,6 @@ export class TestingSupportDummyAdminCreateNoc2Page {
         2,
         TestingSupportDummyAdminCreateNoc2Content,
         "formLabel",
-        Selectors.GovukFormLabel,
       ),
     ]);
     if (accessibilityTest) {

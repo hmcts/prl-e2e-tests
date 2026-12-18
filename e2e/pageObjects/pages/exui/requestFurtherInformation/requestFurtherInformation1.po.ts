@@ -7,17 +7,12 @@ export class RequestFurtherInformation1Page extends EventPage {
   readonly heading2: Locator = this.page.locator(Selectors.h2, {
     hasText: "Awaiting Information Details",
   });
-  readonly dateReviewLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Review by Date",
-    },
-  );
-  readonly furtherInfoReasonLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Request Further Information Reasons",
-    },
+  readonly dateReviewLabel: Locator = this.page.getByText("Review by Date", {
+    exact: true,
+  });
+  readonly furtherInfoReasonLabel: Locator = this.page.getByText(
+    "Request Further Information Reasons",
+    { exact: true },
   );
 
   private readonly reviewDateInput: Locator = this.page.locator(

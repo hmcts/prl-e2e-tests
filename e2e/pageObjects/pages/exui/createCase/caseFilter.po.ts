@@ -38,7 +38,7 @@ export class CaseFilterPage extends CreateCasePage {
 
   async assertPageContents(): Promise<void> {
     await expect(this.pageTitle).toBeVisible();
-    await this.assertTextContent(Selectors.GovukFormLabel, this.formLabels);
+    await this.assertExactTextContent(this.formLabels);
   }
 
   async selectSolicitorApplication(

@@ -3,12 +3,9 @@ import { expect, Locator, Page } from "@playwright/test";
 import { Selectors } from "../../../../common/selectors.js";
 
 export class RenameDocuments1Page extends EventPage {
-  private readonly formLabel: Locator = this.page.locator(
-    Selectors.GovukFormLabel,
-    {
-      hasText: "Documents",
-    },
-  );
+  private readonly formLabel: Locator = this.page.getByText("Documents", {
+    exact: true,
+  });
   private readonly docHint: Locator = this.page.locator(
     Selectors.GovukFormHint,
     {

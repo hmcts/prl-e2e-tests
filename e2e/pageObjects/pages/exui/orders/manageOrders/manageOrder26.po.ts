@@ -1,7 +1,6 @@
 import { EventPage } from "../../eventPage.po.js";
 import { expect, Locator, Page } from "@playwright/test";
 import { solicitorCaseCreateType } from "../../../../../common/types.js";
-import { Selectors } from "../../../../../common/selectors.js";
 import { PageUtils } from "../../../../../utils/page.utils.js";
 
 export interface ManageOrder26Params {
@@ -129,19 +128,15 @@ export class ManageOrder26Page extends EventPage {
 
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(
-          `#cafcassOrCymruNeedToProvideReport ${Selectors.GovukFormLabel}`,
-        ),
+        this.page.locator("#cafcassOrCymruNeedToProvideReport"),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(
-          `#orderEndsInvolvementOfCafcassOrCymru ${Selectors.GovukFormLabel}`,
-        ),
+        this.page.locator("#orderEndsInvolvementOfCafcassOrCymru"),
       );
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(`#doYouWantToServeOrder ${Selectors.GovukFormLabel}`),
+        this.page.locator("#doYouWantToServeOrder"),
       );
 
       // Local Authority section assertions — only assert always-visible elements;
@@ -149,9 +144,7 @@ export class ManageOrder26Page extends EventPage {
       await expect(this.localAuthorityReportText).toBeVisible();
       await this.pageUtils.assertStrings(
         this.yesAndNoLabels,
-        this.page.locator(
-          `#localAuthorityNeedToProvideReport ${Selectors.GovukFormLabel}`,
-        ),
+        this.page.locator("#localAuthorityNeedToProvideReport"),
       );
     }
     await expect(this.serveOrderNowText).toBeVisible();

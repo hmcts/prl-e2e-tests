@@ -96,12 +96,12 @@ export class MiamPolicyUpgrade3Page {
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelYes}")`,
+        page.getByText(MiamPolicyUpgrade3Content.formLabelYes, { exact: true }),
         1,
       ),
       Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelNo}")`,
+        page.getByText(MiamPolicyUpgrade3Content.formLabelNo, { exact: true }),
         1,
       ),
       Helpers.checkGroup(
@@ -109,15 +109,8 @@ export class MiamPolicyUpgrade3Page {
         2,
         MiamPolicyUpgrade3Content,
         "formLabelQuestion",
-        `${Selectors.GovukFormLabel}`,
       ),
-      Helpers.checkGroup(
-        page,
-        22,
-        MiamPolicyUpgrade3Content,
-        "formLabel",
-        `${Selectors.GovukFormLabel}`,
-      ),
+      Helpers.checkGroup(page, 22, MiamPolicyUpgrade3Content, "formLabel"),
     ]);
     if (accessibilityTest) {
       await new AxeUtils(page).audit();
@@ -158,7 +151,9 @@ export class MiamPolicyUpgrade3Page {
       await this.provideEvidence_yes(page);
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelUpload}")`,
+        page.getByText(MiamPolicyUpgrade3Content.formLabelUpload, {
+          exact: true,
+        }),
         1,
       );
       const fileInput = page.locator(`${UniqueSelectors.uploadFileInput}`);
@@ -171,7 +166,9 @@ export class MiamPolicyUpgrade3Page {
       await page.click(`${UniqueSelectors.provideEvidenceNo}`);
       await Helpers.checkVisibleAndPresent(
         page,
-        `${Selectors.GovukFormLabel}:text-is("${MiamPolicyUpgrade3Content.formLabelTextInput}")`,
+        page.getByText(MiamPolicyUpgrade3Content.formLabelTextInput, {
+          exact: true,
+        }),
         1,
       );
       await page.fill(
