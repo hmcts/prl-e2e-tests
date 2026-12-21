@@ -2,6 +2,10 @@ import { CaseAccessViewPage } from "../caseAccessView.po.js";
 import { expect, Page } from "@playwright/test";
 
 export class SolicitorTasksPage extends CaseAccessViewPage {
+  readonly submitAndPayButton = this.page.getByRole("link", {
+    name: "Submit and pay / Cyflwyno a thalu",
+  });
+
   constructor(page: Page) {
     super(page);
   }
@@ -17,5 +21,9 @@ export class SolicitorTasksPage extends CaseAccessViewPage {
         this.page.getByRole("link", { name: taskLink, exact: true }),
       ).toBeVisible();
     }
+  }
+
+  async clickSubmitAndPay(): Promise<void> {
+    await this.submitAndPayButton.click();
   }
 }
