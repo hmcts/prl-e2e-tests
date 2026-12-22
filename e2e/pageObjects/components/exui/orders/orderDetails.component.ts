@@ -91,6 +91,33 @@ export class OrderDetailsComponent {
     this.page.getByText(
       "Add the names of all the parties in the case with a brief description of their role in proceedings and details of their representation",
     );
+  private readonly respondentAttendQuestion: Locator = this.page.getByText(
+    "Did the respondent attend?",
+  );
+  private readonly radioButtonDidRespondentAttendYes: Locator =
+    this.page.locator("#didRespondentAttend_Yes");
+  private readonly radioButtonDidRespondentAttendNo: Locator =
+    this.page.locator("#didRespondentAttend_No");
+  private readonly respondentRepresentedQuestion: Locator = this.page.getByText(
+    "Was the respondent represented?",
+  );
+  private readonly radioButtonRepresentedYes: Locator = this.page.locator(
+    "#wasRespondentRepresented_Yes",
+  );
+  private readonly radioButtonRepresentedNo: Locator = this.page.locator(
+    "#wasRespondentRepresented_No",
+  );
+  private readonly ifNotRepresentedTextbox: Locator = this.page.locator(
+    "#termsOfOrderExplainedByCourt",
+  );
+  private readonly ifNotRepresentedTextboxHintText: Locator =
+    this.page.getByText(
+      "Did the court explain the terms of the order to the respondent? (Delete as appropriate)",
+    );
+  private readonly ifNotRepresentedPrepopulatedText: Locator =
+    this.page.getByText(
+      "The court explained the terms of the order to the respondent. The court was satisfied that the respondent understood the terms of the order.",
+    );
 
   //ManageOrders specific labels
   private readonly amendTitleLabel1: Locator = this.page.locator(
@@ -139,6 +166,46 @@ export class OrderDetailsComponent {
       } else {
         await expect(this.recitalsOrPreamblesLabel).toBeVisible();
         await expect(this.directionsLabel).toBeVisible();
+      }
+      if (
+        orderType === "Non-molestation order (FL404A)" &&
+        orderJourneyType === "manageOrder"
+      ) {
+        await expect(this.respondentAttendQuestion).toBeVisible();
+        const attendScenarios = [
+          "respondent did not attend",
+          "respondent attended and is represented",
+          "respondent attended and is not represented",
+        ];
+        for (const scenario of attendScenarios) {
+          switch (scenario) {
+            case "respondent did not attend":
+              await this.radioButtonDidRespondentAttendNo.check();
+              await expect(
+                this.respondentRepresentedQuestion,
+              ).not.toBeVisible();
+              break;
+
+            case "respondent attended and is represented":
+              await this.radioButtonDidRespondentAttendYes.check();
+              await expect(this.respondentRepresentedQuestion).toBeVisible();
+              await this.radioButtonRepresentedYes.check();
+              break;
+
+            case "respondent attended and is not represented":
+              await this.radioButtonDidRespondentAttendYes.check();
+              await expect(this.respondentRepresentedQuestion).toBeVisible();
+              await this.radioButtonRepresentedNo.check();
+              await expect(this.ifNotRepresentedTextbox).toBeVisible();
+              await expect(this.ifNotRepresentedTextboxHintText).toBeVisible();
+              await expect(this.ifNotRepresentedPrepopulatedText).toBeVisible();
+              break;
+
+            default: {
+              throw new Error("Unknown Respondent attended scenario FL404A");
+            }
+          }
+        }
       }
     }
     await expect(this.approvedAtHearingLabel).toBeVisible();
