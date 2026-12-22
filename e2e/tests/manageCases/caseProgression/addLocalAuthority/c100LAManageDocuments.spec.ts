@@ -42,6 +42,8 @@ const LA_DOCUMENTS: Array<{
 ];
 
 test.describe("Add local authority event for C100 case tests as a Local Authority User.", () => {
+  test.fixme("Receiving 500 error when trying to assign a case through manage orgs - Waiting on ExUI team to fix");
+
   let caseRef: string = "";
 
   const organisationName =
